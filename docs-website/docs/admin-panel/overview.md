@@ -88,7 +88,8 @@ example the [server-side AI bots](../server-features/bots.md).
 
 ## Dashboard
 
-The start page shows the state of the server at a glance, as cards:
+The start page summarizes the state of the server. Use **Manage servers** at
+the top of the dashboard to open the server controls.
 
 * **Players online** — the players on the running game servers, and how many
   can be online on them.
@@ -102,8 +103,9 @@ The start page shows the state of the server at a glance, as cards:
   panel is restarted.
 * **Servers** — every server with its player count and state. The page
   updates itself when a server starts or stops or players log in or out.
-* **Quick actions** — send a [global message](servers.md#global-messages) and
-  links to frequently used pages.
+* **Quick actions** — open accounts, online accounts, guilds, or the available
+  logs and metrics. Where supported, you can also send a
+  [global message](servers.md#global-messages) from this section.
 
 Administrators additionally see the state of the castle siege,
 the uptime and memory usage of the process, the version, whether the database is
