@@ -8,11 +8,18 @@
 
 <PageTitle>@Resources.OpenMUAdminPanel</PageTitle>
 <Breadcrumb IsFirstFromRoot="true" Caption="@Resources.Home"/>
-<h1>@Resources.Dashboard</h1>
-<p class="text-body-secondary">@Resources.WelcomeMessage</p>
-
 <div class="dashboard">
-    <div class="dashboard-grid dashboard-statistics">
+    <div class="dashboard-heading">
+        <div>
+            <h1 class="mb-1">@Resources.Dashboard</h1>
+            <p class="text-body-secondary mb-0">@Resources.WelcomeMessage</p>
+        </div>
+        <a href="servers" class="btn btn-primary dashboard-primary-action">
+            <span class="oi oi-project me-2" aria-hidden="true"></span>@Resources.DashboardManageServers
+        </a>
+    </div>
+
+    <div class="dashboard-statistics">
         <StatisticCard Title="@Resources.DashboardPlayersOnline" Icon="oi-people">
             <Value>@ServerStatistics.GetOnlinePlayerCount(this._servers).ToString("N0")</Value>
             <ChildContent>
@@ -55,12 +62,13 @@
     </div>
 
     <div class="dashboard-grid dashboard-main">
-        <OnlinePlayersChart />
+        <div class="dashboard-activity">
+            <OnlinePlayersChart />
+        </div>
 
-        <section class="card h-100">
+        <section class="card dashboard-servers">
             <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <h2 class="h6 mb-0">@Resources.Servers</h2>
-                <a href="servers" class="small">@Resources.DashboardManageServers</a>
             </div>
             <ul class="list-group list-group-flush">
                 @foreach (var server in this._servers.OrderBy(s => s.Type).ThenBy(s => s.Description))
@@ -68,7 +76,7 @@
                     <li class="list-group-item">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <div class="text-truncate">
-                                <div class="fw-semibold text-truncate">@server.Description</div>
+                                <div class="fw-semibold text-truncate" title="@server.Description">@server.Description</div>
                                 <div class="small text-body-secondary">@server.Type.GetEnumCaption()</div>
                             </div>
                             <div class="d-flex align-items-center gap-2 flex-shrink-0">
@@ -86,34 +94,47 @@
                 }
             </ul>
         </section>
-    </div>
 
-    <div class="dashboard-grid dashboard-details">
-        <section class="card h-100">
+        <section class="card dashboard-quick-actions">
             <div class="card-header">
                 <h2 class="h6 mb-0">@Resources.DashboardQuickActions</h2>
             </div>
-            <div class="card-body d-flex flex-column gap-3">
-                @if (this._isGlobalMessageAvailable)
-                {
-                    <GlobalMessageForm Servers="@this._servers" Compact="true" />
-                }
-                <div class="d-flex flex-wrap gap-2">
-                    <a class="btn btn-outline-secondary btn-sm" href="accounts">@Resources.Accounts</a>
-                    <a class="btn btn-outline-secondary btn-sm" href="logged-in">@Resources.OnlineAccounts</a>
-                    <a class="btn btn-outline-secondary btn-sm" href="guilds">@Resources.Guilds</a>
+            <div class="card-body">
+                <div class="dashboard-actions">
+                    <a class="btn btn-secondary dashboard-action" href="accounts">
+                        <span class="oi oi-person" aria-hidden="true"></span>@Resources.Accounts
+                    </a>
+                    <a class="btn btn-secondary dashboard-action" href="logged-in">
+                        <span class="oi oi-people" aria-hidden="true"></span>@Resources.OnlineAccounts
+                    </a>
+                    <a class="btn btn-secondary dashboard-action" href="guilds">
+                        <span class="oi oi-flag" aria-hidden="true"></span>@Resources.Guilds
+                    </a>
                     @if (AdminPanelEnvironment.IsHostingEmbedded)
                     {
-                        <a class="btn btn-outline-secondary btn-sm" href="logfiles">@Resources.LogFiles</a>
+                        <a class="btn btn-secondary dashboard-action" href="logfiles">
+                            <span class="oi oi-list" aria-hidden="true"></span>@Resources.LogFiles
+                        </a>
                     }
                     @if (AdminPanelEnvironment.IsGrafanaAvailable)
                     {
-                        <a class="btn btn-outline-secondary btn-sm" href="/grafana/dashboards" target="_blank">@Resources.Metrics</a>
+                        <a class="btn btn-secondary dashboard-action" href="/grafana/dashboards" target="_blank" rel="noopener">
+                            <span class="oi oi-bar-chart" aria-hidden="true"></span>@Resources.Metrics
+                        </a>
                     }
                 </div>
+
+                @if (this._isGlobalMessageAvailable)
+                {
+                    <div class="mt-3 pt-3 border-top">
+                        <GlobalMessageForm Servers="@this._servers" Compact="true" />
+                    </div>
+                }
             </div>
         </section>
+    </div>
 
+    <div class="dashboard-grid dashboard-details">
         <AuthorizeView Policy="@AdminPolicies.Administrator">
             <CastleSiegeCard />
             <SystemInfoCard />
