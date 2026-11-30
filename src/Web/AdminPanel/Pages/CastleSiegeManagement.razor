@@ -2,195 +2,343 @@
 
 @attribute [Authorize(Policy = AdminPolicies.Administrator)]
 
+@using System.Globalization
+@using MUnique.OpenMU.DataModel
 @using MUnique.OpenMU.DataModel.Configuration
 @using MUnique.OpenMU.GameLogic.CastleSiege
 @using MUnique.OpenMU.Web.AdminPanel.Auth
 @using MUnique.OpenMU.Web.AdminPanel.Components
 @using MUnique.OpenMU.Web.AdminPanel.Properties
+@using MUnique.OpenMU.Web.AdminPanel.Services
 
 <PageTitle>OpenMU: @Resources.CastleSiege</PageTitle>
 <Breadcrumb IsFirstFromRoot="true" Caption="@Resources.CastleSiege" />
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="mb-0">@Resources.CastleSiege</h1>
-    <button type="button" class="btn btn-secondary" @onclick="this.RefreshAsync" disabled="@this._isWorking">
-        <span class="oi oi-reload" aria-hidden="true"></span> @Resources.Refresh
-    </button>
-</div>
-<p class="text-muted">@Resources.CastleSiegeManualRefreshHint</p>
-
-@if (this._servers.Count == 0)
-{
-    <div class="alert alert-info" role="alert">
-        @Resources.CastleSiegeAllInOneHint
+<div class="admin-page castle-siege-page">
+    <div class="admin-page-header">
+        <div>
+            <h1>@Resources.CastleSiege</h1>
+            <p class="castle-siege-subtitle">@this.Subtitle</p>
+        </div>
+        <div class="admin-page-actions">
+            <button type="button" class="btn btn-secondary" @onclick="this.RefreshAsync" disabled="@this._isWorking">
+                <span class="oi oi-reload" aria-hidden="true"></span> @Resources.Refresh
+            </button>
+            @if (this._statusMessage is null && this._snapshot is not null && this.NextState is { } nextState)
+            {
+                <button type="button" class="btn btn-primary castle-siege-skip" @onclick="this.SkipToNextPhaseAsync" disabled="@this._isWorking" title="@string.Format(Resources.CastleSiegeSkipToNextPhaseHint, nextState.GetEnumCaption())">
+                    <span class="oi oi-media-skip-forward" aria-hidden="true"></span> @Resources.CastleSiegeSkipToNextPhase
+                </button>
+            }
+        </div>
     </div>
-}
-else
-{
-    <div class="card mb-3">
-        <div class="card-body">
-            <label for="castle-siege-server" class="form-label">@Resources.GameServer</label>
-            <select id="castle-siege-server" class="form-select" value="@this._selectedGameServerId" @onchange="this.OnServerChangedAsync" disabled="@this._isWorking">
+    <p class="admin-subtle mb-0">@Resources.CastleSiegeManualRefreshHint</p>
+
+    @if (this._servers.Count == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            @Resources.CastleSiegeAllInOneHint
+        </div>
+    }
+    else
+    {
+        <div class="admin-toolbar">
+            <label for="castle-siege-server" class="form-label mb-0">@Resources.GameServer</label>
+            <select id="castle-siege-server" class="form-select castle-siege-server" value="@this._selectedGameServerId" @onchange="this.OnServerChangedAsync" disabled="@this._isWorking">
                 @foreach (var server in this._servers)
                 {
                     <option value="@server.Id">@server.Description (@server.Id)</option>
                 }
             </select>
         </div>
-    </div>
 
-    @if (this._statusMessage is not null)
-    {
-        <div class="alert alert-warning" role="alert">@this._statusMessage</div>
-    }
-    else if (this._snapshot is { } snapshot)
-    {
-        <div class="row g-3 mb-3">
-            <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h5">@Resources.CastleSiegeStatus</h2>
-                        <dl class="row mb-0">
-                            <dt class="col-sm-5">@Resources.CastleSiegeState</dt>
-                            <dd class="col-sm-7">@snapshot.State</dd>
-                            <dt class="col-sm-5">@Resources.CastleSiegeStartedUtc</dt>
-                            <dd class="col-sm-7">@snapshot.StateStartTimeUtc.ToString("u")</dd>
-                            <dt class="col-sm-5">@Resources.CastleSiegeEndsUtc</dt>
-                            <dd class="col-sm-7">@snapshot.StateEndTimeUtc.ToString("u")</dd>
-                            <dt class="col-sm-5">@Resources.CastleSiegeOwner</dt>
-                            <dd class="col-sm-7">@(snapshot.IsOccupied ? snapshot.OwnerGuildName ?? snapshot.OwnerGuildId?.ToString() : Resources.CastleSiegeUnoccupied)</dd>
-                            <dt class="col-sm-5">@Resources.CastleSiegeRegistrations</dt>
-                            <dd class="col-sm-7">@snapshot.Registrations.Count</dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h5">@Resources.CastleSiegeEconomy</h2>
-                        <dl class="row mb-0">
-                            <dt class="col-sm-6">@Resources.CastleSiegeChaosMachineTax</dt>
-                            <dd class="col-sm-6">@snapshot.ChaosTax%</dd>
-                            <dt class="col-sm-6">@Resources.CastleSiegePersonalStoreTax</dt>
-                            <dd class="col-sm-6">@snapshot.StoreTax%</dd>
-                            <dt class="col-sm-6">@Resources.CastleSiegeLandOfTrialsFee</dt>
-                            <dd class="col-sm-6">@snapshot.HuntTax</dd>
-                            <dt class="col-sm-6">@Resources.CastleSiegeTribute</dt>
-                            <dd class="col-sm-6">@snapshot.TributeMoney</dd>
-                        </dl>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @if (this._statusMessage is not null)
+        {
+            <div class="alert alert-warning" role="alert">@this._statusMessage</div>
+        }
+        else if (this._snapshot is { } snapshot)
+        {
+            var ownerDetails = snapshot.IsOccupied ? this.GetDetails(snapshot.OwnerGuildId) : null;
+            var maximumMarks = snapshot.Registrations.Count == 0 ? 0 : snapshot.Registrations.Max(registration => registration.Marks);
 
-        <div class="row g-3 mb-3">
-            <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h5">@Resources.CastleSiegeStateAndOwner</h2>
-                        <div class="mb-3">
-                            <label for="castle-siege-state" class="form-label">@Resources.CastleSiegeForceState</label>
-                            <div class="input-group">
-                                <select id="castle-siege-state" class="form-select" @bind="this._forcedState" disabled="@this._isWorking">
-                                    @foreach (var state in Enum.GetValues<CastleSiegeState>())
-                                    {
-                                        <option value="@state">@state</option>
-                                    }
-                                </select>
-                                <button type="button" class="btn btn-warning" @onclick="this.ForceStateAsync" disabled="@this._isWorking">@Resources.CastleSiegeForce</button>
-                            </div>
-                            <div class="form-text">@Resources.CastleSiegeForceStateHint</div>
-                        </div>
-                        <div class="mb-3">
-                            <label for="castle-siege-owner" class="form-label">@Resources.CastleSiegeChangeOwner</label>
-                            <div class="input-group">
-                                <input id="castle-siege-owner" type="text" class="form-control" placeholder="@Resources.CastleSiegeGuildName" @bind="this.OwnerGuildName" disabled="@this._isWorking" />
-                                <button type="button" class="btn btn-primary" @onclick="this.SetOwnerAsync" disabled="@this._isWorking"><span class="oi oi-cloud-upload" aria-hidden="true"></span> @Resources.Save</button>
-                            </div>
-                            <div class="form-text">@Resources.CastleSiegeChangeOwnerHint</div>
-                        </div>
-                        <button type="button" class="btn btn-outline-danger" @onclick="this.ResetCycleAsync" disabled="@this._isWorking">
-                            @Resources.CastleSiegeResetCycle
-                        </button>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <h2 class="h5">@Resources.CastleSiegeTaxesAndTribute</h2>
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-4">
-                                <label for="castle-siege-chaos-tax" class="form-label">@Resources.CastleSiegeChaosTaxPercent</label>
-                                <input id="castle-siege-chaos-tax" type="number" min="0" max="@CastleSiegeTaxProvider.MaximumPercentageTax" class="form-control" @bind="this._chaosTax" disabled="@this._isWorking" />
-                            </div>
-                            <div class="col-md-4">
-                                <label for="castle-siege-store-tax" class="form-label">@Resources.CastleSiegeStoreTaxPercent</label>
-                                <input id="castle-siege-store-tax" type="number" min="0" max="@CastleSiegeTaxProvider.MaximumPercentageTax" class="form-control" @bind="this._storeTax" disabled="@this._isWorking" />
-                            </div>
-                            <div class="col-md-4">
-                                <label for="castle-siege-hunt-tax" class="form-label">@Resources.CastleSiegeHuntFee</label>
-                                <input id="castle-siege-hunt-tax" type="number" min="0" max="@CastleSiegeTaxProvider.MaximumHuntTax" class="form-control" @bind="this._huntTax" disabled="@this._isWorking" />
-                            </div>
-                        </div>
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-primary" @onclick="this.SaveTaxesAsync" disabled="@this._isWorking"><span class="oi oi-cloud-upload" aria-hidden="true"></span> @Resources.CastleSiegeSaveTaxes</button>
-                            <button type="button" class="btn btn-outline-danger" @onclick="this.ClearTributeAsync" disabled="@this._isWorking">@Resources.CastleSiegeClearTribute</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="card mb-3">
-            <div class="card-body">
-                <h2 class="h5">@Resources.CastleSiegeRegisteredGuilds</h2>
-                @if (snapshot.Registrations.Count == 0)
-                {
-                    <p class="mb-0"><em>@Resources.CastleSiegeNoRegisteredGuilds</em></p>
-                }
-                else
-                {
-                    <div class="table-responsive">
-                        <table class="table table-striped table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th>@Resources.CastleSiegeName</th>
-                                    <th>@Resources.CastleSiegeMarks</th>
-                                    <th>@Resources.CastleSiegeRegistrationOrder</th>
-                                    <th>@Resources.Action</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var registration in snapshot.Registrations)
+            <div class="card castle-siege-status">
+                <div class="card-body">
+                    <div class="castle-siege-status-section castle-siege-owner">
+                        <span class="castle-siege-crest" aria-hidden="true"><span class="oi oi-shield"></span></span>
+                        <div class="castle-siege-status-text">
+                            <div class="castle-siege-label">@Resources.CastleSiegeCastleOwner</div>
+                            @if (snapshot.IsOccupied)
+                            {
+                                <div class="castle-siege-value castle-siege-owner-name">
+                                    <GuildLink GuildId="@snapshot.OwnerGuildId" GuildName="@(snapshot.OwnerGuildName ?? snapshot.OwnerGuildId?.ToString())" EmptyText="@Resources.EmptyValue" />
+                                </div>
+                                @if (ownerDetails?.MasterName is { } lordName)
                                 {
-                                    <tr>
-                                        <td>
-                                            @registration.GuildName
-                                            @if (registration.IsGuildDeleted)
-                                            {
-                                                <span class="badge text-bg-warning ms-1">@Resources.CastleSiegeGuildDeleted</span>
-                                            }
-                                        </td>
-                                        <td>@registration.Marks</td>
-                                        <td>@registration.RegistrationOrder</td>
-                                        <td>
-                                            <button type="button" class="btn btn-sm btn-danger" @onclick="() => this.RemoveRegistrationAsync(registration.GuildId, registration.GuildName)" disabled="@this._isWorking">@Resources.Remove</button>
-                                        </td>
-                                    </tr>
+                                    <div class="admin-subtle castle-siege-lord">@string.Format(Resources.CastleSiegeLord, lordName)</div>
                                 }
-                            </tbody>
-                        </table>
+                            }
+                            else
+                            {
+                                <div class="castle-siege-value castle-siege-owner-name">@Resources.CastleSiegeUnoccupied</div>
+                            }
+                        </div>
                     </div>
-                }
+                    <div class="castle-siege-divider" aria-hidden="true"></div>
+                    <div class="castle-siege-status-section castle-siege-next-battle">
+                        <div class="castle-siege-status-text">
+                            <div class="castle-siege-label">@Resources.CastleSiegeNextBattle</div>
+                            @if (snapshot.State == CastleSiegeState.Start)
+                            {
+                                <div class="castle-siege-value">@Resources.CastleSiegeBattleInProgress</div>
+                                <div class="castle-siege-countdown">@string.Format(Resources.CastleSiegeEndsIn, CastleSiegeSchedule.FormatCountdown(snapshot.StateEndTimeUtc - this._utcNow))</div>
+                            }
+                            else if (this.NextBattleUtc is { } nextBattle)
+                            {
+                                <div class="castle-siege-value castle-siege-next-battle-time">@nextBattle.ToString("ddd yyyy-MM-dd HH:mm", CultureInfo.CurrentCulture) UTC</div>
+                                <div class="castle-siege-countdown">@string.Format(Resources.CastleSiegeCountdown, CastleSiegeSchedule.FormatCountdown(nextBattle - this._utcNow))</div>
+                            }
+                            else
+                            {
+                                <div class="castle-siege-value">@Resources.CastleSiegeNotScheduled</div>
+                            }
+                        </div>
+                    </div>
+                    <div class="castle-siege-divider" aria-hidden="true"></div>
+                    <div class="castle-siege-status-section castle-siege-phase">
+                        <div class="castle-siege-status-text">
+                            <div class="castle-siege-label">@Resources.CastleSiegeCurrentPhase</div>
+                            <ol class="castle-siege-stepper" aria-label="@Resources.CastleSiegeCurrentPhase">
+                                @foreach (var phase in Enum.GetValues<CastleSiegeState>())
+                                {
+                                    var isCurrent = phase == snapshot.State;
+                                    <li class="castle-siege-step @GetPhaseCssClass(phase, snapshot.State)" aria-current="@(isCurrent ? "step" : null)">
+                                        <span class="castle-siege-step-bar" aria-hidden="true"></span>
+                                        <span class="castle-siege-step-label">@phase.GetEnumCaption()</span>
+                                    </li>
+                                }
+                            </ol>
+                            <div class="admin-subtle castle-siege-phase-times">@Resources.CastleSiegeStartedUtc: @snapshot.StateStartTimeUtc.ToString("u") · @Resources.CastleSiegeEndsUtc: @snapshot.StateEndTimeUtc.ToString("u")</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-body">
-                <h2 class="h5">@Resources.CastleSiegeNpcStatus</h2>
+            <div class="castle-siege-grid">
+                <div class="card castle-siege-card castle-siege-registrations">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <h2 class="h6 mb-0">@Resources.CastleSiegeRegisteredGuilds</h2>
+                            <div class="admin-subtle">@string.Format(Resources.CastleSiegeRegisteredGuildsSubtitle, snapshot.Registrations.Count, snapshot.State.GetEnumCaption())</div>
+                        </div>
+                        <span class="admin-badge admin-badge-warning castle-siege-phase-badge">@snapshot.State.GetEnumCaption()</span>
+                    </div>
+                    @if (snapshot.Registrations.Count == 0 && !snapshot.IsOccupied)
+                    {
+                        <div class="card-body">
+                            <p class="mb-0"><em>@Resources.CastleSiegeNoRegisteredGuilds</em></p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>@Resources.Guild</th>
+                                        <th>@Resources.Role</th>
+                                        <th>@Resources.Alliance</th>
+                                        <th>@Resources.CastleSiegeMarks</th>
+                                        <th>@Resources.CastleSiegeRegistrationOrder</th>
+                                        <th>@Resources.GuildsStatus</th>
+                                        <th><span class="visually-hidden">@Resources.Action</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (snapshot.IsOccupied && snapshot.OwnerGuildId is { } ownerGuildId && snapshot.Registrations.All(registration => registration.GuildId != ownerGuildId))
+                                    {
+                                        <tr class="castle-siege-owner-row">
+                                            <td>
+                                                <div class="castle-siege-guild">
+                                                    <GuildLogo Logo="@ownerDetails?.Logo" Size="32" class="border rounded-1" />
+                                                    <div class="castle-siege-guild-name">
+                                                        <div class="fw-semibold"><GuildLink GuildId="@ownerGuildId" GuildName="@(snapshot.OwnerGuildName ?? ownerGuildId.ToString())" EmptyText="@Resources.EmptyValue" /></div>
+                                                        @if (ownerDetails?.MasterName is { } ownerMaster)
+                                                        {
+                                                            <div class="admin-subtle">@string.Format(Resources.GuildsMaster, ownerMaster)</div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td><span class="admin-badge admin-badge-plain admin-badge-info castle-siege-role">@Resources.CastleSiegeRoleDefender</span></td>
+                                            <td>@(ownerDetails?.AllianceName ?? Resources.EmptyValue)</td>
+                                            <td>@Resources.EmptyValue</td>
+                                            <td>@Resources.EmptyValue</td>
+                                            <td><span class="admin-badge admin-badge-ok">@Resources.CastleSiegeCastleOwner</span></td>
+                                            <td></td>
+                                        </tr>
+                                    }
+                                    @foreach (var registration in snapshot.Registrations)
+                                    {
+                                        var details = this.GetDetails(registration.GuildId);
+                                        <tr @key="registration.GuildId" class="castle-siege-registration">
+                                            <td>
+                                                <div class="castle-siege-guild">
+                                                    <GuildLogo Logo="@details?.Logo" Size="32" class="border rounded-1" />
+                                                    <div class="castle-siege-guild-name">
+                                                        <div class="fw-semibold">
+                                                            <GuildLink GuildId="@(registration.IsGuildDeleted ? null : registration.GuildId)" GuildName="@registration.GuildName" EmptyText="@Resources.EmptyValue" />
+                                                        </div>
+                                                        @if (details?.MasterName is { } masterName)
+                                                        {
+                                                            <div class="admin-subtle">@string.Format(Resources.GuildsMaster, masterName)</div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                @if (this.IsDefender(registration.GuildId))
+                                                {
+                                                    <span class="admin-badge admin-badge-plain admin-badge-info castle-siege-role">@Resources.CastleSiegeRoleDefender</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="admin-badge admin-badge-plain admin-badge-danger castle-siege-role">@Resources.CastleSiegeRoleAttacker</span>
+                                                }
+                                            </td>
+                                            <td>@(details?.AllianceName ?? Resources.EmptyValue)</td>
+                                            <td>
+                                                <div class="castle-siege-marks">
+                                                    <span class="castle-siege-marks-count">@registration.Marks</span>
+                                                    <span class="admin-meter" aria-hidden="true"><span style="width: @(GetMeterPercent(registration.Marks, maximumMarks))%"></span></span>
+                                                </div>
+                                            </td>
+                                            <td class="admin-mono">@registration.RegistrationOrder</td>
+                                            <td>
+                                                @if (registration.IsGuildDeleted)
+                                                {
+                                                    <span class="admin-badge admin-badge-warning">@Resources.CastleSiegeGuildDeleted</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="admin-badge admin-badge-ok">@Resources.CastleSiegeRegistered</span>
+                                                }
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button" class="btn btn-sm btn-outline-danger" @onclick="() => this.RemoveRegistrationAsync(registration.GuildId, registration.GuildName)" disabled="@this._isWorking">@Resources.Remove</button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+                <div class="castle-siege-side">
+                    <div class="card castle-siege-card castle-siege-taxes">
+                        <div class="card-header"><h2 class="h6 mb-0">@Resources.CastleSiegeCastleTaxes</h2></div>
+                        <div class="card-body">
+                            <dl class="castle-siege-facts">
+                                <div><dt>@Resources.CastleSiegeChaosMachineTax</dt><dd>@snapshot.ChaosTax%</dd></div>
+                                <div><dt>@Resources.CastleSiegePersonalStoreTax</dt><dd>@snapshot.StoreTax%</dd></div>
+                                <div><dt>@Resources.CastleSiegeLandOfTrialsFee</dt><dd>@snapshot.HuntTax.ToString("N0")</dd></div>
+                                <div><dt>@Resources.CastleSiegeTribute</dt><dd>@snapshot.TributeMoney.ToString("N0")</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="card castle-siege-card castle-siege-schedule">
+                        <div class="card-header">
+                            <h2 class="h6 mb-0">@Resources.CastleSiegeWeeklySchedule</h2>
+                            @if (this._configuration is { } configuration)
+                            {
+                                <div class="admin-subtle">@string.Format(Resources.CastleSiegeScheduleTimeZone, configuration.ServerTimeZone.Id)</div>
+                            }
+                        </div>
+                        <div class="card-body">
+                            @if (this._schedule is not { Entries.Count: > 0 } schedule)
+                            {
+                                <p class="mb-0"><em>@Resources.CastleSiegeNoSchedule</em></p>
+                            }
+                            else
+                            {
+                                <ul class="castle-siege-schedule-list">
+                                    @foreach (var entry in schedule.Entries)
+                                    {
+                                        var entryClass = entry.State == snapshot.State ? "castle-siege-schedule-current"
+                                            : entry.State == CastleSiegeState.Start ? "castle-siege-schedule-battle"
+                                            : null;
+                                        <li class="@entryClass">
+                                            <span class="admin-mono admin-subtle">@CultureInfo.CurrentCulture.DateTimeFormat.GetAbbreviatedDayName(entry.DayOfWeek) @entry.TimeText</span>
+                                            <span class="castle-siege-schedule-state">@entry.State.GetEnumCaption()</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card castle-siege-card castle-siege-administration">
+                <div class="card-header"><h2 class="h6 mb-0">@Resources.CastleSiegeAdministration</h2></div>
+                <div class="card-body">
+                    <div class="castle-siege-admin-grid">
+                        <section>
+                            <h3 class="castle-siege-label">@Resources.CastleSiegeStateAndOwner</h3>
+                            <div class="mb-3">
+                                <label for="castle-siege-state" class="form-label">@Resources.CastleSiegeForceState</label>
+                                <div class="input-group">
+                                    <select id="castle-siege-state" class="form-select" @bind="this._forcedState" disabled="@this._isWorking">
+                                        @foreach (var state in Enum.GetValues<CastleSiegeState>())
+                                        {
+                                            <option value="@state">@state</option>
+                                        }
+                                    </select>
+                                    <button type="button" class="btn btn-warning" @onclick="this.ForceStateAsync" disabled="@this._isWorking">@Resources.CastleSiegeForce</button>
+                                </div>
+                                <div class="form-text">@Resources.CastleSiegeForceStateHint</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="castle-siege-owner" class="form-label">@Resources.CastleSiegeChangeOwner</label>
+                                <div class="input-group">
+                                    <input id="castle-siege-owner" type="text" class="form-control" placeholder="@Resources.CastleSiegeGuildName" @bind="this.OwnerGuildName" disabled="@this._isWorking" />
+                                    <button type="button" class="btn btn-primary" @onclick="this.SetOwnerAsync" disabled="@this._isWorking"><span class="oi oi-cloud-upload" aria-hidden="true"></span> @Resources.Save</button>
+                                </div>
+                                <div class="form-text">@Resources.CastleSiegeChangeOwnerHint</div>
+                            </div>
+                            <button type="button" class="btn btn-outline-danger" @onclick="this.ResetCycleAsync" disabled="@this._isWorking">
+                                @Resources.CastleSiegeResetCycle
+                            </button>
+                        </section>
+                        <section>
+                            <h3 class="castle-siege-label">@Resources.CastleSiegeTaxesAndTribute</h3>
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-4">
+                                    <label for="castle-siege-chaos-tax" class="form-label">@Resources.CastleSiegeChaosTaxPercent</label>
+                                    <input id="castle-siege-chaos-tax" type="number" min="0" max="@CastleSiegeTaxProvider.MaximumPercentageTax" class="form-control" @bind="this._chaosTax" disabled="@this._isWorking" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="castle-siege-store-tax" class="form-label">@Resources.CastleSiegeStoreTaxPercent</label>
+                                    <input id="castle-siege-store-tax" type="number" min="0" max="@CastleSiegeTaxProvider.MaximumPercentageTax" class="form-control" @bind="this._storeTax" disabled="@this._isWorking" />
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="castle-siege-hunt-tax" class="form-label">@Resources.CastleSiegeHuntFee</label>
+                                    <input id="castle-siege-hunt-tax" type="number" min="0" max="@CastleSiegeTaxProvider.MaximumHuntTax" class="form-control" @bind="this._huntTax" disabled="@this._isWorking" />
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-primary" @onclick="this.SaveTaxesAsync" disabled="@this._isWorking"><span class="oi oi-cloud-upload" aria-hidden="true"></span> @Resources.CastleSiegeSaveTaxes</button>
+                                <button type="button" class="btn btn-outline-danger" @onclick="this.ClearTributeAsync" disabled="@this._isWorking">@Resources.CastleSiegeClearTribute</button>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card castle-siege-card castle-siege-npcs">
+                <div class="card-header"><h2 class="h6 mb-0">@Resources.CastleSiegeNpcStatus</h2></div>
                 <div class="table-responsive">
-                    <table class="table table-striped table-hover mb-0">
+                    <table class="table table-hover align-middle mb-0">
                         <thead>
                             <tr>
                                 <th>@Resources.CastleSiegeMonster</th>
@@ -221,6 +369,6 @@ else
                     </table>
                 </div>
             </div>
-        </div>
+        }
     }
-}
+</div>
