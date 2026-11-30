@@ -50,3 +50,15 @@
 .accounts-page ::deep td {
     vertical-align: middle;
 }
+
+.accounts-page ::deep .accounts-sort-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.accounts-page ::deep .accounts-characters {
+    white-space: nowrap;
+}

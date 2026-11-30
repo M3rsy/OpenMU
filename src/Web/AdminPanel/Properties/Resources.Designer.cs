@@ -121,6 +121,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Characters.
+        /// </summary>
+        public static string AccountsCharacters {
+            get {
+                return ResourceManager.GetString("AccountsCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Account security.
         /// </summary>
         public static string AccountSecurity {
@@ -162,6 +171,42 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string AccountsSearchPlaceholder {
             get {
                 return ResourceManager.GetString("AccountsSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort by.
+        /// </summary>
+        public static string AccountsSortBy {
+            get {
+                return ResourceManager.GetString("AccountsSortBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Login name.
+        /// </summary>
+        public static string AccountsSortLoginName {
+            get {
+                return ResourceManager.GetString("AccountsSortLoginName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Newest first.
+        /// </summary>
+        public static string AccountsSortNewestFirst {
+            get {
+                return ResourceManager.GetString("AccountsSortNewestFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Oldest first.
+        /// </summary>
+        public static string AccountsSortOldestFirst {
+            get {
+                return ResourceManager.GetString("AccountsSortOldestFirst", resourceCulture);
             }
         }
         

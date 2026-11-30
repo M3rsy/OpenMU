@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Persistence.InMemory;
 
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -121,6 +122,32 @@ public class PlayerInMemoryContext : InMemoryContext, IPlayerContext
             && (a.LoginName.Contains(text, StringComparison.OrdinalIgnoreCase) || a.EMail.Contains(text, StringComparison.OrdinalIgnoreCase)
                 || a.Characters.Any(c => c.Name.Contains(text, StringComparison.OrdinalIgnoreCase)))).OrderBy(a => a.LoginName).ThenBy(a => a.GetId()).ToList();
         return (matches.Skip(offset).Take(limit).ToList(), matches.Count);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<(IReadOnlyList<DataModel.Entities.Account> Accounts, int Total)> SearchAccountPageAsync(string text, DataModel.Entities.AccountState? state, int offset, int limit, ListSortDirection? registrationDateOrder, CancellationToken cancellationToken = default)
+    {
+        var accounts = await this.Provider.GetRepository<Account>().GetAllAsync(cancellationToken).ConfigureAwait(false);
+        var filtered = accounts.Where(a => (state == null || a.State == state)
+            && (a.LoginName.Contains(text, StringComparison.OrdinalIgnoreCase) || a.EMail.Contains(text, StringComparison.OrdinalIgnoreCase)
+                || a.Characters.Any(c => c.Name.Contains(text, StringComparison.OrdinalIgnoreCase))));
+        var matches = (registrationDateOrder switch
+        {
+            ListSortDirection.Descending => filtered.OrderByDescending(a => a.RegistrationDate).ThenBy(a => a.GetId()),
+            ListSortDirection.Ascending => filtered.OrderBy(a => a.RegistrationDate).ThenBy(a => a.GetId()),
+            _ => filtered.OrderBy(a => a.LoginName).ThenBy(a => a.GetId()),
+        }).ToList();
+        return (matches.Skip(offset).Take(limit).ToList(), matches.Count);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, int>> GetCharacterCountsAsync(IReadOnlyCollection<Guid> accountIds, CancellationToken cancellationToken = default)
+    {
+        var requested = accountIds.ToHashSet();
+        var accounts = await this.Provider.GetRepository<Account>().GetAllAsync(cancellationToken).ConfigureAwait(false);
+        return accounts
+            .Where(a => requested.Contains(a.GetId()) && a.Characters.Count > 0)
+            .ToDictionary(a => a.GetId(), a => a.Characters.Count);
     }
 
     /// <inheritdoc/>

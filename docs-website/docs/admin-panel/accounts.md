@@ -9,9 +9,11 @@ description: Search, create, ban and edit player accounts.
 **Navigation:** *Accounts* — route `/accounts`
 
 The header shows how many player accounts are registered (template and bot
-accounts aren't counted). The list shows the accounts ordered by login name: the
-login name with the e-mail address below it, the state, and the registration
-date. The circle with the initials is green while the account is logged in and
+accounts aren't counted). The list shows the login name with the e-mail address
+below it, the state, the number of characters, and the registration date. The
+**Characters** column shows `N / M`: the characters of the account and the
+maximum number of characters per account of the game configuration (just `N`
+when the configuration isn't available). The circle with the initials is green while the account is logged in and
 red when it is banned; an online account also gets an **Online** badge.
 
 ## Searching and filtering
@@ -22,11 +24,19 @@ character name. The tabs next to it show all accounts or only the `Normal`,
 list is paged and loaded on demand, so it stays usable with a large number of
 accounts.
 
+The **Sort by** select at the right orders the list by **Login name** (the
+default), **Newest first** or **Oldest first** (by registration date). The
+order is applied by the database together with the search and the state tab, so
+paging through a sorted list neither skips nor repeats accounts.
+
 ## Exporting accounts
 
 **Export CSV** at the top downloads the accounts which match the current search
-and state tab as a CSV file with the columns `LoginName`, `EMail`, `State` and
-`RegistrationDate` (UTC, ISO 8601). Secrets like the password hash or the
+and state tab, in the selected order, as a CSV file with the columns
+`LoginName`, `EMail`, `State`, `Characters` (the number of characters) and
+`RegistrationDate` (UTC, ISO 8601). The download accepts the optional query
+parameters `search`, `state` and `sort` (`newest` or `oldest`; by login name
+otherwise). Secrets like the password hash or the
 security code are never exported. Because the file contains e-mail addresses,
 the button and the download (`/admin/accounts/export`) need the operator role.
 A value which a spreadsheet would run as a formula (starting with `=`, `+`, `-`
