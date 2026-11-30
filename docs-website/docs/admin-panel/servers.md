@@ -11,18 +11,45 @@ description: Start and stop the sub-servers, add game and connect servers, send 
 This page lists every sub-server of your OpenMU installation — connect servers,
 game servers and the chat server — and is where you start and stop them.
 
-## The server list
+## Overview
+
+The four tiles at the top summarize the installation:
+
+| Tile | Meaning |
+|---|---|
+| Game servers | Started game servers / all game servers, and how many are stopped |
+| Players online | The players on all game servers, and the total capacity: the sum of the *Maximum Players* of all game servers, also the stopped ones. The capacity is left out when a game server doesn't limit its players |
+| Connect servers | The number of connect servers, with the client they expect and their port |
+| Chat server | The state of the chat server, and how many clients are connected to it |
+
+## Game servers
+
+The *Game servers* card lists the game servers, with the number of started and
+stopped ones in its header.
 
 | Column | Meaning |
 |---|---|
-| (icon) | For game servers: a link which opens the [live map](live-map.md) of that server |
-| Server name | The description of the server. Clicking it opens the server's configuration |
-| Player count | Current connections / maximum connections (`∞` when unlimited). For game servers, these are the logged in players and the *Maximum Players* of the server configuration |
-| Current state | `Stopped`, `Starting`, `Started`, `Stopping`, … |
-| Action | Start, stop and remove buttons |
+| Name | The description of the server, and below it the client which is expected to connect. Clicking the name opens the server's configuration |
+| ID | The server id |
+| Endpoint | The configured TCP port(s). The listeners accept connections on all network interfaces, so they are shown as `0.0.0.0:port` |
+| Players | Logged in players / *Maximum Players* (`∞` when unlimited), with a bar which turns red when more than 80 % of the places are taken |
+| Uptime | How long the server is running (see below) |
+| Status | `Started` (green), `Stopped` (grey), or a transition state like `Starting` (yellow) |
+| Actions | Opens the [live map](live-map.md) of the server; start, stop and remove buttons |
 
-The footer of the table shows the **total** number of online players over all
-game servers.
+The uptime is measured by the admin panel: it notes the moment in which it sees a
+server starting, and keeps it in memory only. A server which was already running
+when the admin panel started counts from the start of the admin panel, and the
+uptime starts over when the admin panel is restarted. The page refreshes the
+uptime every 30 seconds.
+
+## Connect servers and chat server
+
+Below the game servers, two cards list the connect servers (the expected client,
+the port and the state) and the chat server (its port and state), each with the
+same start and stop buttons. The number of current connections is shown below
+the name of each server. The endpoints and clients are read from the
+configuration of the servers; when it can't be loaded, a `—` is shown instead.
 
 A game server counts a player once it has logged in, until it disconnects.
 Clients which are still at the login screen don't take a place, so they can't
@@ -64,8 +91,8 @@ the running instance **and its configuration** are deleted.
 
 ### Reload configuration and restart all game servers
 
-The button at the bottom of the table reloads the game configuration from the
-database and restarts all game servers with it. Use it after you changed
+The **Reload and restart** button at the top of the page reloads the game
+configuration from the database and restarts all game servers with it. Use it after you changed
 configuration data (rates, drops, monsters) and want it to take effect without
 restarting the whole process.
 
@@ -113,7 +140,7 @@ requirements are loaded when the game server starts.
 
 ### Add a game server
 
-The **+ Game server** button opens a small form:
+The **+ Add game server** button at the top of the page opens a small form:
 
 | Field | Meaning |
 |---|---|
@@ -156,7 +183,7 @@ game server, which is not supported yet.
 
 ### Add a connect server
 
-The **+ Connect server** button asks for the server id, a description, the
+The **+ Connect Server** button at the top of the page asks for the server id, a description, the
 expected client and the network port. A connect server serves the server list to
 the game client and then redirects it to the chosen game server.
 
@@ -167,7 +194,7 @@ forward it in your router or docker compose file. See [Ports](../reference/ports
 
 ## Global messages
 
-The card at the top of the page sends a message to the players.
+The *Global Message* card below the server lists sends a message to the players.
 
 1. Type the text.
 2. Choose the message type:

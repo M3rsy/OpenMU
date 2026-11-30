@@ -1,0 +1,18 @@
+.server-players {
+    min-width: 7rem;
+}
+
+.server-players .admin-meter {
+    margin-top: 0.35rem;
+    max-width: 8rem;
+}
+
+/* A load above 80 percent is shown in red. */
+td .admin-meter.server-load-high > span {
+    background: var(--admin-danger);
+}
+
+.server-actions .btn {
+    line-height: 1;
+    padding: 0.3rem 0.45rem;
+}

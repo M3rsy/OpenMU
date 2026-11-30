@@ -2836,4 +2836,67 @@
   <data name="Configure" xml:space="preserve">
     <value>Configure</value>
   </data>
+  <data name="ServerUptimeDaysHours" xml:space="preserve">
+    <value>{0}d {1}h</value>
+  </data>
+  <data name="ServerUptimeHoursMinutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="ServerUptimeMinutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="ServersAddGameServer" xml:space="preserve">
+    <value>Add game server</value>
+  </data>
+  <data name="ServersClient" xml:space="preserve">
+    <value>Client</value>
+  </data>
+  <data name="ServersConnectedClients" xml:space="preserve">
+    <value>{0} connected clients</value>
+  </data>
+  <data name="ServersConnectServers" xml:space="preserve">
+    <value>Connect servers</value>
+  </data>
+  <data name="ServersEndpoint" xml:space="preserve">
+    <value>Endpoint</value>
+  </data>
+  <data name="ServersGameServers" xml:space="preserve">
+    <value>Game servers</value>
+  </data>
+  <data name="ServersGameServersDescription" xml:space="preserve">
+    <value>Each server hosts its own maps and player slots</value>
+  </data>
+  <data name="ServersId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="ServersNoChatServer" xml:space="preserve">
+    <value>No chat server</value>
+  </data>
+  <data name="ServersOpenLiveMap" xml:space="preserve">
+    <value>Open the live map of {0}</value>
+  </data>
+  <data name="ServersPort" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="ServersReloadAndRestart" xml:space="preserve">
+    <value>Reload and restart</value>
+  </data>
+  <data name="ServersRunningCount" xml:space="preserve">
+    <value>{0} running</value>
+  </data>
+  <data name="ServersService" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="ServersStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ServersStoppedCount" xml:space="preserve">
+    <value>{0} stopped</value>
+  </data>
+  <data name="ServersSubtitle" xml:space="preserve">
+    <value>Game servers, connect servers and chat</value>
+  </data>
+  <data name="ServersTotalCapacity" xml:space="preserve">
+    <value>of {0} total capacity</value>
+  </data>
 </root>
