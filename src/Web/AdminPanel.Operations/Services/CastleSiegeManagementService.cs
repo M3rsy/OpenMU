@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Web.AdminPanel.Services;
 
+using System.Globalization;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.GameLogic;
 using MUnique.OpenMU.GameLogic.CastleSiege;
@@ -163,7 +164,7 @@ public sealed class CastleSiegeManagementService
         }
 
         return new CastleSiegeConfigurationInfo(
-            configuration.CastleSiegeMapDefinition?.Name,
+            configuration.CastleSiegeMapDefinition?.Name.GetTranslation(CultureInfo.CurrentUICulture),
             context.ServerTimeZone,
             configuration.StateSchedule.ToList());
     }
