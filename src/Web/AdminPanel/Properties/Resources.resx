@@ -1251,6 +1251,66 @@
   <data name="CastleSiegeErrorUnexpected" xml:space="preserve">
     <value>The Castle Siege operation failed unexpectedly. Check the server log for details.</value>
   </data>
+  <data name="CastleSiegeAdministration" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="CastleSiegeBattleInProgress" xml:space="preserve">
+    <value>Battle in progress</value>
+  </data>
+  <data name="CastleSiegeCastleOwner" xml:space="preserve">
+    <value>Castle owner</value>
+  </data>
+  <data name="CastleSiegeCastleTaxes" xml:space="preserve">
+    <value>Castle taxes</value>
+  </data>
+  <data name="CastleSiegeCountdown" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="CastleSiegeCurrentPhase" xml:space="preserve">
+    <value>Current phase</value>
+  </data>
+  <data name="CastleSiegeEndsIn" xml:space="preserve">
+    <value>ends in {0}</value>
+  </data>
+  <data name="CastleSiegeLord" xml:space="preserve">
+    <value>Lord {0}</value>
+  </data>
+  <data name="CastleSiegeNextBattle" xml:space="preserve">
+    <value>Next battle</value>
+  </data>
+  <data name="CastleSiegeNoSchedule" xml:space="preserve">
+    <value>No siege schedule is configured.</value>
+  </data>
+  <data name="CastleSiegeNotScheduled" xml:space="preserve">
+    <value>Not scheduled</value>
+  </data>
+  <data name="CastleSiegeRegistered" xml:space="preserve">
+    <value>Registered</value>
+  </data>
+  <data name="CastleSiegeRegisteredGuildsSubtitle" xml:space="preserve">
+    <value>{0} guild(s) registered for the current cycle (phase: {1}).</value>
+  </data>
+  <data name="CastleSiegeRoleAttacker" xml:space="preserve">
+    <value>Attacker</value>
+  </data>
+  <data name="CastleSiegeRoleDefender" xml:space="preserve">
+    <value>Defender</value>
+  </data>
+  <data name="CastleSiegeScheduleTimeZone" xml:space="preserve">
+    <value>Server time zone: {0}</value>
+  </data>
+  <data name="CastleSiegeSkipToNextPhase" xml:space="preserve">
+    <value>Skip to next phase</value>
+  </data>
+  <data name="CastleSiegeSkipToNextPhaseHint" xml:space="preserve">
+    <value>Forces the next scheduled phase: {0}</value>
+  </data>
+  <data name="CastleSiegeSubtitle" xml:space="preserve">
+    <value>{0} · weekly siege cycle</value>
+  </data>
+  <data name="CastleSiegeWeeklySchedule" xml:space="preserve">
+    <value>Weekly schedule</value>
+  </data>
   <data name="ArchivedSessions" xml:space="preserve">
     <value>Archived sessions</value>
   </data>

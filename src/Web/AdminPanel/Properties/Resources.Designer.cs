@@ -1975,6 +1975,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Administration.
+        /// </summary>
+        public static string CastleSiegeAdministration {
+            get {
+                return ResourceManager.GetString("CastleSiegeAdministration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alive.
         /// </summary>
         public static string CastleSiegeAlive {
@@ -1989,6 +1998,33 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CastleSiegeAllInOneHint {
             get {
                 return ResourceManager.GetString("CastleSiegeAllInOneHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Battle in progress.
+        /// </summary>
+        public static string CastleSiegeBattleInProgress {
+            get {
+                return ResourceManager.GetString("CastleSiegeBattleInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle owner.
+        /// </summary>
+        public static string CastleSiegeCastleOwner {
+            get {
+                return ResourceManager.GetString("CastleSiegeCastleOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle taxes.
+        /// </summary>
+        public static string CastleSiegeCastleTaxes {
+            get {
+                return ResourceManager.GetString("CastleSiegeCastleTaxes", resourceCulture);
             }
         }
         
@@ -2110,6 +2146,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to in {0}.
+        /// </summary>
+        public static string CastleSiegeCountdown {
+            get {
+                return ResourceManager.GetString("CastleSiegeCountdown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current phase.
+        /// </summary>
+        public static string CastleSiegeCurrentPhase {
+            get {
+                return ResourceManager.GetString("CastleSiegeCurrentPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Castle Siege registrations were cleared and Idle1 was scheduled..
         /// </summary>
         public static string CastleSiegeCycleReset {
@@ -2133,6 +2187,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CastleSiegeEconomy {
             get {
                 return ResourceManager.GetString("CastleSiegeEconomy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ends in {0}.
+        /// </summary>
+        public static string CastleSiegeEndsIn {
+            get {
+                return ResourceManager.GetString("CastleSiegeEndsIn", resourceCulture);
             }
         }
         
@@ -2380,6 +2443,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lord {0}.
+        /// </summary>
+        public static string CastleSiegeLord {
+            get {
+                return ResourceManager.GetString("CastleSiegeLord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The page shows a snapshot. Use Refresh to load current Castle Siege state..
         /// </summary>
         public static string CastleSiegeManualRefreshHint {
@@ -2416,11 +2488,38 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Next battle.
+        /// </summary>
+        public static string CastleSiegeNextBattle {
+            get {
+                return ResourceManager.GetString("CastleSiegeNextBattle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No guilds are registered..
         /// </summary>
         public static string CastleSiegeNoRegisteredGuilds {
             get {
                 return ResourceManager.GetString("CastleSiegeNoRegisteredGuilds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No siege schedule is configured..
+        /// </summary>
+        public static string CastleSiegeNoSchedule {
+            get {
+                return ResourceManager.GetString("CastleSiegeNoSchedule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not scheduled.
+        /// </summary>
+        public static string CastleSiegeNotScheduled {
+            get {
+                return ResourceManager.GetString("CastleSiegeNotScheduled", resourceCulture);
             }
         }
         
@@ -2479,11 +2578,29 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Registered.
+        /// </summary>
+        public static string CastleSiegeRegistered {
+            get {
+                return ResourceManager.GetString("CastleSiegeRegistered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Registered guilds.
         /// </summary>
         public static string CastleSiegeRegisteredGuilds {
             get {
                 return ResourceManager.GetString("CastleSiegeRegisteredGuilds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} guild(s) registered for the current cycle (phase: {1})..
+        /// </summary>
+        public static string CastleSiegeRegisteredGuildsSubtitle {
+            get {
+                return ResourceManager.GetString("CastleSiegeRegisteredGuildsSubtitle", resourceCulture);
             }
         }
         
@@ -2524,11 +2641,56 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Attacker.
+        /// </summary>
+        public static string CastleSiegeRoleAttacker {
+            get {
+                return ResourceManager.GetString("CastleSiegeRoleAttacker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Defender.
+        /// </summary>
+        public static string CastleSiegeRoleDefender {
+            get {
+                return ResourceManager.GetString("CastleSiegeRoleDefender", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Save taxes.
         /// </summary>
         public static string CastleSiegeSaveTaxes {
             get {
                 return ResourceManager.GetString("CastleSiegeSaveTaxes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server time zone: {0}.
+        /// </summary>
+        public static string CastleSiegeScheduleTimeZone {
+            get {
+                return ResourceManager.GetString("CastleSiegeScheduleTimeZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip to next phase.
+        /// </summary>
+        public static string CastleSiegeSkipToNextPhase {
+            get {
+                return ResourceManager.GetString("CastleSiegeSkipToNextPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forces the next scheduled phase: {0}.
+        /// </summary>
+        public static string CastleSiegeSkipToNextPhaseHint {
+            get {
+                return ResourceManager.GetString("CastleSiegeSkipToNextPhaseHint", resourceCulture);
             }
         }
         
@@ -2587,6 +2749,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} · weekly siege cycle.
+        /// </summary>
+        public static string CastleSiegeSubtitle {
+            get {
+                return ResourceManager.GetString("CastleSiegeSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Taxes and tribute.
         /// </summary>
         public static string CastleSiegeTaxesAndTribute {
@@ -2628,6 +2799,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CastleSiegeUnoccupied {
             get {
                 return ResourceManager.GetString("CastleSiegeUnoccupied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weekly schedule.
+        /// </summary>
+        public static string CastleSiegeWeeklySchedule {
+            get {
+                return ResourceManager.GetString("CastleSiegeWeeklySchedule", resourceCulture);
             }
         }
         

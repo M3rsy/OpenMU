@@ -149,6 +149,69 @@ public sealed class CastleSiegeManagementService
             : administration.RemoveRegistrationAsync(context, guildId);
     }
 
+    /// <summary>
+    /// Gets the Castle Siege configuration of a game server for display, e.g. the siege map and the weekly schedule.
+    /// </summary>
+    /// <param name="gameServerId">The game-server identifier.</param>
+    /// <returns>The configuration; or <see langword="null"/>, if the game server or its Castle Siege configuration isn't available.</returns>
+    public CastleSiegeConfigurationInfo? GetConfiguration(int gameServerId)
+    {
+        var (_, context, _) = this.Resolve(gameServerId);
+        if (context?.Configuration.CastleSiegeConfiguration is not { } configuration)
+        {
+            return null;
+        }
+
+        return new CastleSiegeConfigurationInfo(
+            configuration.CastleSiegeMapDefinition?.Name,
+            context.ServerTimeZone,
+            configuration.StateSchedule.ToList());
+    }
+
+    /// <summary>
+    /// Gets display details of guilds, like the guild master, the alliance and the logo.
+    /// </summary>
+    /// <param name="gameServerId">The game-server identifier.</param>
+    /// <param name="guildIds">The persistent guild identifiers.</param>
+    /// <returns>The details by guild identifier. Unknown guilds are omitted.</returns>
+    public async ValueTask<IReadOnlyDictionary<Guid, CastleSiegeGuildDetails>> GetGuildDetailsAsync(int gameServerId, IReadOnlyCollection<Guid> guildIds)
+    {
+        var (_, context, _) = this.Resolve(gameServerId);
+        if (context is null || guildIds.Count == 0)
+        {
+            return new Dictionary<Guid, CastleSiegeGuildDetails>();
+        }
+
+        using var guildContext = context.PersistenceContextProvider.CreateNewGuildContext();
+        var masterNames = await guildContext.GetGuildMasterNamesAsync().ConfigureAwait(false);
+        var guilds = new List<DataModel.Entities.Guild>();
+        foreach (var guildId in guildIds.Distinct())
+        {
+            if (await guildContext.GetByIdAsync<DataModel.Entities.Guild>(guildId).ConfigureAwait(false) is { } guild)
+            {
+                guilds.Add(guild);
+            }
+        }
+
+        var allianceMasterIds = await guildContext
+            .GetAllianceMasterIdsAsync(guilds.Where(guild => guild.AllianceGuild is null).Select(guild => guild.Id).ToList())
+            .ConfigureAwait(false);
+        return guilds.ToDictionary(
+            guild => guild.Id,
+            guild =>
+            {
+                var alliance = guild.AllianceGuild as DataModel.Entities.Guild
+                               ?? (allianceMasterIds.Contains(guild.Id) ? guild : null);
+                return new CastleSiegeGuildDetails(
+                    guild.Id,
+                    guild.Name,
+                    masterNames.GetValueOrDefault(guild.Id),
+                    alliance?.Id,
+                    alliance?.Name,
+                    guild.Logo);
+            });
+    }
+
     private (CastleSiegeAdministration? Administration, IGameServerContext? Context, CastleSiegeAdministrationError Error) Resolve(int gameServerId)
     {
         var server = this._serverProvider.Servers
@@ -172,4 +235,32 @@ public sealed class CastleSiegeManagementService
             ? (null, contextProvider.Context, CastleSiegeAdministrationError.PlugInInactive)
             : (new CastleSiegeAdministration(plugIn), contextProvider.Context, CastleSiegeAdministrationError.None);
     }
+
+    /// <summary>
+    /// The Castle Siege configuration of a game server, for display.
+    /// </summary>
+    /// <param name="MapName">The name of the map on which the siege takes place.</param>
+    /// <param name="ServerTimeZone">The server time zone in which the schedule is interpreted.</param>
+    /// <param name="Schedule">The configured weekly state schedule.</param>
+    public sealed record CastleSiegeConfigurationInfo(
+        string? MapName,
+        TimeZoneInfo ServerTimeZone,
+        IReadOnlyList<CastleSiegeStateScheduleEntry> Schedule);
+
+    /// <summary>
+    /// Display details of a guild which takes part in the Castle Siege.
+    /// </summary>
+    /// <param name="GuildId">The persistent guild identifier.</param>
+    /// <param name="GuildName">The guild name.</param>
+    /// <param name="MasterName">The name of the guild master, if known.</param>
+    /// <param name="AllianceGuildId">The identifier of the alliance master guild, if the guild belongs to an alliance.</param>
+    /// <param name="AllianceName">The name of the alliance master guild, if the guild belongs to an alliance.</param>
+    /// <param name="Logo">The guild logo.</param>
+    public sealed record CastleSiegeGuildDetails(
+        Guid GuildId,
+        string? GuildName,
+        string? MasterName,
+        Guid? AllianceGuildId,
+        string? AllianceName,
+        byte[]? Logo);
 }
