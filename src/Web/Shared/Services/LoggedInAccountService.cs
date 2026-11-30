@@ -95,6 +95,18 @@ public class LoggedInAccountService : IDataService<LoggedInAccount>, ISupportDat
     }
 
     /// <summary>
+    /// Gets the details of the selected characters and connections of the accounts which are online
+    /// on the in-process game servers, by login name (case-insensitive).
+    /// Empty when the servers run in another process (distributed deployment).
+    /// </summary>
+    /// <returns>The details by login name.</returns>
+    public async Task<IReadOnlyDictionary<string, CharacterDetails>> GetCharacterDetailsAsync()
+    {
+        var playerLookup = await this.GetPlayerLookupAsync().ConfigureAwait(false);
+        return playerLookup.ToDictionary(entry => entry.Key, entry => entry.Value.Details, StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Builds a lookup of account login name to character, guild and party info from the in-process game servers.
     /// Empty when the servers run in another process (distributed deployment).
     /// The lookup is cached for a few seconds: building it copies the whole player list of every
@@ -128,7 +140,15 @@ public class LoggedInAccountService : IDataService<LoggedInAccount>, ISupportDat
                 }
 
                 var (partyMaster, partySize) = PartyDisplay.From(player.Party);
-                result.TryAdd(loginName, new PlayerInfo(player.SelectedCharacter?.Name, partyMaster, partySize, player.GuildStatus?.GuildId));
+                var character = player.SelectedCharacter;
+                var details = new CharacterDetails(
+                    character?.CharacterClass?.Name,
+                    character is null ? 0 : player.Level,
+                    character is null ? null : player.CurrentMap?.Definition.Name ?? character.CurrentMap?.Name,
+                    character?.PositionX ?? 0,
+                    character?.PositionY ?? 0,
+                    (player as IHasIpAddress)?.IpAddress);
+                result.TryAdd(loginName, new PlayerInfo(character?.Name, partyMaster, partySize, player.GuildStatus?.GuildId, details));
             }
         }
 
@@ -147,5 +167,16 @@ public class LoggedInAccountService : IDataService<LoggedInAccount>, ISupportDat
         return result;
     }
 
-    private sealed record PlayerInfo(string? CharacterName, string? PartyMaster, int PartySize, uint? GuildId, GuildNames.GuildInfo? Guild = null);
+    /// <summary>
+    /// The details of the selected character and the connection of an online account.
+    /// </summary>
+    /// <param name="ClassName">The name of the character class, if a character is selected.</param>
+    /// <param name="Level">The level of the character; 0 if no character is selected.</param>
+    /// <param name="MapName">The name of the map on which the character is, if a character is selected.</param>
+    /// <param name="X">The x coordinate of the character on the map.</param>
+    /// <param name="Y">The y coordinate of the character on the map.</param>
+    /// <param name="IpAddress">The IP address of the connection, if available.</param>
+    public sealed record CharacterDetails(LocalizedString? ClassName, int Level, LocalizedString? MapName, byte X, byte Y, string? IpAddress);
+
+    private sealed record PlayerInfo(string? CharacterName, string? PartyMaster, int PartySize, uint? GuildId, CharacterDetails Details, GuildNames.GuildInfo? Guild = null);
 }

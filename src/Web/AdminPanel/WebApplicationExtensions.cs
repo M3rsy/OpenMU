@@ -112,6 +112,8 @@ public static class WebApplicationExtensions
         services.AddScoped<CastleSiegeManagementService>();
         services.AddSingleton<OnlinePlayerHistory>();
         services.AddHostedService(serviceProvider => serviceProvider.GetRequiredService<OnlinePlayerHistory>());
+        services.AddSingleton<OnlineSessionTracker>();
+        services.AddHostedService(serviceProvider => serviceProvider.GetRequiredService<OnlineSessionTracker>());
         services.AddSingleton<ServerUptimeTracker>();
         services.AddHostedService(serviceProvider => serviceProvider.GetRequiredService<ServerUptimeTracker>());
         services.AddScoped<IChangeNotificationService, ChangeNotificationService>();
