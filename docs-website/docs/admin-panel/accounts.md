@@ -8,17 +8,33 @@ description: Search, create, ban and edit player accounts.
 
 **Navigation:** *Accounts* — route `/accounts`
 
-The account list shows all accounts ordered by login name, with their state and
-e-mail address.
+The header shows how many player accounts are registered (template and bot
+accounts aren't counted). The list shows the accounts ordered by login name: the
+login name with the e-mail address below it, the state, and the registration
+date. The circle with the initials is green while the account is logged in and
+red when it is banned; an online account also gets an **Online** badge.
 
-## Searching
+## Searching and filtering
 
-The search box above the list filters by login name. The list is paged and
-loaded on demand, so it stays usable with a large number of accounts.
+The search box above the list filters by login name, e-mail address and
+character name. The tabs next to it show all accounts or only the `Normal`,
+`Banned` or `TemporarilyBanned` ones; they can be combined with the search. The
+list is paged and loaded on demand, so it stays usable with a large number of
+accounts.
+
+## Exporting accounts
+
+**Export CSV** at the top downloads the accounts which match the current search
+and state tab as a CSV file with the columns `LoginName`, `EMail`, `State` and
+`RegistrationDate` (UTC, ISO 8601). Secrets like the password hash or the
+security code are never exported. Because the file contains e-mail addresses,
+the button and the download (`/admin/accounts/export`) need the operator role.
+A value which a spreadsheet would run as a formula (starting with `=`, `+`, `-`
+or `@`) is prefixed with `'`.
 
 ## Creating an account
 
-The **Create** button at the bottom opens a dialog which asks for the login name,
+The **Create** button at the top opens a dialog which asks for the login name,
 the password and (optionally) an e-mail address. The password is hashed by the
 server — you never store it in plain text.
 

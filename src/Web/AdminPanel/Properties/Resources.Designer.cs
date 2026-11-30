@@ -110,6 +110,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("Accounts", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All accounts.
+        /// </summary>
+        public static string AccountsAllAccounts {
+            get {
+                return ResourceManager.GetString("AccountsAllAccounts", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Account security.
@@ -117,6 +126,42 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string AccountSecurity {
             get {
                 return ResourceManager.GetString("AccountSecurity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Export CSV.
+        /// </summary>
+        public static string AccountsExportCsv {
+            get {
+                return ResourceManager.GetString("AccountsExportCsv", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string AccountsOnline {
+            get {
+                return ResourceManager.GetString("AccountsOnline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} player accounts registered.
+        /// </summary>
+        public static string AccountsRegisteredCount {
+            get {
+                return ResourceManager.GetString("AccountsRegisteredCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search by login name or email….
+        /// </summary>
+        public static string AccountsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("AccountsSearchPlaceholder", resourceCulture);
             }
         }
         

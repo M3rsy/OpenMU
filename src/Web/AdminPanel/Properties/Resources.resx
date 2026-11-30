@@ -2956,4 +2956,19 @@
   <data name="LogViewerWarnings" xml:space="preserve">
     <value>Warnings</value>
   </data>
+  <data name="AccountsAllAccounts" xml:space="preserve">
+    <value>All accounts</value>
+  </data>
+  <data name="AccountsExportCsv" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="AccountsOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="AccountsRegisteredCount" xml:space="preserve">
+    <value>{0} player accounts registered</value>
+  </data>
+  <data name="AccountsSearchPlaceholder" xml:space="preserve">
+    <value>Search by login name or email…</value>
+  </data>
 </root>
