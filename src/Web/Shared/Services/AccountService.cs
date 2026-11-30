@@ -30,6 +30,8 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
 
     private string _searchFilter = string.Empty;
 
+    private AccountState? _stateFilter;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="AccountService"/> class.
     /// </summary>
@@ -77,8 +79,41 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
     }
 
     /// <summary>
+    /// Gets or sets the state filter. When it's <see langword="null"/>, accounts of all states are listed.
+    /// </summary>
+    public AccountState? StateFilter
+    {
+        get
+        {
+            return this._stateFilter;
+        }
+        set
+        {
+            if (this._stateFilter != value)
+            {
+                this._stateFilter = value;
+                this.DataChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the number of registered player accounts, without template and bot accounts.
+    /// </summary>
+    /// <returns>The number of registered player accounts.</returns>
+    public async Task<int> GetRegisteredAccountCountAsync()
+    {
+        var playerContext = (IPlayerContext)await this._dataSource.GetContextAsync().ConfigureAwait(false);
+        var statistics = await playerContext.GetAccountStatisticsAsync(DateTime.UtcNow).ConfigureAwait(false);
+        return statistics.AccountCount;
+    }
+
+    /// <summary>
     /// Returns a slice of the account list, defined by an offset and a count.
     /// </summary>
+    /// <remarks>
+    /// The search text matches login names, e-mail addresses and character names.
+    /// </remarks>
     /// <param name="offset">The offset.</param>
     /// <param name="count">The count.</param>
     /// <returns>A slice of the account list, defined by an offset and a count.</returns>
@@ -88,19 +123,20 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
         {
             var playerContext = (IPlayerContext)await this._dataSource.GetContextAsync().ConfigureAwait(false);
             var filter = this.SearchFilter.Trim();
-            if (string.IsNullOrWhiteSpace(filter))
+            var state = this.StateFilter;
+            if (string.IsNullOrWhiteSpace(filter) && state is null)
             {
                 return (await playerContext.GetAccountsOrderedByLoginNameAsync(offset, count).ConfigureAwait(false)).ToList();
             }
 
-            var results = (await playerContext.SearchAccountsAsync(filter, offset, count).ConfigureAwait(false)).ToList();
+            var (results, _) = await playerContext.SearchAccountPageAsync(filter, state, offset, count).ConfigureAwait(false);
             if (results.Count == 0 && offset > 0)
             {
                 // The filter narrowed the result set down to less entries than the current page offset - show the first page instead.
-                results = (await playerContext.SearchAccountsAsync(filter, 0, count).ConfigureAwait(false)).ToList();
+                (results, _) = await playerContext.SearchAccountPageAsync(filter, state, 0, count).ConfigureAwait(false);
             }
 
-            return results;
+            return results.ToList();
         }
         catch
         {

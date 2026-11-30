@@ -4,45 +4,94 @@
 @using MUnique.OpenMU.Persistence;
 @using Resources = MUnique.OpenMU.Web.AdminPanel.Properties.Resources
 
-@inject AccountService _accountService;
-
 @{
   var title = typeof(Account).GetPluralizedTypeCaption();
 }
 <PageTitle>OpenMU: @title</PageTitle>
 <Breadcrumb IsFirstFromRoot="true" Caption="@title" />
-<h1>@title</h1>
+<div class="admin-page accounts-page">
+    <div class="admin-page-header">
+        <div>
+            <h1>@title</h1>
+            @if (this._accountCount is { } accountCount)
+            {
+                <p class="accounts-count">@string.Format(Resources.AccountsRegisteredCount, accountCount.ToString("N0"))</p>
+            }
+        </div>
+        <div class="admin-page-actions">
+            <AuthorizeView Policy="@AdminPolicies.Operator">
+                <a href="@this.ExportUrl" class="btn btn-secondary accounts-export" download><span class="oi oi-data-transfer-download me-1" aria-hidden="true"></span>@Resources.AccountsExportCsv</a>
+            </AuthorizeView>
+            <button type="button" class="btn btn-primary accounts-create" @onclick="@this.AccountService.CreateNewInModalDialogAsync"><span class="oi oi-plus me-1" aria-hidden="true"></span>@Resources.Create</button>
+        </div>
+    </div>
 
-<div class="table-responsive">
-    <DataTable TItem=@Account>
-        <TableHeader>
-            <th class="col-1">@typeof(Account).GetPropertyCaption(nameof(Account.LoginName))</th>
-            <th class="col-1">@typeof(Account).GetPropertyCaption(nameof(Account.State))</th>
-            <th class="col-2">@typeof(Account).GetPropertyCaption(nameof(Account.EMail))</th>
-            <th class="col-2">@Resources.Action</th>
-        </TableHeader>
-        <SearchHeader>
-            <SearchInput @bind-Value="this._accountService.SearchFilter" AutoFocus="true" />
-        </SearchHeader>
-        <ItemTemplate Context="item">
-            <td>@item.LoginName</td>
-            <td>@item.State.GetEnumCaption()</td>
-            <td>@item.EMail</td>
-            <td>
-                <AuthorizeView Policy="@AdminPolicies.Operator">
-                    <NavLink href="@($"edit-account/{item.GetId()}/{typeof(Account).FullName}/{item.GetId()}")" class="btn btn-primary me-1"><span class="oi oi-pencil" aria-hidden="true"></span> @Resources.Edit</NavLink>
-                    <NavLink href="@($"accounts/{Uri.EscapeDataString(item.LoginName)}/links")" class="btn btn-secondary me-1"><span class="oi oi-link-intact" aria-hidden="true"></span> @Resources.ExternalLinks</NavLink>
-                </AuthorizeView>
-                <AuthorizeView Policy="@AdminPolicies.CashShop">
-                    <NavLink href="@($"accounts/{Uri.EscapeDataString(item.LoginName)}/cash-shop")" class="btn btn-secondary"><span class="oi oi-dollar" aria-hidden="true"></span> @Resources.CashShopCoins</NavLink>
-                </AuthorizeView>
-            </td>
-        </ItemTemplate>
-        <TableFooter>
-            <td><button type="button" class="btn btn-primary" @onclick="@this._accountService.CreateNewInModalDialogAsync"><span class="oi oi-plus" aria-hidden="true"></span> @Resources.Create</button></td>
-            <td></td>
-            <td></td>
-            <td></td>
-        </TableFooter>
-    </DataTable>
+    <div class="admin-toolbar">
+        <SearchInput @bind-Value="this.AccountService.SearchFilter" AutoFocus="true" Placeholder="@Resources.AccountsSearchPlaceholder" Class="accounts-search" />
+        <ul class="nav nav-pills admin-tabs" role="tablist" aria-label="@typeof(Account).GetPropertyCaption(nameof(Account.State))">
+            @foreach (var state in StateTabs)
+            {
+                var isActive = this.AccountService.StateFilter == state;
+                <li class="nav-item" role="presentation">
+                    <button type="button" role="tab" aria-selected="@(isActive ? "true" : "false")"
+                            class="nav-link @(isActive ? "active" : null)"
+                            @onclick="() => this.AccountService.StateFilter = state">
+                        @GetStateTabCaption(state)
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="card accounts-card">
+        <div class="card-header"><h2 class="h6 mb-0">@(this.AccountService.StateFilter is { } selected ? selected.GetEnumCaption() : Resources.AccountsAllAccounts)</h2></div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <DataTable TItem=@Account>
+                    <TableHeader>
+                        <th>@typeof(Account).GetPropertyCaption(nameof(Account.LoginName))</th>
+                        <th>@typeof(Account).GetPropertyCaption(nameof(Account.State))</th>
+                        <th>@typeof(Account).GetPropertyCaption(nameof(Account.RegistrationDate))</th>
+                        <th class="text-end">@Resources.Action</th>
+                    </TableHeader>
+                    <ItemTemplate Context="item">
+                        <td>
+                            <div class="accounts-identity">
+                                <span class="admin-avatar @GetAvatarClass(item)" aria-hidden="true">@GetInitials(item.LoginName)</span>
+                                <div class="accounts-name">
+                                    <div class="fw-semibold">@item.LoginName</div>
+                                    @if (!string.IsNullOrEmpty(item.EMail))
+                                    {
+                                        <div class="admin-subtle">@item.EMail</div>
+                                    }
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            @if (this.IsOnline(item))
+                            {
+                                <span class="admin-badge admin-badge-ok me-1">@Resources.AccountsOnline</span>
+                            }
+                            @if (!this.IsOnline(item) || item.State != AccountState.Normal)
+                            {
+                                <span class="admin-badge @GetStateBadgeClass(item.State)">@item.State.GetEnumCaption()</span>
+                            }
+                        </td>
+                        <td class="admin-subtle">@item.RegistrationDate.ToString("d")</td>
+                        <td class="text-end">
+                            <div class="accounts-actions">
+                                <AuthorizeView Policy="@AdminPolicies.Operator">
+                                    <NavLink href="@($"edit-account/{item.GetId()}/{typeof(Account).FullName}/{item.GetId()}")" class="btn btn-sm btn-secondary"><span class="oi oi-pencil" aria-hidden="true"></span> @Resources.Edit</NavLink>
+                                    <NavLink href="@($"accounts/{Uri.EscapeDataString(item.LoginName)}/links")" class="btn btn-sm btn-secondary"><span class="oi oi-link-intact" aria-hidden="true"></span> @Resources.ExternalLinks</NavLink>
+                                </AuthorizeView>
+                                <AuthorizeView Policy="@AdminPolicies.CashShop">
+                                    <NavLink href="@($"accounts/{Uri.EscapeDataString(item.LoginName)}/cash-shop")" class="btn btn-sm btn-secondary"><span class="oi oi-dollar" aria-hidden="true"></span> @Resources.CashShopCoins</NavLink>
+                                </AuthorizeView>
+                            </div>
+                        </td>
+                    </ItemTemplate>
+                </DataTable>
+            </div>
+        </div>
+    </div>
 </div>
