@@ -116,20 +116,8 @@ opened; reload the page to update them.
 
 ## Leaderboards
 
-The *Leaderboards* page ranks the characters by their results in the mini games,
-like Blood Castle, Devil Square and Chaos Castle. There is a tab for each mini
-game type, and all levels of a type (e.g. Blood Castle 1 to 8) are combined.
-
-For each character it shows the sum of the scores, the best score of a single
-game and the number of played games, ordered by the sum of the scores. The
-period can be limited to the last 7 or 30 days. The 100 best characters are
-shown; characters of bots and template accounts are not ranked.
-
-A mini game only has a leaderboard when it saves its results: enable
-*Save Ranking Statistics* of the mini game definition in the
-[game configuration](game-configuration.md). In a freshly initialized database,
-this is the case for Blood Castle, Devil Square and Chaos Castle. Agents read
-the same leaderboards with the `minigames_leaderboard` [MCP tool](mcp.md).
+The *Leaderboards* page ranks the characters by their mini game results and by
+their level. See [Leaderboards](leaderboards.md) for the details.
 
 ## A note about the edit pages
 
