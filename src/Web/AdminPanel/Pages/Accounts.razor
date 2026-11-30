@@ -2,6 +2,7 @@
 @using MUnique.OpenMU.DataModel
 @using MUnique.OpenMU.DataModel.Entities;
 @using MUnique.OpenMU.Persistence;
+@using MUnique.OpenMU.Web.AdminPanel.Services
 @using Resources = MUnique.OpenMU.Web.AdminPanel.Properties.Resources
 
 @{
@@ -41,6 +42,14 @@
                 </li>
             }
         </ul>
+        <label class="accounts-sort-label">
+            <span class="admin-subtle">@Resources.AccountsSortBy</span>
+            <select class="form-select form-select-sm w-auto accounts-sort" value="@this.SortValue" @onchange="this.OnSortChanged">
+                <option value="@AccountCsvExporter.LoginNameSortValue">@Resources.AccountsSortLoginName</option>
+                <option value="@AccountCsvExporter.NewestFirstSortValue">@Resources.AccountsSortNewestFirst</option>
+                <option value="@AccountCsvExporter.OldestFirstSortValue">@Resources.AccountsSortOldestFirst</option>
+            </select>
+        </label>
     </div>
 
     <div class="card accounts-card">
@@ -51,6 +60,7 @@
                     <TableHeader>
                         <th>@typeof(Account).GetPropertyCaption(nameof(Account.LoginName))</th>
                         <th>@typeof(Account).GetPropertyCaption(nameof(Account.State))</th>
+                        <th class="text-end">@Resources.AccountsCharacters</th>
                         <th>@typeof(Account).GetPropertyCaption(nameof(Account.RegistrationDate))</th>
                         <th class="text-end">@Resources.Action</th>
                     </TableHeader>
@@ -77,6 +87,7 @@
                                 <span class="admin-badge @GetStateBadgeClass(item.State)">@item.State.GetEnumCaption()</span>
                             }
                         </td>
+                        <td class="text-end admin-mono accounts-characters">@this.GetCharacterCaption(item)</td>
                         <td class="admin-subtle">@item.RegistrationDate.ToString("d")</td>
                         <td class="text-end">
                             <div class="accounts-actions">
