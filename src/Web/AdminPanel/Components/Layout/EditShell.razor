@@ -8,13 +8,36 @@
 }
 
 <Breadcrumb Caption="@this.Model.GetName()" />
-<h1>@Resources.Edit @this.ModelType.GetTypeCaption()</h1>
-@((MarkupString)(this.DownloadMarkup ?? string.Empty))
-@((MarkupString)(this.EditorsMarkup ?? string.Empty))
+<div class="admin-page edit-shell">
+    <div class="admin-page-header">
+        <div>
+            <h1>@(this.Title ?? $"{Resources.Edit} {this.ModelType.GetTypeCaption()}")</h1>
+            @if (!string.IsNullOrWhiteSpace(this.Subtitle))
+            {
+                <p>@this.Subtitle</p>
+            }
+        </div>
+        @if (!string.IsNullOrEmpty(this.DownloadMarkup) || !string.IsNullOrEmpty(this.EditorsMarkup))
+        {
+            <div class="admin-page-actions edit-shell-actions">
+                @((MarkupString)(this.DownloadMarkup ?? string.Empty))
+                @((MarkupString)(this.EditorsMarkup ?? string.Empty))
+            </div>
+        }
+    </div>
 
-<CascadingValue TValue="IContext" Value="@this.PersistenceContext" IsFixed="@this.IsOwningContext">
-    @this.ChildContent
-</CascadingValue>
+    <div class="edit-shell-layout@(this.Sidebar is null ? string.Empty : " edit-shell-with-sidebar")">
+        @if (this.Sidebar is not null)
+        {
+            <div class="edit-shell-sidebar">@this.Sidebar</div>
+        }
+        <div class="edit-shell-main">
+            <CascadingValue TValue="IContext" Value="@this.PersistenceContext" IsFixed="@this.IsOwningContext">
+                @this.ChildContent
+            </CascadingValue>
+        </div>
+    </div>
+</div>
 
 @code {
 
@@ -53,6 +76,24 @@
     /// </summary>
     [Parameter]
     public string? EditorsMarkup { get; set; }
+
+    /// <summary>
+    /// Gets or sets the optional title of the page. When not set, it's "Edit" and the caption of the <see cref="ModelType"/>.
+    /// </summary>
+    [Parameter]
+    public string? Title { get; set; }
+
+    /// <summary>
+    /// Gets or sets the optional subtitle of the page.
+    /// </summary>
+    [Parameter]
+    public string? Subtitle { get; set; }
+
+    /// <summary>
+    /// Gets or sets optional content, e.g. a navigation panel, which is shown next to the form.
+    /// </summary>
+    [Parameter]
+    public RenderFragment? Sidebar { get; set; }
 
     /// <summary>
     /// Gets or sets the form content.

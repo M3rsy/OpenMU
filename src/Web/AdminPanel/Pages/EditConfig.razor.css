@@ -1,0 +1,26 @@
+.config-form-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.config-form-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    color: var(--admin-muted);
+    font-size: 0.8rem;
+}
+
+.config-form-breadcrumb-current {
+    color: var(--admin-accent-text);
+    font-weight: 600;
+}
+
+.config-form-heading h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}

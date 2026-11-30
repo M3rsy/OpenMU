@@ -7,22 +7,30 @@
 
 @if (!string.IsNullOrWhiteSpace(this._actualLabel))
 {
-    <label for="@this._fieldIdentifier.FieldName">
+    <label for="@this._fieldIdentifier.FieldName" class="field-label">
         @this._actualLabel
-        @if (!string.IsNullOrWhiteSpace(this._description))
+        @if (this.IsModified)
         {
-            <details class="info-popup ms-2" @onclick:stopPropagation>
-                <summary></summary>
-                <div class="alert alert-secondary shadow me-3"><span class="oi oi-info" aria-hidden="true"></span> @this._description</div>
-            </details>
+            <span class="field-modified-dot" title="@Resources.FieldModified" aria-hidden="true"></span>
+            <span class="visually-hidden">@Resources.FieldModified</span>
         }
     </label>
+    @if (!string.IsNullOrWhiteSpace(this._description))
+    {
+        <div class="form-text field-description">@this._description</div>
+    }
 }
 
 @code {
     private string _actualLabel = null!;
     private FieldIdentifier _fieldIdentifier;
     private string? _description;
+
+    /// <summary>
+    /// Gets or sets the edit context of the surrounding form, which knows if the field was modified.
+    /// </summary>
+    [CascadingParameter]
+    public EditContext? EditContext { get; set; }
 
     /// <summary>
     /// Gets or sets the text.
@@ -35,6 +43,8 @@
     /// </summary>
     [Parameter]
     public Expression<Func<TValue>> ValueExpression { get; set; } = null!;
+
+    private bool IsModified => this.EditContext?.IsModified(this._fieldIdentifier) is true;
 
     /// <inheritdoc />
     protected override void OnParametersSet()

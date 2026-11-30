@@ -1,0 +1,53 @@
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+
+<nav class="card config-category-panel" aria-label="@Resources.ConfigCategoryPanelLabel">
+    <div class="config-category-filter">
+        <SearchInput Small="true" Placeholder="@Resources.ConfigCategoryFilterPlaceholder" @bind-Value="this.Filter" />
+    </div>
+    @{
+        var activeEntry = this.DetermineActiveEntry();
+        var hasVisibleEntries = false;
+    }
+    @foreach (var group in this.Groups)
+    {
+        var entries = group.Entries.Where(this.IsMatchingFilter).ToList();
+        if (entries.Count == 0)
+        {
+            continue;
+        }
+
+        hasVisibleEntries = true;
+        <div class="config-category-group">
+            <h2 class="config-category-heading">@group.Caption</h2>
+            <ul class="config-category-list">
+                @foreach (var entry in entries)
+                {
+                    if (entry.IsAdministratorOnly)
+                    {
+                        <AuthorizeView Policy="@AdminPolicies.Administrator">
+                            @this.RenderEntry(entry, ReferenceEquals(entry, activeEntry))
+                        </AuthorizeView>
+                    }
+                    else
+                    {
+                        @this.RenderEntry(entry, ReferenceEquals(entry, activeEntry))
+                    }
+                }
+            </ul>
+        </div>
+    }
+    @if (!hasVisibleEntries)
+    {
+        <p class="config-category-empty admin-subtle">@Resources.ConfigCategoryNoMatch</p>
+    }
+</nav>
+
+@code {
+    private RenderFragment RenderEntry(ConfigNavMenu.CategoryEntry entry, bool isActive) =>
+        @<li>
+            <a class="config-category-link@(isActive ? " active" : string.Empty)" href="@entry.Href" aria-current="@(isActive ? "page" : null)" @onclick="this.OnEntryClick">
+                <span class="oi oi-@entry.Icon" aria-hidden="true"></span>
+                <span class="config-category-caption">@entry.Caption</span>
+            </a>
+        </li>;
+}

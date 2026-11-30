@@ -1,30 +1,92 @@
-﻿.col-title {
-    min-width: 0px;
+﻿.config-grid-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@container (max-width: 900px) {
+    .config-grid-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.config-grid-card {
+    min-width: 0;
+    min-height: 10rem;
+}
+
+.config-grid-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: transparent;
+    border-bottom-color: var(--admin-border);
+}
+
+.config-grid-page ::deep .grid-search {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+}
+
+.config-grid-footer {
+    background: transparent;
+    border-top-color: var(--admin-border);
+}
+
+/* The global quickgrid rules (tables.css) stripe the rows; the redesigned tables only highlight the hovered row. */
+.config-grid-page ::deep .quickgrid.config-grid tbody tr:nth-child(odd) {
+    background-color: transparent;
+}
+
+.config-grid-page ::deep .quickgrid.config-grid tbody tr:hover {
+    background-color: var(--admin-surface-2);
+}
+
+.config-grid-page ::deep .quickgrid.config-grid th,
+.config-grid-page ::deep .quickgrid.config-grid td {
+    padding: 0.6rem 1rem;
+}
+
+.config-grid-page ::deep .quickgrid.config-grid thead th {
+    color: var(--admin-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.config-grid-page ::deep .col-title {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    flex-grow: 1;
     padding: 0.25rem 0.5rem;
+    margin-inline-start: -0.5rem;
     border: none;
     border-radius: var(--bs-border-radius);
     background: none;
     cursor: pointer;
     color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
     transition: background-color 0.15s;
 }
 
-.col-title:hover {
-    background-color: rgba(128, 128, 128, 0.15);
+.config-grid-page ::deep .col-title:hover {
+    background-color: var(--admin-surface-2);
 }
 
-.col-title-text {
-    font-weight: bold;
+.config-grid-page ::deep .col-title-text {
+    font-weight: 600;
 }
 
-.grid-search {
-    max-width: 24rem;
-}
-
-.sticky-footer {
-    margin: 1rem -1.5rem -1rem -1.5rem;
+.config-grid-page ::deep .config-grid-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
 }

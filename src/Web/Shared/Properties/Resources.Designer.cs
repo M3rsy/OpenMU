@@ -467,6 +467,15 @@ namespace MUnique.OpenMU.Web.Shared.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Modified.
+        /// </summary>
+        public static string FieldModified {
+            get {
+                return ResourceManager.GetString("FieldModified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Loaded {0} with {1} bytes..
         /// </summary>
         public static string FileLoaded {
@@ -1697,6 +1706,24 @@ namespace MUnique.OpenMU.Web.Shared.Properties {
         public static string UnknownTimeZone {
             get {
                 return ResourceManager.GetString("UnknownTimeZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} unsaved changes.
+        /// </summary>
+        public static string UnsavedChangesCount {
+            get {
+                return ResourceManager.GetString("UnsavedChangesCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 unsaved change.
+        /// </summary>
+        public static string UnsavedChangesOne {
+            get {
+                return ResourceManager.GetString("UnsavedChangesOne", resourceCulture);
             }
         }
         

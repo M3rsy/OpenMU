@@ -3,7 +3,9 @@
 
 <div class="mb-3">
     <FieldLabel Text="@Label" ValueExpression="@this.ValueExpression" />
-    <input type="checkbox" class="form-check-input" id="@this.FieldIdentifier.FieldName" @bind="CurrentValue" />
+    <div class="form-check form-switch">
+        <input type="checkbox" role="switch" class="form-check-input @CssClass" id="@this.FieldIdentifier.FieldName" @bind="CurrentValue" />
+    </div>
     <ValidationMessage For=@this.ValueExpression />
 </div>
 
