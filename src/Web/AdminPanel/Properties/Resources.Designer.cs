@@ -7783,6 +7783,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Restart.
+        /// </summary>
+        public static string RestartServer {
+            get {
+                return ResourceManager.GetString("RestartServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart &quot;{0}&quot;? Its connected players are disconnected while it stops and starts again.
+        /// </summary>
+        public static string RestartServerQuestion {
+            get {
+                return ResourceManager.GetString("RestartServerQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restrict to game version.
         /// </summary>
         public static string RestrictToGameVersion {
