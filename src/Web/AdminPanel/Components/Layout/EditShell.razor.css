@@ -1,0 +1,42 @@
+/* The download and editor links are plain markup paragraphs; they are shown like secondary buttons. */
+.edit-shell-actions ::deep p {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.375rem 0.75rem;
+    border: var(--bs-border-width) solid var(--admin-border);
+    border-radius: var(--bs-border-radius);
+    background: var(--admin-surface);
+    font-size: 0.875rem;
+}
+
+.edit-shell-actions ::deep a {
+    color: var(--admin-accent-text);
+    text-decoration: none;
+}
+
+.edit-shell-actions ::deep a:hover {
+    text-decoration: underline;
+}
+
+.edit-shell-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.edit-shell-with-sidebar {
+    grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.edit-shell-main {
+    min-width: 0;
+}
+
+@container (max-width: 900px) {
+    .edit-shell-with-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

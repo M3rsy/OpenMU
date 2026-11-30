@@ -3109,4 +3109,34 @@
   <data name="GuildsStatus" xml:space="preserve">
     <value>Status</value>
   </data>
+  <data name="ConfigCategoryFilterPlaceholder" xml:space="preserve">
+    <value>Filter settings…</value>
+  </data>
+  <data name="ConfigCategoryGroupAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="ConfigCategoryGroupGame" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="ConfigCategoryGroupServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="ConfigCategoryGroupTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="ConfigCategoryNoMatch" xml:space="preserve">
+    <value>No matching settings.</value>
+  </data>
+  <data name="ConfigCategoryPanelLabel" xml:space="preserve">
+    <value>Configuration categories</value>
+  </data>
+  <data name="ConfigurationSaveHint" xml:space="preserve">
+    <value>Changes apply to running game servers after save.</value>
+  </data>
+  <data name="ConfigurationSubtitle" xml:space="preserve">
+    <value>Game data and server settings</value>
+  </data>
+  <data name="ConfigurationTitle" xml:space="preserve">
+    <value>Configuration</value>
+  </data>
 </root>
