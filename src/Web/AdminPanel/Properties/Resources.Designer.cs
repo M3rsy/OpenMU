@@ -7178,7 +7178,196 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("OnlineAccounts", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to across {0} game servers.
+        /// </summary>
+        public static string OnlineAccountsAcrossGameServers {
+            get {
+                return ResourceManager.GetString("OnlineAccountsAcrossGameServers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Avg. session.
+        /// </summary>
+        public static string OnlineAccountsAverageSession {
+            get {
+                return ResourceManager.GetString("OnlineAccountsAverageSession", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to of {0} current sessions.
+        /// </summary>
+        public static string OnlineAccountsAverageSessionDetails {
+            get {
+                return ResourceManager.GetString("OnlineAccountsAverageSessionDetails", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Broadcast message.
+        /// </summary>
+        public static string OnlineAccountsBroadcastMessage {
+            get {
+                return ResourceManager.GetString("OnlineAccountsBroadcastMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · Lv {1}.
+        /// </summary>
+        public static string OnlineAccountsClassLevel {
+            get {
+                return ResourceManager.GetString("OnlineAccountsClassLevel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Connected players.
+        /// </summary>
+        public static string OnlineAccountsConnectedPlayers {
+            get {
+                return ResourceManager.GetString("OnlineAccountsConnectedPlayers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to IP address.
+        /// </summary>
+        public static string OnlineAccountsIpAddress {
+            get {
+                return ResourceManager.GetString("OnlineAccountsIpAddress", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lv {0}.
+        /// </summary>
+        public static string OnlineAccountsLevel {
+            get {
+                return ResourceManager.GetString("OnlineAccountsLevel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Map.
+        /// </summary>
+        public static string OnlineAccountsMap {
+            get {
+                return ResourceManager.GetString("OnlineAccountsMap", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offlevel &amp; bots.
+        /// </summary>
+        public static string OnlineAccountsOfflevelAndBots {
+            get {
+                return ResourceManager.GetString("OnlineAccountsOfflevelAndBots", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} offlevel · {1} bots.
+        /// </summary>
+        public static string OnlineAccountsOfflevelAndBotsCount {
+            get {
+                return ResourceManager.GetString("OnlineAccountsOfflevelAndBotsCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offlevel and bots are not active.
+        /// </summary>
+        public static string OnlineAccountsOfflevelAndBotsInactive {
+            get {
+                return ResourceManager.GetString("OnlineAccountsOfflevelAndBotsInactive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Online now.
+        /// </summary>
+        public static string OnlineAccountsOnlineNow {
+            get {
+                return ResourceManager.GetString("OnlineAccountsOnlineNow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to online since {0}.
+        /// </summary>
+        public static string OnlineAccountsOnlineSince {
+            get {
+                return ResourceManager.GetString("OnlineAccountsOnlineSince", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to at {0}.
+        /// </summary>
+        public static string OnlineAccountsPeakAt {
+            get {
+                return ResourceManager.GetString("OnlineAccountsPeakAt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Peak today.
+        /// </summary>
+        public static string OnlineAccountsPeakToday {
+            get {
+                return ResourceManager.GetString("OnlineAccountsPeakToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, {1}.
+        /// </summary>
+        public static string OnlineAccountsPosition {
+            get {
+                return ResourceManager.GetString("OnlineAccountsPosition", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Server.
+        /// </summary>
+        public static string OnlineAccountsServer {
+            get {
+                return ResourceManager.GetString("OnlineAccountsServer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ID {0}.
+        /// </summary>
+        public static string OnlineAccountsServerId {
+            get {
+                return ResourceManager.GetString("OnlineAccountsServerId", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Session.
+        /// </summary>
+        public static string OnlineAccountsSession {
+            get {
+                return ResourceManager.GetString("OnlineAccountsSession", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Players currently connected to game servers.
+        /// </summary>
+        public static string OnlineAccountsSubtitle {
+            get {
+                return ResourceManager.GetString("OnlineAccountsSubtitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to {0} online.
         /// </summary>
