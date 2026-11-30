@@ -1,0 +1,121 @@
+.leaderboard-podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* The first place stands in the middle, the second on the left and the third on the right. */
+.leaderboard-podium-place-1 {
+    order: 2;
+    --place-color: var(--admin-accent);
+    background-color: var(--admin-warning-bg);
+    border-color: var(--admin-accent);
+}
+
+.leaderboard-podium-place-2 {
+    order: 1;
+    --place-color: #c9ccd6;
+}
+
+.leaderboard-podium-place-3 {
+    order: 3;
+    --place-color: #c98a5b;
+}
+
+.leaderboard-podium-place {
+    border-top: 3px solid var(--place-color);
+}
+
+.leaderboard-podium-place .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.25rem 1rem;
+    text-align: center;
+}
+
+.leaderboard-podium-place-1 .card-body {
+    padding-top: 2.25rem;
+    padding-bottom: 2rem;
+}
+
+.leaderboard-podium-rank {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--place-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.leaderboard-podium .leaderboard-podium-avatar.admin-avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.1rem;
+    box-shadow: 0 0 0 3px var(--place-color);
+}
+
+.leaderboard-podium .leaderboard-podium-place-1 .leaderboard-podium-avatar.admin-avatar {
+    width: 4.25rem;
+    height: 4.25rem;
+    font-size: 1.3rem;
+}
+
+.leaderboard-podium-name {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leaderboard-podium-place-1 .leaderboard-podium-name {
+    font-size: 1.5rem;
+}
+
+.leaderboard-podium-details {
+    margin-top: -0.35rem;
+}
+
+.leaderboard-podium-values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    margin: 0.25rem 0 0;
+}
+
+.leaderboard-podium-values dt {
+    color: var(--admin-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.leaderboard-podium-values dd {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767.98px) {
+    .leaderboard-podium {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .leaderboard-podium-place-1,
+    .leaderboard-podium-place-2,
+    .leaderboard-podium-place-3 {
+        order: 0;
+    }
+}
