@@ -6280,6 +6280,177 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No timestamps found; the counts include all loaded lines..
+        /// </summary>
+        public static string LogViewerCountsOfLoadedLines {
+            get {
+                return ResourceManager.GetString("LogViewerCountsOfLoadedLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string LogViewerDownload {
+            get {
+                return ResourceManager.GetString("LogViewerDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entries.
+        /// </summary>
+        public static string LogViewerEntries {
+            get {
+                return ResourceManager.GetString("LogViewerEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Errors.
+        /// </summary>
+        public static string LogViewerErrors {
+            get {
+                return ResourceManager.GetString("LogViewerErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotated daily on the server.
+        /// </summary>
+        public static string LogViewerFilesSubtitle {
+            get {
+                return ResourceManager.GetString("LogViewerFilesSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last hour.
+        /// </summary>
+        public static string LogViewerLastHour {
+            get {
+                return ResourceManager.GetString("LogViewerLastHour", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string LogViewerLevelError {
+            get {
+                return ResourceManager.GetString("LogViewerLevelError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log level.
+        /// </summary>
+        public static string LogViewerLevelFilter {
+            get {
+                return ResourceManager.GetString("LogViewerLevelFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Info.
+        /// </summary>
+        public static string LogViewerLevelInfo {
+            get {
+                return ResourceManager.GetString("LogViewerLevelInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        public static string LogViewerLevelWarning {
+            get {
+                return ResourceManager.GetString("LogViewerLevelWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live · {0} lines/min.
+        /// </summary>
+        public static string LogViewerLiveRate {
+            get {
+                return ResourceManager.GetString("LogViewerLiveRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No log files found..
+        /// </summary>
+        public static string LogViewerNoFiles {
+            get {
+                return ResourceManager.GetString("LogViewerNoFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paused.
+        /// </summary>
+        public static string LogViewerPaused {
+            get {
+                return ResourceManager.GetString("LogViewerPaused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause stream.
+        /// </summary>
+        public static string LogViewerPauseStream {
+            get {
+                return ResourceManager.GetString("LogViewerPauseStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume stream.
+        /// </summary>
+        public static string LogViewerResumeStream {
+            get {
+                return ResourceManager.GetString("LogViewerResumeStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search messages….
+        /// </summary>
+        public static string LogViewerSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("LogViewerSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a log file to view its entries..
+        /// </summary>
+        public static string LogViewerSelectFile {
+            get {
+                return ResourceManager.GetString("LogViewerSelectFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live output from all server processes.
+        /// </summary>
+        public static string LogViewerSubtitle {
+            get {
+                return ResourceManager.GetString("LogViewerSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warnings.
+        /// </summary>
+        public static string LogViewerWarnings {
+            get {
+                return ResourceManager.GetString("LogViewerWarnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Major.
         /// </summary>
         public static string MajorVersion {
