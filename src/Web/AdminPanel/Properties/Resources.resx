@@ -2661,6 +2661,18 @@
   <data name="AuditOperation" xml:space="preserve"><value>Operation</value></data>
   <data name="AuditArguments" xml:space="preserve"><value>Arguments</value></data>
   <data name="AuditOutcome" xml:space="preserve"><value>Outcome</value></data>
+  <data name="LeaderboardPodium" xml:space="preserve">
+    <value>Top 3</value>
+  </data>
+  <data name="LeaderboardRank" xml:space="preserve">
+    <value>Rank {0}</value>
+  </data>
+  <data name="LeaderboardRankingsRange" xml:space="preserve">
+    <value>Rankings {0} – {1}</value>
+  </data>
+  <data name="LeaderboardResets" xml:space="preserve">
+    <value>Resets</value>
+  </data>
   <data name="Leaderboards" xml:space="preserve">
     <value>Leaderboards</value>
   </data>
@@ -2677,6 +2689,9 @@
   <data name="LeaderboardsNoMiniGames" xml:space="preserve">
     <value>No mini game saves its ranking statistics. Enable "Save Ranking Statistics" for a mini game to see its leaderboard.</value>
   </data>
+  <data name="LeaderboardNoCharacters" xml:space="preserve">
+    <value>No ranked characters yet.</value>
+  </data>
   <data name="LeaderboardNoEntries" xml:space="preserve">
     <value>No finished games yet.</value>
   </data>
@@ -2692,11 +2707,23 @@
   <data name="LeaderboardPeriodLast7Days" xml:space="preserve">
     <value>Last 7 days</value>
   </data>
+  <data name="LeaderboardsSubtitle" xml:space="preserve">
+    <value>Top results across all game servers</value>
+  </data>
   <data name="LeaderboardTotalScore" xml:space="preserve">
     <value>Total score</value>
   </data>
   <data name="LeaderboardBestScore" xml:space="preserve">
     <value>Best score</value>
+  </data>
+  <data name="LeaderboardCharactersByLevel" xml:space="preserve">
+    <value>Characters by level</value>
+  </data>
+  <data name="LeaderboardCharactersDescription" xml:space="preserve">
+    <value>The best characters, ranked by resets, master level and level. Bots, templates and game masters are not included.</value>
+  </data>
+  <data name="LeaderboardExport" xml:space="preserve">
+    <value>Export</value>
   </data>
   <data name="LeaderboardGames" xml:space="preserve">
     <value>Games</value>

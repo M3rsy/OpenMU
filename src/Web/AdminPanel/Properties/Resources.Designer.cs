@@ -5920,6 +5920,33 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Characters by level.
+        /// </summary>
+        public static string LeaderboardCharactersByLevel {
+            get {
+                return ResourceManager.GetString("LeaderboardCharactersByLevel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The best characters, ranked by resets, master level and level. Bots, templates and game masters are not included..
+        /// </summary>
+        public static string LeaderboardCharactersDescription {
+            get {
+                return ResourceManager.GetString("LeaderboardCharactersDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export.
+        /// </summary>
+        public static string LeaderboardExport {
+            get {
+                return ResourceManager.GetString("LeaderboardExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Games.
         /// </summary>
         public static string LeaderboardGames {
@@ -5992,6 +6019,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No ranked characters yet..
+        /// </summary>
+        public static string LeaderboardNoCharacters {
+            get {
+                return ResourceManager.GetString("LeaderboardNoCharacters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No finished games yet..
         /// </summary>
         public static string LeaderboardNoEntries {
@@ -6037,6 +6073,42 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Top 3.
+        /// </summary>
+        public static string LeaderboardPodium {
+            get {
+                return ResourceManager.GetString("LeaderboardPodium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rank {0}.
+        /// </summary>
+        public static string LeaderboardRank {
+            get {
+                return ResourceManager.GetString("LeaderboardRank", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rankings {0} – {1}.
+        /// </summary>
+        public static string LeaderboardRankingsRange {
+            get {
+                return ResourceManager.GetString("LeaderboardRankingsRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resets.
+        /// </summary>
+        public static string LeaderboardResets {
+            get {
+                return ResourceManager.GetString("LeaderboardResets", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Leaderboards.
         /// </summary>
         public static string Leaderboards {
@@ -6060,6 +6132,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string LeaderboardsNoMiniGames {
             get {
                 return ResourceManager.GetString("LeaderboardsNoMiniGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Top results across all game servers.
+        /// </summary>
+        public static string LeaderboardsSubtitle {
+            get {
+                return ResourceManager.GetString("LeaderboardsSubtitle", resourceCulture);
             }
         }
         

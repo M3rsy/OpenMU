@@ -9,6 +9,7 @@ using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.DataModel.Statistics;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.InMemory;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
@@ -114,6 +115,59 @@ public class MiniGameReadOperationsTests
         Assert.That(leaderboard.Entries, Is.Empty);
     }
 
+    /// <summary>
+    /// The characters are ranked by resets, master level and level, with the name of their class.
+    /// </summary>
+    [Test]
+    public async Task CharacterRankingOrdersByResetsMasterLevelAndLevelAsync()
+    {
+        await this.AddCharactersAsync(("Low", 400, 0, 0), ("Master", 400, 50, 0), ("Reset", 10, 0, 1)).ConfigureAwait(false);
+
+        var ranking = await this._operations.CharacterRankingAsync(CancellationToken.None).ConfigureAwait(false);
+
+        Assert.That(ranking.Select(e => (e.Name, e.CharacterClassName, e.Level, e.MasterLevel, e.Resets)), Is.EqualTo(new[]
+        {
+            ("Reset", "Dark Knight", 10, 0, 1),
+            ("Master", "Dark Knight", 400, 50, 0),
+            ("Low", "Dark Knight", 400, 0, 0),
+        }));
+    }
+
+    /// <summary>
+    /// The guild names of characters are read; characters without a guild are missing.
+    /// </summary>
+    [Test]
+    public async Task GuildNamesOfCharactersAreReadAsync()
+    {
+        await this.AddCharactersAsync(("Member", 10, 0, 0), ("Loner", 10, 0, 0)).ConfigureAwait(false);
+        using (var playerContext = this._persistenceContextProvider.CreateNewPlayerContext(this._gameConfiguration))
+        using (var guildContext = this._persistenceContextProvider.CreateNewGuildContext())
+        {
+            var guild = guildContext.CreateNew<Guild>();
+            guild.Name = "Heroes";
+            var account = await playerContext.GetAccountByCharacterNameAsync("Member").ConfigureAwait(false);
+            var member = guildContext.CreateNew<GuildMember>(account!.Characters.Single(c => c.Name == "Member").GetId());
+            member.GuildId = guild.GetId();
+            guild.Members.Add(member);
+            await guildContext.SaveChangesAsync().ConfigureAwait(false);
+        }
+
+        var guildNames = await this._operations.GuildNamesAsync(["Member", "Loner"], CancellationToken.None).ConfigureAwait(false);
+
+        Assert.That(guildNames, Is.EqualTo(new Dictionary<string, string> { ["Member"] = "Heroes" }));
+    }
+
+    /// <summary>
+    /// The guilds of more characters than a podium and its neighbors are not looked up, one query per character.
+    /// </summary>
+    [Test]
+    public void TooManyGuildLookupsAreRejected()
+    {
+        var names = Enumerable.Range(0, MiniGameReadOperations.MaximumGuildLookups + 1).Select(i => $"C{i}").ToList();
+
+        Assert.ThrowsAsync<ArgumentException>(async () => await this._operations.GuildNamesAsync(names, CancellationToken.None).ConfigureAwait(false));
+    }
+
     private static void AddEntry(IContext context, Character character, MiniGameDefinition miniGame, int score)
     {
         var entry = context.CreateNew<MiniGameRankingEntry>();
@@ -122,6 +176,25 @@ public class MiniGameReadOperationsTests
         entry.Score = score;
         entry.Timestamp = DateTime.UtcNow;
         entry.GameInstanceId = Guid.NewGuid();
+    }
+
+    private async Task AddCharactersAsync(params (string Name, int Level, int MasterLevel, int Resets)[] characters)
+    {
+        using var context = this._persistenceContextProvider.CreateNewPlayerContext(this._gameConfiguration);
+        var account = context.CreateNew<Account>();
+        account.LoginName = "ranked";
+        foreach (var (name, level, masterLevel, resets) in characters)
+        {
+            var character = context.CreateNew<Character>();
+            character.Name = name;
+            character.CharacterClass = this._gameConfiguration.CharacterClasses.First();
+            character.Attributes.Add(new Persistence.BasicModel.StatAttribute(Stats.Level, level));
+            character.Attributes.Add(new Persistence.BasicModel.StatAttribute(Stats.MasterLevel, masterLevel));
+            character.Attributes.Add(new Persistence.BasicModel.StatAttribute(Stats.Resets, resets));
+            account.Characters.Add(character);
+        }
+
+        await context.SaveChangesAsync().ConfigureAwait(false);
     }
 
     private void AddMiniGame(MiniGameType type, bool saveRanking)
