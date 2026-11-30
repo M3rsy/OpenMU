@@ -2899,4 +2899,61 @@
   <data name="ServersTotalCapacity" xml:space="preserve">
     <value>of {0} total capacity</value>
   </data>
+  <data name="LogViewerCountsOfLoadedLines" xml:space="preserve">
+    <value>No timestamps found; the counts include all loaded lines.</value>
+  </data>
+  <data name="LogViewerDownload" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="LogViewerEntries" xml:space="preserve">
+    <value>{0} entries</value>
+  </data>
+  <data name="LogViewerErrors" xml:space="preserve">
+    <value>Errors</value>
+  </data>
+  <data name="LogViewerFilesSubtitle" xml:space="preserve">
+    <value>Rotated daily on the server</value>
+  </data>
+  <data name="LogViewerLastHour" xml:space="preserve">
+    <value>Last hour</value>
+  </data>
+  <data name="LogViewerLevelError" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="LogViewerLevelFilter" xml:space="preserve">
+    <value>Log level</value>
+  </data>
+  <data name="LogViewerLevelInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="LogViewerLevelWarning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="LogViewerLiveRate" xml:space="preserve">
+    <value>Live · {0} lines/min</value>
+  </data>
+  <data name="LogViewerNoFiles" xml:space="preserve">
+    <value>No log files found.</value>
+  </data>
+  <data name="LogViewerPaused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="LogViewerPauseStream" xml:space="preserve">
+    <value>Pause stream</value>
+  </data>
+  <data name="LogViewerResumeStream" xml:space="preserve">
+    <value>Resume stream</value>
+  </data>
+  <data name="LogViewerSearchPlaceholder" xml:space="preserve">
+    <value>Search messages…</value>
+  </data>
+  <data name="LogViewerSelectFile" xml:space="preserve">
+    <value>Select a log file to view its entries.</value>
+  </data>
+  <data name="LogViewerSubtitle" xml:space="preserve">
+    <value>Live output from all server processes</value>
+  </data>
+  <data name="LogViewerWarnings" xml:space="preserve">
+    <value>Warnings</value>
+  </data>
 </root>
