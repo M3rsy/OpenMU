@@ -1,36 +1,99 @@
 @page "/guilds"
+@using MUnique.OpenMU.Web.AdminPanel.Components.Dashboard
 @using MUnique.OpenMU.Web.Shared.Models;
 @using Resources = MUnique.OpenMU.Web.AdminPanel.Properties.Resources
 
-@inject IGuildService _guildService;
-
 <PageTitle>OpenMU: @Resources.Guilds</PageTitle>
 <Breadcrumb IsFirstFromRoot="true" Caption="@Resources.Guilds" />
-<h1>@Resources.Guilds</h1>
+<div class="admin-page guilds-page">
+    <div class="admin-page-header">
+        <div>
+            <h1>@Resources.Guilds</h1>
+            @if (this._statistics is { } statistics)
+            {
+                <p class="guilds-count">@string.Format(Resources.GuildsRegisteredCount, statistics.GuildCount.ToString("N0"), statistics.AllianceCount.ToString("N0"))</p>
+            }
+        </div>
+    </div>
 
-<div>
-    <DataTable TItem=@GuildListItem>
-        <TableHeader>
-            <th class="col-3">@Resources.Guild</th>
-            <th class="col-1">@Resources.Members</th>
-            <th class="col-1">@Resources.Score</th>
-            <th class="col-3">@Resources.Alliance</th>
-        </TableHeader>
-        <SearchHeader>
-            <SearchInput @bind-Value="this._guildService.SearchFilter" AutoFocus="true" />
-        </SearchHeader>
-        <ItemTemplate Context="item">
-            <td>
-                <span class="d-inline-flex align-items-center">
-                    <GuildLogo Logo="@item.Logo" Size="20" class="me-2 border rounded-1" />
-                    <NavLink href="@($"guild/{item.Id}")">@item.Name</NavLink>
-                </span>
-            </td>
-            <td>@item.MemberCount</td>
-            <td>@item.Score</td>
-            <td>
-                <AllianceLink AllianceId="@item.AllianceGuildId" AllianceName="@item.AllianceName" EmptyText="@Resources.EmptyValue" />
-            </td>
-        </ItemTemplate>
-    </DataTable>
+    @if (this._statistics is { } stats)
+    {
+        <div class="admin-stats guilds-stats">
+            <StatisticCard Title="@Resources.Guilds" Icon="oi-flag">
+                <Value>@stats.GuildCount.ToString("N0")</Value>
+                <ChildContent>@string.Format(Resources.DashboardAlliances, stats.AllianceCount.ToString("N0"))</ChildContent>
+            </StatisticCard>
+            <StatisticCard Title="@Resources.Members" Icon="oi-people">
+                <Value>@stats.MemberCount.ToString("N0")</Value>
+                <ChildContent>@Resources.GuildsAcrossAllGuilds</ChildContent>
+            </StatisticCard>
+            @if (stats.IsCastleSiegeAvailable)
+            {
+                <StatisticCard Title="@Resources.GuildsCastleOwner" Icon="oi-shield">
+                    <Value>
+                        @if (stats.CastleOwnerGuildId is { } ownerId)
+                        {
+                            <NavLink class="guilds-castle-owner" href="@($"guild/{ownerId}")">@(stats.CastleOwnerGuildName ?? ownerId.ToString())</NavLink>
+                        }
+                        else
+                        {
+                            <span class="guilds-castle-owner">@Resources.CastleSiegeUnoccupied</span>
+                        }
+                    </Value>
+                    <ChildContent>@Resources.CastleSiege</ChildContent>
+                </StatisticCard>
+            }
+            <StatisticCard Title="@Resources.GuildsAverageMembers" Icon="oi-person">
+                <Value>@stats.AverageMemberCount.ToString("N1")</Value>
+                <ChildContent>@Resources.GuildsPerGuild</ChildContent>
+            </StatisticCard>
+        </div>
+    }
+
+    <div class="admin-toolbar">
+        <SearchInput @bind-Value="this.GuildService.SearchFilter" AutoFocus="true" Placeholder="@Resources.GuildsSearchPlaceholder" Class="guilds-search" />
+    </div>
+
+    <div class="card guilds-card">
+        <div class="card-header"><h2 class="h6 mb-0">@Resources.GuildsAllGuilds</h2></div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <DataTable TItem=@GuildListItem>
+                    <TableHeader>
+                        <th>@Resources.Guild</th>
+                        <th>@Resources.Alliance</th>
+                        <th class="text-end">@Resources.Score</th>
+                        <th class="text-end">@Resources.Members</th>
+                        <th><span class="visually-hidden">@Resources.Action</span></th>
+                    </TableHeader>
+                    <ItemTemplate Context="item">
+                        <td>
+                            <div class="guilds-identity">
+                                <GuildLogo Logo="@item.Logo" Size="40" class="border rounded-1" />
+                                <div class="guilds-name">
+                                    <NavLink class="fw-semibold" href="@($"guild/{item.Id}")">@item.Name</NavLink>
+                                    @if (this.IsCastleOwner(item))
+                                    {
+                                        <span class="admin-badge admin-badge-warning admin-badge-plain ms-2">@Resources.GuildsCastleOwner</span>
+                                    }
+                                    <div class="admin-subtle">@this.GetMasterAndMemberCount(item)</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <AllianceLink AllianceId="@item.AllianceGuildId" AllianceName="@item.AllianceName" EmptyText="@Resources.EmptyValue" />
+                        </td>
+                        <td class="text-end admin-mono">@item.Score.ToString("N0")</td>
+                        <td class="text-end">@item.MemberCount</td>
+                        <td class="text-end">
+                            <NavLink class="btn btn-sm btn-outline-secondary" href="@($"guild/{item.Id}")" title="@item.Name">
+                                <span class="oi oi-chevron-right" aria-hidden="true"></span>
+                                <span class="visually-hidden">@item.Name</span>
+                            </NavLink>
+                        </td>
+                    </ItemTemplate>
+                </DataTable>
+            </div>
+        </div>
+    </div>
 </div>

@@ -2971,4 +2971,52 @@
   <data name="AccountsSearchPlaceholder" xml:space="preserve">
     <value>Search by login name or email…</value>
   </data>
+  <data name="GuildsAcrossAllGuilds" xml:space="preserve">
+    <value>in all guilds</value>
+  </data>
+  <data name="GuildsAllGuilds" xml:space="preserve">
+    <value>All guilds</value>
+  </data>
+  <data name="GuildsAllianceMaster" xml:space="preserve">
+    <value>Alliance master</value>
+  </data>
+  <data name="GuildsAllianceWith" xml:space="preserve">
+    <value>Alliance with</value>
+  </data>
+  <data name="GuildsAverageMembers" xml:space="preserve">
+    <value>Average members</value>
+  </data>
+  <data name="GuildsCastleOwner" xml:space="preserve">
+    <value>Castle owner</value>
+  </data>
+  <data name="GuildsMaster" xml:space="preserve">
+    <value>Master {0}</value>
+  </data>
+  <data name="GuildsMasterAndMemberCount" xml:space="preserve">
+    <value>{0} · {1} members</value>
+  </data>
+  <data name="GuildsMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="GuildsMemberCount" xml:space="preserve">
+    <value>{0} members</value>
+  </data>
+  <data name="GuildsOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="GuildsOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="GuildsPerGuild" xml:space="preserve">
+    <value>per guild</value>
+  </data>
+  <data name="GuildsRegisteredCount" xml:space="preserve">
+    <value>{0} registered guilds · {1} alliances</value>
+  </data>
+  <data name="GuildsSearchPlaceholder" xml:space="preserve">
+    <value>Search guilds…</value>
+  </data>
+  <data name="GuildsStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
 </root>
