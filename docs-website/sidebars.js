@@ -55,6 +55,7 @@ const sidebars = {
         "admin-panel/authentication",
         "admin-panel/mcp",
         "admin-panel/users",
+        "admin-panel/audit-history",
         "admin-panel/common-tasks",
       ],
     },
