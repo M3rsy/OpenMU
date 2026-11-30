@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components;
 using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.Web.AdminPanel.Auth;
+using MUnique.OpenMU.Web.AdminPanel.Components.Layout;
 using MUnique.OpenMU.Web.AdminPanel.Properties;
 using MUnique.OpenMU.Web.Shared.Components.Form;
 
@@ -53,7 +54,17 @@ public sealed partial class EditConfig : EditBase
         [nameof(AutoForm<object>.SearchTerm)] = this.SearchTerm,
         [nameof(AutoForm<object>.OnValidSubmit)] = EventCallback.Factory.Create(this, this.SaveChangesAsync),
         [nameof(AutoForm<object>.OnReload)] = EventCallback.Factory.Create(this, this.ReloadAsync),
+        [nameof(AutoForm<object>.Header)] = this.FormHeader,
+        [nameof(AutoForm<object>.SaveHint)] = Resources.ConfigurationSaveHint,
+        [nameof(AutoForm<object>.HasUnsavedChanges)] = new Func<bool>(this.HasUnsavedChanges),
     };
+
+    /// <summary>
+    /// Gets the caption of the configuration category group which contains the edited type, if there is one.
+    /// </summary>
+    private string? CategoryGroupCaption => this.Type is { } type
+        ? ConfigNavMenu.GetCategoryGroups(null).FirstOrDefault(group => group.Entries.Any(entry => entry.ConfigType == type))?.Caption
+        : null;
 
     /// <inheritdoc />
     protected override string? GetEditorsMarkup()
@@ -72,5 +83,18 @@ public sealed partial class EditConfig : EditBase
         }
 
         return stringBuilder?.ToString();
+    }
+
+    private bool HasUnsavedChanges()
+    {
+        try
+        {
+            return this.PersistenceContext?.HasChanges is true;
+        }
+        catch (ObjectDisposedException)
+        {
+            // The context was replaced in the meantime, so the changes of the form were not saved.
+            return true;
+        }
     }
 }

@@ -1,18 +1,49 @@
 @typeparam T
 
 <div class="auto-form-container">
-    @if (ShowSearch)
+    @if (this.Header is not null || this.ModifiedFieldCount > 0)
     {
-        <SearchInput Class="mb-3"
-                     Value="@(this._currentSearchTerm ?? string.Empty)"
-                     ValueChanged="@(value => this._currentSearchTerm = value)" />
+        <div class="auto-form-header">
+            <div class="auto-form-header-content">@this.Header</div>
+            @if (this.ModifiedFieldCount > 0)
+            {
+                <span class="admin-badge admin-badge-warning auto-form-unsaved" role="status">
+                    @(this.ModifiedFieldCount == 1 ? Resources.UnsavedChangesOne : string.Format(Resources.UnsavedChangesCount, this.ModifiedFieldCount))
+                </span>
+            }
+        </div>
     }
 
-    <EditForm Model="@Model" OnValidSubmit="OnValidSubmit" class="auto-form">
-        <DataAnnotationsValidator />
-        <AutoFields HideCollections="@this.HideCollections" SearchTerm="@this._currentSearchTerm" />
-        <ValidationSummary />
-        <div class="form-actions">
+    @if (ShowSearch)
+    {
+        <div class="auto-form-search">
+            <SearchInput Value="@(this._currentSearchTerm ?? string.Empty)"
+                         ValueChanged="@(value => this._currentSearchTerm = value)" />
+        </div>
+    }
+
+    <EditForm EditContext="@this._editContext" OnValidSubmit="this.OnValidSubmitAsync" class="auto-form">
+        <div class="auto-form-body">
+            <DataAnnotationsValidator />
+            <AutoFields HideCollections="@this.HideCollections" SearchTerm="@this._currentSearchTerm" />
+            <ValidationSummary />
+        </div>
+        <div class="form-actions auto-form-savebar">
+            @if (!string.IsNullOrWhiteSpace(this.SaveHint))
+            {
+                <span class="auto-form-savehint"><span class="oi oi-info" aria-hidden="true"></span> @this.SaveHint</span>
+            }
+            <span class="auto-form-savebar-spacer"></span>
+            @if (this.OnCancel != null)
+            {
+                <button type="button" class="btn btn-secondary" @onclick="this.OnCancel.Value">@Resources.Cancel</button>
+            }
+            @if (this.OnReload != null)
+            {
+                <button type="button" class="btn btn-secondary" disabled="@this.IsProcessing" @onclick="this.OnReload.Value">
+                    <span class="oi oi-reload" aria-hidden="true"></span> @Resources.Reload
+                </button>
+            }
             <button type="submit" class="btn btn-primary" disabled="@this.IsProcessing">
                 @if (this.IsProcessing)
                 {
@@ -24,16 +55,6 @@
                 }
                 @Resources.Save
             </button>
-            @if (this.OnReload != null)
-            {
-                <button type="button" class="btn btn-secondary" disabled="@this.IsProcessing" @onclick="this.OnReload.Value">
-                    <span class="oi oi-reload" aria-hidden="true"></span> @Resources.Reload
-                </button>
-            }
-            @if (this.OnCancel != null)
-            {
-                <button type="button" class="btn btn-secondary" @onclick="this.OnCancel.Value">@Resources.Cancel</button>
-            }
         </div>
     </EditForm>
 </div>

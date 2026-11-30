@@ -757,4 +757,13 @@ Level: {2} - {3}</value>
   <data name="AllMaps" xml:space="preserve">
     <value>All maps</value>
   </data>
+  <data name="FieldModified" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="UnsavedChangesCount" xml:space="preserve">
+    <value>{0} unsaved changes</value>
+  </data>
+  <data name="UnsavedChangesOne" xml:space="preserve">
+    <value>1 unsaved change</value>
+  </data>
 </root>
