@@ -6,6 +6,7 @@ namespace MUnique.OpenMU.Web.AdminPanel.Operations;
 
 using System.Threading;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.GameLogic.Attributes;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Persistence.AdminAuth;
 
@@ -29,6 +30,12 @@ public sealed class MiniGameReadOperations(IPersistenceContextProvider persisten
     /// The maximum number of past days of which finished games can be counted.
     /// </summary>
     internal const int MaximumDays = 3650;
+
+    /// <summary>
+    /// The maximum number of characters whose guild is looked up at once, e.g. for the podium of a leaderboard.
+    /// </summary>
+    /// <remarks>Each character needs its own membership query.</remarks>
+    internal const int MaximumGuildLookups = 10;
 
     /// <summary>Reads the best characters of a mini game type, with all its levels combined.</summary>
     /// <param name="miniGameType">The type of the mini game; <c>null</c> for the first one which has a leaderboard.</param>
@@ -80,5 +87,64 @@ public sealed class MiniGameReadOperations(IPersistenceContextProvider persisten
                 entry.GameCount))
             .ToList();
         return new MiniGameLeaderboard(summary, availableTypes, selectedType, days, entries);
+    }
+
+    /// <summary>Reads the best characters, ranked by resets, master level and level.</summary>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The best characters, at most <see cref="MaximumEntryCount"/>, with the names of their classes.</returns>
+    /// <remarks>
+    /// It's the query of the ranking of the website and the Discord bot; bots, templates and game masters are not ranked.
+    /// </remarks>
+    [AdminOperation(AdminRole.Viewer)]
+    [NotExposedToAgents("Character leaderboard of the admin panel page; agents use characters_get and minigames_leaderboard.")]
+    public async ValueTask<IReadOnlyList<CharacterSummary>> CharacterRankingAsync(CancellationToken cancellationToken)
+    {
+        var gameConfiguration = await configurations.GetOwnerAsync(Guid.Empty, cancellationToken).ConfigureAwait(false);
+        using var context = persistence.CreateNewPlayerContext(gameConfiguration);
+        var ranking = await context.GetCharacterRankingAsync(Stats.Level.Id, Stats.MasterLevel.Id, Stats.Resets.Id, MaximumEntryCount, null, cancellationToken).ConfigureAwait(false);
+
+        // The ranking query only knows the identifier of the class; its name is configuration.
+        var classNames = gameConfiguration.CharacterClasses.ToDictionary(characterClass => characterClass.GetId(), characterClass => characterClass.Name.ToString() ?? string.Empty);
+        return ranking
+            .Select(entry => entry.CharacterClassId is { } classId && classNames.TryGetValue(classId, out var className)
+                ? entry with { CharacterClassName = className }
+                : entry)
+            .ToList();
+    }
+
+    /// <summary>Reads the names of the guilds of characters, e.g. of the podium of a leaderboard.</summary>
+    /// <param name="characterNames">The names of the characters, at most <see cref="MaximumGuildLookups"/>.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The guild name per character name; characters without a guild are missing.</returns>
+    [AdminOperation(AdminRole.Viewer)]
+    [NotExposedToAgents("Guild names of the podium of the admin panel leaderboard page; agents use characters_get.")]
+    public async ValueTask<IReadOnlyDictionary<string, string>> GuildNamesAsync(IReadOnlyCollection<string> characterNames, CancellationToken cancellationToken)
+    {
+        if (characterNames.Count > MaximumGuildLookups)
+        {
+            throw new ArgumentException($"At most {MaximumGuildLookups} characters can be looked up at once.", nameof(characterNames));
+        }
+
+        using var guildContext = persistence.CreateNewGuildContext();
+        var guildIds = new Dictionary<string, Guid>();
+        foreach (var characterName in characterNames.Distinct())
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (await guildContext.GetGuildMembershipAsync(characterName).ConfigureAwait(false) is { } membership)
+            {
+                guildIds[characterName] = membership.GuildId;
+            }
+        }
+
+        if (guildIds.Count == 0)
+        {
+            return new Dictionary<string, string>();
+        }
+
+        // Characters of the same guild share one name lookup.
+        var guildNames = await guildContext.GetPersistentGuildNamesAsync(guildIds.Values.Distinct().ToList()).ConfigureAwait(false);
+        return guildIds
+            .Where(pair => guildNames.ContainsKey(pair.Value))
+            .ToDictionary(pair => pair.Key, pair => guildNames[pair.Value]);
     }
 }

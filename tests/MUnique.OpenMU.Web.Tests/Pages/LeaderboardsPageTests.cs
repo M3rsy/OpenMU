@@ -12,6 +12,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Moq;
 using MUnique.OpenMU.DataModel.Configuration;
+using MUnique.OpenMU.Interfaces;
 using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Web.AdminPanel.Operations;
 using MUnique.OpenMU.Web.AdminPanel.Pages;
@@ -62,8 +63,22 @@ public class LeaderboardsPageTests
                 this._pendingLoads.Enqueue(load);
                 return new ValueTask<IReadOnlyList<MiniGameRankingSummary>>(load.Task);
             });
+        playerContext
+            .Setup(c => c.GetCharacterRankingAsync(It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<int>(), It.IsAny<IReadOnlyCollection<Guid>?>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(Enumerable.Range(1, 4).Select(i => new CharacterSummary($"Hero{i}", "Soul Master", 400 - i, 100 - i, 5 - i)).ToList());
+
+        var guildId = Guid.NewGuid();
+        var guildContext = new Mock<IGuildServerContext>();
+        guildContext
+            .Setup(c => c.GetGuildMembershipAsync(It.IsAny<string>()))
+            .Returns((string name) => ValueTask.FromResult(name is "P1" or "Hero1" ? new GuildMembership(Guid.NewGuid(), guildId, GuildPosition.NormalMember, null) : null));
+        guildContext
+            .Setup(c => c.GetPersistentGuildNamesAsync(It.IsAny<IReadOnlyCollection<Guid>>()))
+            .ReturnsAsync(new Dictionary<Guid, string> { [guildId] = "Heroes" });
+
         var persistenceContextProvider = new Mock<IPersistenceContextProvider>();
         persistenceContextProvider.Setup(p => p.CreateNewPlayerContext(It.IsAny<GameConfiguration>())).Returns(playerContext.Object);
+        persistenceContextProvider.Setup(p => p.CreateNewGuildContext()).Returns(guildContext.Object);
 
         this._context = new BunitContext();
         this._context.Services.AddSingleton(new MiniGameReadOperations(persistenceContextProvider.Object, gameConfigurationSource.Object));
@@ -120,12 +135,74 @@ public class LeaderboardsPageTests
         this.CompleteNextLoad("Player");
         cut.WaitForState(() => cut.Markup.Contains("Player", StringComparison.Ordinal));
 
-        Assert.That(cut.Find(".nav-tabs .nav-link").TextContent.Trim(), Is.EqualTo("血色城堡"));
+        Assert.That(cut.Find(".admin-tabs .nav-link").TextContent.Trim(), Is.EqualTo("血色城堡"));
     }
 
-    private void CompleteNextLoad(string characterName)
+    /// <summary>
+    /// The best three characters stand on the podium, with the first place marked and the guild of a character,
+    /// and the other characters are listed in the table, which can be exported.
+    /// </summary>
+    [Test]
+    public void PodiumShowsTheBestThreeAndTheTableTheOthers()
+    {
+        var cut = this._context.Render<Leaderboards>();
+        this.CompleteNextLoad("P1", "P2", "P3", "P4", "P5");
+        cut.WaitForState(() => cut.FindAll(".leaderboard-podium-place").Count == 3);
+
+        var places = cut.FindAll(".leaderboard-podium-place");
+        Assert.That(places[0].ClassList, Does.Contain("leaderboard-podium-place-1"));
+        Assert.That(places[0].QuerySelector(".leaderboard-podium-name")!.TextContent, Is.EqualTo("P1"));
+        Assert.That(places[0].QuerySelector(".leaderboard-podium-details")!.TextContent, Is.EqualTo("Heroes"));
+        Assert.That(places[0].QuerySelector(".leaderboard-podium-values")!.TextContent, Does.Contain("Total score").And.Contain("500"));
+        Assert.That(places[1].QuerySelector(".leaderboard-podium-details"), Is.Null);
+        Assert.That(cut.FindAll(".leaderboards-card tbody tr").Select(row => row.QuerySelector(".leaderboards-rank")!.TextContent), Is.EqualTo(new[] { "4", "5" }));
+        Assert.That(cut.Find(".leaderboards-card .card-header").TextContent, Is.EqualTo("Rankings 4 – 5"));
+        Assert.That(cut.Find("a.leaderboards-export").GetAttribute("href"), Is.EqualTo("admin/leaderboards/export?type=BloodCastle"));
+        Assert.That(cut.Find("select").GetAttribute("aria-label"), Is.EqualTo("Period"));
+    }
+
+    /// <summary>
+    /// A leaderboard without results shows the empty state, and nothing can be exported.
+    /// </summary>
+    [Test]
+    public void EmptyLeaderboardShowsEmptyState()
+    {
+        var cut = this._context.Render<Leaderboards>();
+        Assert.That(this._pendingLoads, Is.Not.Empty);
+        this._pendingLoads.Dequeue().SetResult([]);
+        cut.WaitForState(() => !cut.Instance.IsLoading);
+
+        Assert.That(cut.Find(".leaderboards-empty").TextContent, Does.Contain("No finished games yet."));
+        Assert.That(cut.FindAll(".leaderboard-podium"), Is.Empty);
+        Assert.That(cut.Find("button.leaderboards-export").HasAttribute("disabled"), Is.True);
+    }
+
+    /// <summary>
+    /// The characters can be ranked by their level, which has no period, and its export has its own category.
+    /// </summary>
+    [Test]
+    public void CharactersTabShowsRankingByLevel()
+    {
+        var cut = this._context.Render<Leaderboards>();
+        this.CompleteNextLoad("Player");
+        cut.WaitForState(() => cut.Markup.Contains("Player", StringComparison.Ordinal));
+
+        cut.Find("#tab-characters").Click();
+        cut.WaitForState(() => cut.FindAll(".leaderboard-podium-place").Count == 3);
+
+        Assert.That(cut.Find("#tab-characters").GetAttribute("aria-selected"), Is.EqualTo("true"));
+        Assert.That(cut.Find(".leaderboard-podium-place-1 .leaderboard-podium-details").TextContent, Is.EqualTo("Soul Master · Heroes"));
+        Assert.That(cut.Find(".leaderboard-podium-place-1 .leaderboard-podium-values").TextContent, Does.Contain("Resets").And.Contain("399"));
+        Assert.That(cut.FindAll(".leaderboards-card tbody tr").Select(row => row.QuerySelector(".leaderboards-rank")!.TextContent), Is.EqualTo(new[] { "4" }));
+        Assert.That(cut.FindAll("select"), Is.Empty);
+        Assert.That(cut.Find("a.leaderboards-export").GetAttribute("href"), Is.EqualTo("admin/leaderboards/export?category=characters"));
+    }
+
+    private void CompleteNextLoad(params string[] characterNames)
     {
         Assert.That(this._pendingLoads, Is.Not.Empty);
-        this._pendingLoads.Dequeue().SetResult([new MiniGameRankingSummary(Guid.NewGuid(), characterName, null, 100, 50, 2)]);
+        this._pendingLoads.Dequeue().SetResult(characterNames
+            .Select((name, index) => new MiniGameRankingSummary(Guid.NewGuid(), name, null, 100 * (characterNames.Length - index), 50, 2))
+            .ToList());
     }
 }
