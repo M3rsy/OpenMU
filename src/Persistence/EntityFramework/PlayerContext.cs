@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Persistence.EntityFramework;
 
+using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
@@ -199,6 +200,31 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
         var total = await query.CountAsync(cancellationToken).ConfigureAwait(false);
         var accounts = await query.OrderBy(a => a.LoginName).ThenBy(a => a.Id).Skip(offset).Take(limit).ToListAsync(cancellationToken).ConfigureAwait(false);
         return (accounts, total);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<(IReadOnlyList<DataModel.Entities.Account> Accounts, int Total)> SearchAccountPageAsync(string text, DataModel.Entities.AccountState? state, int offset, int limit, ListSortDirection? registrationDateOrder, CancellationToken cancellationToken = default)
+    {
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using var scope = this.RepositoryProvider.ContextStack.UseContext(this);
+        var query = CreateAccountPageQuery(this.Context, text, state, registrationDateOrder);
+        var total = await query.CountAsync(cancellationToken).ConfigureAwait(false);
+        var accounts = await query.Skip(offset).Take(limit).ToListAsync(cancellationToken).ConfigureAwait(false);
+        return (accounts, total);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<IReadOnlyDictionary<Guid, int>> GetCharacterCountsAsync(IReadOnlyCollection<Guid> accountIds, CancellationToken cancellationToken = default)
+    {
+        if (accountIds.Count == 0)
+        {
+            return new Dictionary<Guid, int>();
+        }
+
+        using var l = await this.LockAsync(cancellationToken).ConfigureAwait(false);
+        using var scope = this.RepositoryProvider.ContextStack.UseContext(this);
+        var counts = await CreateCharacterCountQuery(this.Context, accountIds).ToListAsync(cancellationToken).ConfigureAwait(false);
+        return counts.ToDictionary(c => c.Key, c => c.Value);
     }
 
     /// <inheritdoc />
@@ -700,6 +726,46 @@ internal class PlayerContext : CachingEntityFrameworkContext, IPlayerContext
         return context.Set<GuildChatBinding>()
             .Where(binding => (binding.GuildId == guildId && binding.Scope == DataModel.Entities.GuildChatScope.Guild)
                               || (binding.GuildId == allianceMasterGuildId && binding.Scope == DataModel.Entities.GuildChatScope.Alliance));
+    }
+
+    /// <summary>
+    /// Creates the ordered query of the account page, which matches login names, e-mail addresses and
+    /// character names with an optional state filter, like <see cref="SearchAccountPageAsync(string, DataModel.Entities.AccountState?, int, int, CancellationToken)"/>.
+    /// </summary>
+    /// <param name="context">The database context.</param>
+    /// <param name="text">The search text; empty for all accounts.</param>
+    /// <param name="state">The optional account state.</param>
+    /// <param name="registrationDateOrder">The order of the registration date, with ties broken by the id; <see langword="null"/> orders by the login name.</param>
+    /// <returns>The ordered query, without dependent data.</returns>
+    internal static IOrderedQueryable<Account> CreateAccountPageQuery(DbContext context, string text, DataModel.Entities.AccountState? state, ListSortDirection? registrationDateOrder)
+    {
+        // Invariant for the same reason as in SearchAccountsAsync; the ToLower() calls inside the query are the database's lower().
+        var term = text.ToLowerInvariant();
+        var query = context.Set<Account>().AsNoTracking()
+            .Where(a => (state == null || a.State == state)
+                && (a.LoginName.ToLower().Contains(term) || a.EMail.ToLower().Contains(term)
+                    || a.RawCharacters.Any(c => c.Name.ToLower().Contains(term))));
+        return registrationDateOrder switch
+        {
+            ListSortDirection.Descending => query.OrderByDescending(a => a.RegistrationDate).ThenBy(a => a.Id),
+            ListSortDirection.Ascending => query.OrderBy(a => a.RegistrationDate).ThenBy(a => a.Id),
+            _ => query.OrderBy(a => a.LoginName).ThenBy(a => a.Id),
+        };
+    }
+
+    /// <summary>
+    /// Creates the query which counts the characters of the specified accounts with one grouped count in the database.
+    /// </summary>
+    /// <param name="context">The database context.</param>
+    /// <param name="accountIds">The account ids.</param>
+    /// <returns>The character count by account id; accounts without characters are not included.</returns>
+    internal static IQueryable<KeyValuePair<Guid, int>> CreateCharacterCountQuery(DbContext context, IReadOnlyCollection<Guid> accountIds)
+    {
+        return context.Set<Character>()
+            .Select(character => EF.Property<Guid?>(character, "AccountId"))
+            .Where(accountId => accountId != null && accountIds.Contains(accountId.Value))
+            .GroupBy(accountId => accountId!.Value)
+            .Select(group => new KeyValuePair<Guid, int>(group.Key, group.Count()));
     }
 
     /// <summary>

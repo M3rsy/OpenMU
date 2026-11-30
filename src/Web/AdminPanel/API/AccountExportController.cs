@@ -45,17 +45,18 @@ public class AccountExportController : Controller
     /// </summary>
     /// <param name="search">The optional search text, which matches login names, e-mail addresses and character names.</param>
     /// <param name="state">The optional account state.</param>
+    /// <param name="sort">The optional sort order: <c>newest</c> or <c>oldest</c> by registration date; by login name otherwise.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The CSV file.</returns>
     [HttpGet]
-    public async Task<IActionResult> DownloadAsync([FromQuery] string? search, [FromQuery] AccountState? state, CancellationToken cancellationToken)
+    public async Task<IActionResult> DownloadAsync([FromQuery] string? search, [FromQuery] AccountState? state, [FromQuery] string? sort, CancellationToken cancellationToken)
     {
         var configuration = await this._configurationSource.GetOwnerAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
         using var context = this._persistenceContextProvider.CreateNewPlayerContext(configuration);
         var stream = new MemoryStream();
         await using (var writer = new StreamWriter(stream, new UTF8Encoding(true), leaveOpen: true))
         {
-            await AccountCsvExporter.WriteAsync(context, writer, search?.Trim() ?? string.Empty, state, AccountCsvExporter.DefaultBatchSize, cancellationToken).ConfigureAwait(false);
+            await AccountCsvExporter.WriteAsync(context, writer, search?.Trim() ?? string.Empty, state, AccountCsvExporter.ParseSortOrder(sort), AccountCsvExporter.DefaultBatchSize, cancellationToken).ConfigureAwait(false);
         }
 
         stream.Position = 0;

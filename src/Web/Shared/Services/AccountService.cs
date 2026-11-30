@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Web.Shared.Services;
 
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 using MUnique.OpenMU.DataModel.Entities;
@@ -31,6 +32,10 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
     private string _searchFilter = string.Empty;
 
     private AccountState? _stateFilter;
+
+    private ListSortDirection? _registrationDateSortOrder;
+
+    private IReadOnlyDictionary<Guid, int>? _characterCounts;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AccountService"/> class.
@@ -98,6 +103,40 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
     }
 
     /// <summary>
+    /// Gets or sets the sort order of the registration date. When it's <see langword="null"/>, the accounts are sorted by their login name.
+    /// </summary>
+    public ListSortDirection? RegistrationDateSortOrder
+    {
+        get
+        {
+            return this._registrationDateSortOrder;
+        }
+        set
+        {
+            if (this._registrationDateSortOrder != value)
+            {
+                this._registrationDateSortOrder = value;
+                this.DataChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets the number of characters of an account of the last loaded page.
+    /// </summary>
+    /// <param name="account">The account.</param>
+    /// <returns>The number of characters, or <see langword="null"/> if they couldn't be counted.</returns>
+    public int? GetCharacterCount(Account account)
+    {
+        if (this._characterCounts is not { } counts)
+        {
+            return null;
+        }
+
+        return counts.TryGetValue(account.GetId(), out var count) ? count : 0;
+    }
+
+    /// <summary>
     /// Gets the number of registered player accounts, without template and bot accounts.
     /// </summary>
     /// <returns>The number of registered player accounts.</returns>
@@ -124,19 +163,26 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
             var playerContext = (IPlayerContext)await this._dataSource.GetContextAsync().ConfigureAwait(false);
             var filter = this.SearchFilter.Trim();
             var state = this.StateFilter;
-            if (string.IsNullOrWhiteSpace(filter) && state is null)
+            var sortOrder = this.RegistrationDateSortOrder;
+            List<Account> accounts;
+            if (string.IsNullOrWhiteSpace(filter) && state is null && sortOrder is null)
             {
-                return (await playerContext.GetAccountsOrderedByLoginNameAsync(offset, count).ConfigureAwait(false)).ToList();
+                accounts = (await playerContext.GetAccountsOrderedByLoginNameAsync(offset, count).ConfigureAwait(false)).ToList();
+            }
+            else
+            {
+                var (results, _) = await SearchAsync(playerContext, filter, state, sortOrder, offset, count).ConfigureAwait(false);
+                if (results.Count == 0 && offset > 0)
+                {
+                    // The filter narrowed the result set down to less entries than the current page offset - show the first page instead.
+                    (results, _) = await SearchAsync(playerContext, filter, state, sortOrder, 0, count).ConfigureAwait(false);
+                }
+
+                accounts = results.ToList();
             }
 
-            var (results, _) = await playerContext.SearchAccountPageAsync(filter, state, offset, count).ConfigureAwait(false);
-            if (results.Count == 0 && offset > 0)
-            {
-                // The filter narrowed the result set down to less entries than the current page offset - show the first page instead.
-                (results, _) = await playerContext.SearchAccountPageAsync(filter, state, 0, count).ConfigureAwait(false);
-            }
-
-            return results.ToList();
+            await this.LoadCharacterCountsAsync(playerContext, accounts).ConfigureAwait(false);
+            return accounts;
         }
         catch
         {
@@ -200,6 +246,29 @@ public class AccountService : IDataService<Account>, ISupportDataChangedNotifica
     public void Dispose()
     {
         this._debouncer.Dispose();
+    }
+
+    private static ValueTask<(IReadOnlyList<Account> Accounts, int Total)> SearchAsync(IPlayerContext playerContext, string filter, AccountState? state, ListSortDirection? sortOrder, int offset, int count)
+    {
+        return sortOrder is null
+            ? playerContext.SearchAccountPageAsync(filter, state, offset, count)
+            : playerContext.SearchAccountPageAsync(filter, state, offset, count, sortOrder);
+    }
+
+    private async Task LoadCharacterCountsAsync(IPlayerContext playerContext, IReadOnlyCollection<Account> accounts)
+    {
+        try
+        {
+            var ids = accounts.Select(a => a.GetId()).ToList();
+            this._characterCounts = ids.Count == 0
+                ? new Dictionary<Guid, int>()
+                : await playerContext.GetCharacterCountsAsync(ids).ConfigureAwait(false) ?? new Dictionary<Guid, int>();
+        }
+        catch
+        {
+            // The count is an additional information; the accounts are still listed without it.
+            this._characterCounts = null;
+        }
     }
 
     private Task RaiseDataChangedAsync()

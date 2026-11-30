@@ -2959,6 +2959,9 @@
   <data name="AccountsAllAccounts" xml:space="preserve">
     <value>All accounts</value>
   </data>
+  <data name="AccountsCharacters" xml:space="preserve">
+    <value>Characters</value>
+  </data>
   <data name="AccountsExportCsv" xml:space="preserve">
     <value>Export CSV</value>
   </data>
@@ -2970,5 +2973,158 @@
   </data>
   <data name="AccountsSearchPlaceholder" xml:space="preserve">
     <value>Search by login name or email…</value>
+  </data>
+  <data name="AccountsSortBy" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="AccountsSortLoginName" xml:space="preserve">
+    <value>Login name</value>
+  </data>
+  <data name="AccountsSortNewestFirst" xml:space="preserve">
+    <value>Newest first</value>
+  </data>
+  <data name="AccountsSortOldestFirst" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
+  <data name="OnlineAccountsAcrossGameServers" xml:space="preserve">
+    <value>across {0} game servers</value>
+  </data>
+  <data name="OnlineAccountsAverageSession" xml:space="preserve">
+    <value>Avg. session</value>
+  </data>
+  <data name="OnlineAccountsAverageSessionDetails" xml:space="preserve">
+    <value>of {0} current sessions</value>
+  </data>
+  <data name="OnlineAccountsBroadcastMessage" xml:space="preserve">
+    <value>Broadcast message</value>
+  </data>
+  <data name="OnlineAccountsClassLevel" xml:space="preserve">
+    <value>{0} · Lv {1}</value>
+  </data>
+  <data name="OnlineAccountsConnectedPlayers" xml:space="preserve">
+    <value>Connected players</value>
+  </data>
+  <data name="OnlineAccountsIpAddress" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="OnlineAccountsLevel" xml:space="preserve">
+    <value>Lv {0}</value>
+  </data>
+  <data name="OnlineAccountsMap" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="OnlineAccountsOfflevelAndBots" xml:space="preserve">
+    <value>Offlevel &amp; bots</value>
+  </data>
+  <data name="OnlineAccountsOfflevelAndBotsCount" xml:space="preserve">
+    <value>{0} offlevel · {1} bots</value>
+  </data>
+  <data name="OnlineAccountsOfflevelAndBotsInactive" xml:space="preserve">
+    <value>Offlevel and bots are not active</value>
+  </data>
+  <data name="OnlineAccountsOnlineNow" xml:space="preserve">
+    <value>Online now</value>
+  </data>
+  <data name="OnlineAccountsOnlineSince" xml:space="preserve">
+    <value>online since {0}</value>
+  </data>
+  <data name="OnlineAccountsPeakAt" xml:space="preserve">
+    <value>at {0}</value>
+  </data>
+  <data name="OnlineAccountsPeakToday" xml:space="preserve">
+    <value>Peak today</value>
+  </data>
+  <data name="OnlineAccountsPosition" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="OnlineAccountsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="OnlineAccountsServerId" xml:space="preserve">
+    <value>ID {0}</value>
+  </data>
+  <data name="OnlineAccountsSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="OnlineAccountsSubtitle" xml:space="preserve">
+    <value>Players currently connected to game servers</value>
+  </data>
+  <data name="GuildsAcrossAllGuilds" xml:space="preserve">
+    <value>in all guilds</value>
+  </data>
+  <data name="GuildsAllGuilds" xml:space="preserve">
+    <value>All guilds</value>
+  </data>
+  <data name="GuildsAllianceMaster" xml:space="preserve">
+    <value>Alliance master</value>
+  </data>
+  <data name="GuildsAllianceWith" xml:space="preserve">
+    <value>Alliance with</value>
+  </data>
+  <data name="GuildsAverageMembers" xml:space="preserve">
+    <value>Average members</value>
+  </data>
+  <data name="GuildsCastleOwner" xml:space="preserve">
+    <value>Castle owner</value>
+  </data>
+  <data name="GuildsMaster" xml:space="preserve">
+    <value>Master {0}</value>
+  </data>
+  <data name="GuildsMasterAndMemberCount" xml:space="preserve">
+    <value>{0} · {1} members</value>
+  </data>
+  <data name="GuildsMember" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="GuildsMemberCount" xml:space="preserve">
+    <value>{0} members</value>
+  </data>
+  <data name="GuildsOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="GuildsOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="GuildsPerGuild" xml:space="preserve">
+    <value>per guild</value>
+  </data>
+  <data name="GuildsRegisteredCount" xml:space="preserve">
+    <value>{0} registered guilds · {1} alliances</value>
+  </data>
+  <data name="GuildsSearchPlaceholder" xml:space="preserve">
+    <value>Search guilds…</value>
+  </data>
+  <data name="GuildsStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="ConfigCategoryFilterPlaceholder" xml:space="preserve">
+    <value>Filter settings…</value>
+  </data>
+  <data name="ConfigCategoryGroupAdvanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="ConfigCategoryGroupGame" xml:space="preserve">
+    <value>Game</value>
+  </data>
+  <data name="ConfigCategoryGroupServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="ConfigCategoryGroupTools" xml:space="preserve">
+    <value>Tools</value>
+  </data>
+  <data name="ConfigCategoryNoMatch" xml:space="preserve">
+    <value>No matching settings.</value>
+  </data>
+  <data name="ConfigCategoryPanelLabel" xml:space="preserve">
+    <value>Configuration categories</value>
+  </data>
+  <data name="ConfigurationSaveHint" xml:space="preserve">
+    <value>Changes apply to running game servers after save.</value>
+  </data>
+  <data name="ConfigurationSubtitle" xml:space="preserve">
+    <value>Game data and server settings</value>
+  </data>
+  <data name="ConfigurationTitle" xml:space="preserve">
+    <value>Configuration</value>
   </data>
 </root>

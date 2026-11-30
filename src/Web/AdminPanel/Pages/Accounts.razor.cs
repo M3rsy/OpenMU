@@ -4,12 +4,17 @@
 
 namespace MUnique.OpenMU.Web.AdminPanel.Pages;
 
+using System.Globalization;
 using Microsoft.AspNetCore.Components;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using MUnique.OpenMU.DataModel;
+using MUnique.OpenMU.DataModel.Configuration;
 using MUnique.OpenMU.DataModel.Entities;
 using MUnique.OpenMU.Interfaces;
+using MUnique.OpenMU.Persistence;
 using MUnique.OpenMU.Web.AdminPanel.Properties;
+using MUnique.OpenMU.Web.AdminPanel.Services;
 using MUnique.OpenMU.Web.Shared.Services;
 
 /// <summary>
@@ -26,6 +31,8 @@ public partial class Accounts : IDisposable
 
     private int? _accountCount;
 
+    private byte? _maximumCharacters;
+
     [Inject]
     private AccountService AccountService { get; set; } = null!;
 
@@ -34,6 +41,9 @@ public partial class Accounts : IDisposable
 
     [Inject]
     private ILogger<Accounts> Logger { get; set; } = null!;
+
+    [Inject]
+    private IServiceProvider ServiceProvider { get; set; } = null!;
 
     /// <summary>
     /// Gets the url of the CSV export, with the currently selected filters.
@@ -53,9 +63,19 @@ public partial class Accounts : IDisposable
                 query.Add("state=" + state);
             }
 
+            if (this.AccountService.RegistrationDateSortOrder is { } sortOrder)
+            {
+                query.Add("sort=" + AccountCsvExporter.FormatSortOrder(sortOrder));
+            }
+
             return query.Count == 0 ? "admin/accounts/export" : "admin/accounts/export?" + string.Join('&', query);
         }
     }
+
+    /// <summary>
+    /// Gets the value of the sort select.
+    /// </summary>
+    private string SortValue => AccountCsvExporter.FormatSortOrder(this.AccountService.RegistrationDateSortOrder);
 
     /// <inheritdoc />
     public void Dispose()
@@ -69,6 +89,7 @@ public partial class Accounts : IDisposable
         await base.OnInitializedAsync().ConfigureAwait(true);
         this.AccountService.DataChanged += this.OnAccountsChanged;
         await this.LoadSummaryAsync().ConfigureAwait(true);
+        await this.LoadMaximumCharactersAsync().ConfigureAwait(true);
     }
 
     private static string GetStateTabCaption(AccountState? state)
@@ -99,6 +120,39 @@ public partial class Accounts : IDisposable
         }
 
         return this.IsOnline(account) ? "accounts-avatar-online" : null;
+    }
+
+    private string GetCharacterCaption(Account account)
+    {
+        if (this.AccountService.GetCharacterCount(account) is not { } count)
+        {
+            return "–";
+        }
+
+        return this._maximumCharacters is { } maximum ? $"{count} / {maximum}" : count.ToString(CultureInfo.CurrentCulture);
+    }
+
+    private void OnSortChanged(ChangeEventArgs args)
+    {
+        this.AccountService.RegistrationDateSortOrder = AccountCsvExporter.ParseSortOrder(args.Value as string);
+    }
+
+    private async Task LoadMaximumCharactersAsync()
+    {
+        if (this.ServiceProvider.GetService<IDataSource<GameConfiguration>>() is not { } configurationSource)
+        {
+            return;
+        }
+
+        try
+        {
+            var configuration = await configurationSource.GetOwnerAsync().ConfigureAwait(true);
+            this._maximumCharacters = configuration.MaximumCharactersPerAccount;
+        }
+        catch (Exception ex)
+        {
+            this.Logger.LogWarning(ex, "Couldn't load the maximum number of characters per account.");
+        }
     }
 
     private bool IsOnline(Account account)
