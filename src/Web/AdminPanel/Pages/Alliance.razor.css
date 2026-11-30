@@ -1,0 +1,11 @@
+.alliance-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.alliance-card > .card-header {
+    background: transparent;
+    border-bottom-color: var(--admin-border);
+}

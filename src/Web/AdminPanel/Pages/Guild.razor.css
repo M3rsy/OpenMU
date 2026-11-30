@@ -1,0 +1,57 @@
+.guild-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.guild-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+}
+
+.guild-page .guild-title h1 {
+    margin-bottom: 0.25rem;
+}
+
+.guild-page .guild-subtitle {
+    margin-bottom: 0;
+    color: var(--admin-muted);
+}
+
+.guild-card > .card-header {
+    background: transparent;
+    border-bottom-color: var(--admin-border);
+}
+
+.guild-notice {
+    white-space: pre-wrap;
+}
+
+.guild-page ::deep .guild-alliance {
+    font-size: 1rem;
+}
+
+.guild-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.guild-name {
+    min-width: 0;
+}
+
+.guild-name > div {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.guild-page .admin-avatar.guild-avatar-online {
+    color: var(--admin-ok);
+    background: var(--admin-ok-bg);
+}

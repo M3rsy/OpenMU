@@ -5596,6 +5596,150 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to in all guilds.
+        /// </summary>
+        public static string GuildsAcrossAllGuilds {
+            get {
+                return ResourceManager.GetString("GuildsAcrossAllGuilds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All guilds.
+        /// </summary>
+        public static string GuildsAllGuilds {
+            get {
+                return ResourceManager.GetString("GuildsAllGuilds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alliance master.
+        /// </summary>
+        public static string GuildsAllianceMaster {
+            get {
+                return ResourceManager.GetString("GuildsAllianceMaster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alliance with.
+        /// </summary>
+        public static string GuildsAllianceWith {
+            get {
+                return ResourceManager.GetString("GuildsAllianceWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average members.
+        /// </summary>
+        public static string GuildsAverageMembers {
+            get {
+                return ResourceManager.GetString("GuildsAverageMembers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle owner.
+        /// </summary>
+        public static string GuildsCastleOwner {
+            get {
+                return ResourceManager.GetString("GuildsCastleOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Master {0}.
+        /// </summary>
+        public static string GuildsMaster {
+            get {
+                return ResourceManager.GetString("GuildsMaster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} members.
+        /// </summary>
+        public static string GuildsMasterAndMemberCount {
+            get {
+                return ResourceManager.GetString("GuildsMasterAndMemberCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Member.
+        /// </summary>
+        public static string GuildsMember {
+            get {
+                return ResourceManager.GetString("GuildsMember", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} members.
+        /// </summary>
+        public static string GuildsMemberCount {
+            get {
+                return ResourceManager.GetString("GuildsMemberCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offline.
+        /// </summary>
+        public static string GuildsOffline {
+            get {
+                return ResourceManager.GetString("GuildsOffline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string GuildsOnline {
+            get {
+                return ResourceManager.GetString("GuildsOnline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to per guild.
+        /// </summary>
+        public static string GuildsPerGuild {
+            get {
+                return ResourceManager.GetString("GuildsPerGuild", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} registered guilds · {1} alliances.
+        /// </summary>
+        public static string GuildsRegisteredCount {
+            get {
+                return ResourceManager.GetString("GuildsRegisteredCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search guilds….
+        /// </summary>
+        public static string GuildsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("GuildsSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string GuildsStatus {
+            get {
+                return ResourceManager.GetString("GuildsStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Hide entry form.
         /// </summary>
         public static string HideEntryForm {
