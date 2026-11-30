@@ -670,11 +670,83 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All entities.
+        /// </summary>
+        public static string AuditAllEntities {
+            get {
+                return ResourceManager.GetString("AuditAllEntities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All users.
+        /// </summary>
+        public static string AuditAllUsers {
+            get {
+                return ResourceManager.GetString("AuditAllUsers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Arguments.
         /// </summary>
         public static string AuditArguments {
             get {
                 return ResourceManager.GetString("AuditArguments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By entity.
+        /// </summary>
+        public static string AuditByEntity {
+            get {
+                return ResourceManager.GetString("AuditByEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Details.
+        /// </summary>
+        public static string AuditDetails {
+            get {
+                return ResourceManager.GetString("AuditDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entity.
+        /// </summary>
+        public static string AuditEntity {
+            get {
+                return ResourceManager.GetString("AuditEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export log.
+        /// </summary>
+        public static string AuditExport {
+            get {
+                return ResourceManager.GetString("AuditExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JSON.
+        /// </summary>
+        public static string AuditExportJson {
+            get {
+                return ResourceManager.GetString("AuditExportJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export the log as JSON.
+        /// </summary>
+        public static string AuditExportJsonTitle {
+            get {
+                return ResourceManager.GetString("AuditExportJsonTitle", resourceCulture);
             }
         }
         
@@ -693,6 +765,51 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string AuditHistory {
             get {
                 return ResourceManager.GetString("AuditHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every change made through the admin panel.
+        /// </summary>
+        public static string AuditHistorySubtitle {
+            get {
+                return ResourceManager.GetString("AuditHistorySubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading audit history….
+        /// </summary>
+        public static string AuditLoading {
+            get {
+                return ResourceManager.GetString("AuditLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to +{0} more.
+        /// </summary>
+        public static string AuditMoreChanges {
+            get {
+                return ResourceManager.GetString("AuditMoreChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No audit entries match the filters..
+        /// </summary>
+        public static string AuditNoEntries {
+            get {
+                return ResourceManager.GetString("AuditNoEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No changes in the last 7 days..
+        /// </summary>
+        public static string AuditNoRecentChanges {
+            get {
+                return ResourceManager.GetString("AuditNoRecentChanges", resourceCulture);
             }
         }
         
@@ -724,11 +841,92 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Period.
+        /// </summary>
+        public static string AuditPeriod {
+            get {
+                return ResourceManager.GetString("AuditPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        public static string AuditPeriodAll {
+            get {
+                return ResourceManager.GetString("AuditPeriodAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 24 hours.
+        /// </summary>
+        public static string AuditPeriodLast24Hours {
+            get {
+                return ResourceManager.GetString("AuditPeriodLast24Hours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 30 days.
+        /// </summary>
+        public static string AuditPeriodLast30Days {
+            get {
+                return ResourceManager.GetString("AuditPeriodLast30Days", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 7 days.
+        /// </summary>
+        public static string AuditPeriodLast7Days {
+            get {
+                return ResourceManager.GetString("AuditPeriodLast7Days", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Principal.
         /// </summary>
         public static string AuditPrincipal {
             get {
                 return ResourceManager.GetString("AuditPrincipal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Result.
+        /// </summary>
+        public static string AuditResult {
+            get {
+                return ResourceManager.GetString("AuditResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only the newest {0} entries were searched. Narrow the period to see older changes..
+        /// </summary>
+        public static string AuditScanTruncated {
+            get {
+                return ResourceManager.GetString("AuditScanTruncated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search.
+        /// </summary>
+        public static string AuditSearch {
+            get {
+                return ResourceManager.GetString("AuditSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search changes….
+        /// </summary>
+        public static string AuditSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("AuditSearchPlaceholder", resourceCulture);
             }
         }
         
@@ -742,11 +940,83 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Today.
+        /// </summary>
+        public static string AuditToday {
+            get {
+                return ResourceManager.GetString("AuditToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Audit history could not be loaded. Check the admin database connection..
         /// </summary>
         public static string AuditUnavailable {
             get {
                 return ResourceManager.GetString("AuditUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User.
+        /// </summary>
+        public static string AuditUser {
+            get {
+                return ResourceManager.GetString("AuditUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to created.
+        /// </summary>
+        public static string AuditVerbCreated {
+            get {
+                return ResourceManager.GetString("AuditVerbCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to deleted.
+        /// </summary>
+        public static string AuditVerbDeleted {
+            get {
+                return ResourceManager.GetString("AuditVerbDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to changed access of.
+        /// </summary>
+        public static string AuditVerbSecurity {
+            get {
+                return ResourceManager.GetString("AuditVerbSecurity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to updated.
+        /// </summary>
+        public static string AuditVerbUpdated {
+            get {
+                return ResourceManager.GetString("AuditVerbUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to via {0}.
+        /// </summary>
+        public static string AuditVia {
+            get {
+                return ResourceManager.GetString("AuditVia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yesterday.
+        /// </summary>
+        public static string AuditYesterday {
+            get {
+                return ResourceManager.GetString("AuditYesterday", resourceCulture);
             }
         }
         

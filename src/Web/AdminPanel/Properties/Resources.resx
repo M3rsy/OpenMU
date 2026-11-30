@@ -2667,6 +2667,36 @@
   <data name="AuditOperation" xml:space="preserve"><value>Operation</value></data>
   <data name="AuditArguments" xml:space="preserve"><value>Arguments</value></data>
   <data name="AuditOutcome" xml:space="preserve"><value>Outcome</value></data>
+  <data name="AuditAllEntities" xml:space="preserve"><value>All entities</value></data>
+  <data name="AuditAllUsers" xml:space="preserve"><value>All users</value></data>
+  <data name="AuditByEntity" xml:space="preserve"><value>By entity</value></data>
+  <data name="AuditDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="AuditEntity" xml:space="preserve"><value>Entity</value></data>
+  <data name="AuditExport" xml:space="preserve"><value>Export log</value></data>
+  <data name="AuditExportJson" xml:space="preserve"><value>JSON</value></data>
+  <data name="AuditExportJsonTitle" xml:space="preserve"><value>Export the log as JSON</value></data>
+  <data name="AuditHistorySubtitle" xml:space="preserve"><value>Every change made through the admin panel</value></data>
+  <data name="AuditLoading" xml:space="preserve"><value>Loading audit history…</value></data>
+  <data name="AuditMoreChanges" xml:space="preserve"><value>+{0} more</value></data>
+  <data name="AuditNoEntries" xml:space="preserve"><value>No audit entries match the filters.</value></data>
+  <data name="AuditNoRecentChanges" xml:space="preserve"><value>No changes in the last 7 days.</value></data>
+  <data name="AuditPeriod" xml:space="preserve"><value>Period</value></data>
+  <data name="AuditPeriodAll" xml:space="preserve"><value>All</value></data>
+  <data name="AuditPeriodLast24Hours" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="AuditPeriodLast30Days" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="AuditPeriodLast7Days" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="AuditResult" xml:space="preserve"><value>Result</value></data>
+  <data name="AuditScanTruncated" xml:space="preserve"><value>Only the newest {0} entries were searched. Narrow the period to see older changes.</value></data>
+  <data name="AuditSearch" xml:space="preserve"><value>Search</value></data>
+  <data name="AuditSearchPlaceholder" xml:space="preserve"><value>Search changes…</value></data>
+  <data name="AuditToday" xml:space="preserve"><value>Today</value></data>
+  <data name="AuditUser" xml:space="preserve"><value>User</value></data>
+  <data name="AuditVerbCreated" xml:space="preserve"><value>created</value></data>
+  <data name="AuditVerbDeleted" xml:space="preserve"><value>deleted</value></data>
+  <data name="AuditVerbSecurity" xml:space="preserve"><value>changed access of</value></data>
+  <data name="AuditVerbUpdated" xml:space="preserve"><value>updated</value></data>
+  <data name="AuditVia" xml:space="preserve"><value>via {0}</value></data>
+  <data name="AuditYesterday" xml:space="preserve"><value>Yesterday</value></data>
   <data name="LeaderboardPodium" xml:space="preserve">
     <value>Top 3</value>
   </data>
