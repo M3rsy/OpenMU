@@ -1,0 +1,52 @@
+.accounts-page ::deep .accounts-search {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+}
+
+.accounts-page ::deep .admin-tabs {
+    margin: 0;
+    list-style: none;
+}
+
+.accounts-card > .card-header {
+    background: transparent;
+    border-bottom-color: var(--admin-border);
+}
+
+.accounts-page ::deep .accounts-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.accounts-page ::deep .accounts-name {
+    min-width: 0;
+}
+
+.accounts-page ::deep .accounts-name > div {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.accounts-page ::deep .admin-avatar.accounts-avatar-online {
+    color: var(--admin-ok);
+    background: var(--admin-ok-bg);
+}
+
+.accounts-page ::deep .admin-avatar.accounts-avatar-banned {
+    color: var(--admin-danger);
+    background: var(--admin-danger-bg);
+}
+
+.accounts-page ::deep .accounts-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}
+
+.accounts-page ::deep td {
+    vertical-align: middle;
+}
