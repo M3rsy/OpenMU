@@ -84,6 +84,9 @@
         </button>
         @if (this.Server.Type is ServerType.GameServer or ServerType.ConnectServer)
         {
+          <button type="button" class="btn btn-secondary btn-sm" title="@Resources.RestartServer" aria-label="@Resources.RestartServer" disabled="@this._isRestarting" @onclick="this.OnRestartClickAsync">
+            <span class="oi oi-reload" aria-hidden="true"></span>
+          </button>
           <button type="button" class="btn btn-secondary btn-sm" title="@Resources.Remove" disabled>
             <span class="oi oi-trash"></span>
           </button>
@@ -135,6 +138,8 @@
 @code {
 
     private bool _isDeleted;
+
+    private bool _isRestarting;
 
     /// <summary>
     /// Gets or sets the server which is shown in this component.
@@ -274,6 +279,36 @@
     private async Task OnStartClickAsync()
     {
       await this.RunOperationAsync(() => this.Operations.StartAsync(this.Server.Id, this.Server.Type, default)).ConfigureAwait(true);
+    }
+
+    private async Task OnRestartClickAsync()
+    {
+      if (this._isRestarting)
+      {
+        return;
+      }
+
+      var confirmed = await this.ModalService.ShowQuestionAsync(
+        Resources.RestartServer,
+        string.Format(Resources.RestartServerQuestion, this.Server.Description)).ConfigureAwait(true);
+      if (!confirmed)
+      {
+        return;
+      }
+
+      this._isRestarting = true;
+      try
+      {
+        // A restart of a single server is a stop followed by a start, so both steps are audited like the separate buttons.
+        if (await this.RunOperationAsync(() => this.Operations.StopAsync(this.Server.Id, this.Server.Type, default)).ConfigureAwait(true))
+        {
+          await this.RunOperationAsync(() => this.Operations.StartAsync(this.Server.Id, this.Server.Type, default)).ConfigureAwait(true);
+        }
+      }
+      finally
+      {
+        this._isRestarting = false;
+      }
     }
 
     private async Task OnDeleteServerClickAsync()

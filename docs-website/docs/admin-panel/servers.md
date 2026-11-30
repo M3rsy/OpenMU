@@ -35,7 +35,7 @@ stopped ones in its header.
 | Players | Logged in players / *Maximum Players* (`∞` when unlimited), with a bar which turns red when more than 80 % of the places are taken |
 | Uptime | How long the server is running (see below) |
 | Status | `Started` (green), `Stopped` (grey), or a transition state like `Starting` (yellow) |
-| Actions | Opens the [live map](live-map.md) of the server; start, stop and remove buttons |
+| Actions | Opens the [live map](live-map.md) of the server; start, stop, restart and remove buttons |
 
 The uptime is measured by the admin panel: it notes the moment in which it sees a
 server starting, and keeps it in memory only. A server which was already running
@@ -71,6 +71,11 @@ can be configured.
 * ▶ **Start** — starts the TCP listener of that server. Players can connect from
   this moment.
 * ⏸ **Stop** — stops the listener and disconnects the players of this server.
+* ⟳ **Restart** — only for a started game or connect server: after a
+  confirmation, it stops the server and starts it again. Its players are
+  disconnected, the other servers keep running. Unlike *Reload and restart*, it
+  doesn't reload the configuration. Both steps are recorded in the
+  [audit history](audit-history.md) like the separate buttons.
 
 A freshly installed server does not start its listeners automatically. On a
 minimal setup, start **both connect servers and at least one game server**;

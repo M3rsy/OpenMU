@@ -37,6 +37,8 @@ public sealed class ServersPageTests
 {
     private BunitContext _context = null!;
 
+    private Mock<IManageableServer> _runningGameServer = null!;
+
     private ManualTimeProvider _timeProvider = null!;
 
     private CultureInfo _previousCulture = null!;
@@ -87,6 +89,7 @@ public sealed class ServersPageTests
 
         var runningGameServer = TestServers.CreateMock(ServerType.GameServer, ServerState.Started, 450, 500, id: 0);
         runningGameServer.Setup(s => s.Description).Returns("Main");
+        this._runningGameServer = runningGameServer;
         var stoppedGameServer = TestServers.CreateMock(ServerType.GameServer, ServerState.Stopped, 0, 500, id: 1);
         stoppedGameServer.Setup(s => s.Description).Returns("Event");
         var connectServerMock = TestServers.CreateMock(ServerType.ConnectServer, ServerState.Started, 30, 10000, id: 0);
@@ -206,6 +209,37 @@ public sealed class ServersPageTests
         Assert.That(page.FindAll($"button[title='{Resources.Start}']"), Has.Count.EqualTo(4));
         Assert.That(page.FindAll($"button[title='{Resources.Stop}']"), Has.Count.EqualTo(4));
         Assert.That(page.FindAll($"button.btn-success[title='{Resources.Start}']"), Has.Count.EqualTo(1));
+    }
+
+    /// <summary>
+    /// A started game server can be restarted on its own: after the confirmation it's stopped and started again,
+    /// while the other servers keep running.
+    /// </summary>
+    [Test]
+    public void RestartsASingleGameServer()
+    {
+        var state = ServerState.Started;
+        var calls = new List<string>();
+        this._runningGameServer.Setup(s => s.ServerState).Returns(() => state);
+        this._runningGameServer.Setup(s => s.ShutdownAsync()).Callback(() =>
+        {
+            calls.Add("shutdown");
+            state = ServerState.Stopped;
+        }).Returns(ValueTask.CompletedTask);
+        this._runningGameServer.Setup(s => s.StartAsync()).Callback(() =>
+        {
+            calls.Add("start");
+            state = ServerState.Started;
+        }).Returns(ValueTask.CompletedTask);
+
+        var page = this._context.Render<Servers>();
+        var restartButtons = page.FindAll($"button[title='{Resources.RestartServer}']");
+
+        Assert.That(restartButtons, Has.Count.EqualTo(2), "Only the started game server and the started connect server can be restarted.");
+        page.Find($"tr[id='0'] button[title='{Resources.RestartServer}']").Click();
+
+        page.WaitForAssertion(() => Assert.That(calls, Is.EqualTo(new[] { "shutdown", "start" })));
+        Assert.That(state, Is.EqualTo(ServerState.Started));
     }
 
     private static string Normalize(string text) => Regex.Replace(text, @"\s+", " ").Trim();
