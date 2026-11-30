@@ -5,6 +5,7 @@
 @using MUnique.OpenMU.Persistence
 @using MUnique.OpenMU.Web.AdminPanel.Operations
 @using MUnique.OpenMU.Web.AdminPanel.Properties
+@using MUnique.OpenMU.Web.AdminPanel.Services
 @inject ServerWriteOperations Operations
 @inject IToastService ToastService
 @implements IDisposable
@@ -14,39 +15,65 @@
   return;
 }
 
-<tr class=@(this.Server.ServerState == ServerState.Started ? "success" : "warning") id=@Server.Id>
-    <td>
-        @if (this.Server.Type == ServerType.GameServer)
-        {
-            // Link to a reverse proxied server page
-            // Take a look at the nginx.conf
-            // For an all-in-one-deployment, this link leads to the MapPage.
-            <a href="/gameServer/@(this.Server.Id)/" target="_blank"><span class="oi oi-map"></span></a>
-        }
-    </td>
-    <td>
-        @switch (this.Server.Type)
-        {
-            case ServerType.GameServer:
-                <NavLink href="@("edit-config/" + typeof(GameServerDefinition).FullName + "/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
-                break;
-            case ServerType.ConnectServer:
-                <NavLink href="@("edit-connectionServer/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
-                break;
-            case ServerType.ChatServer:
-                <NavLink href="@("edit-config/" + typeof(ChatServerDefinition).FullName + "/" + this.Server.ConfigurationId)">@this.Server.Description</NavLink>
-                break;
-            default:
-                @this.Server.Description
-                break;
-        }
-    </td>
-    <td>
-        <div>@this.Server.CurrentConnections / @(this.Server.MaximumConnections < int.MaxValue ? this.Server.MaximumConnections.ToString() : "∞")</div>
-    </td>
-    <td>@this.Server.ServerState.GetEnumCaption()</td>
-    <td>
-      <div class="btn-group" role="group" aria-label="@Resources.ServerControl">
+<tr id=@Server.Id>
+    @switch (this.Server.Type)
+    {
+        case ServerType.GameServer:
+            <td>
+                <div class="fw-semibold">@this.RenderNameLink()</div>
+                @if (!string.IsNullOrEmpty(this.Client))
+                {
+                    <div class="admin-subtle">@this.Client</div>
+                }
+            </td>
+            <td class="admin-mono">@this.Server.Id</td>
+            <td class="admin-mono text-nowrap">@this.GetEndpointText()</td>
+            <td class="server-players">
+                <div class="text-nowrap">@this.Server.CurrentConnections / @(this.Server.MaximumConnections < int.MaxValue ? this.Server.MaximumConnections.ToString() : "∞")</div>
+                @if (ServerStatistics.GetLoadPercentage(this.Server) is { } percentage)
+                {
+                    <div class="admin-meter @(ServerStatistics.IsHighLoad(this.Server) ? "server-load-high" : null)" role="progressbar" aria-label="@this.Server.Description" aria-valuenow="@this.Server.CurrentConnections" aria-valuemin="0" aria-valuemax="@this.Server.MaximumConnections">
+                        <span style="width: @percentage%"></span>
+                    </div>
+                }
+            </td>
+            <td class="text-nowrap">@(this.Uptime is { } uptime ? ServerStatistics.FormatUptime(uptime) : "—")</td>
+            <td>@this.RenderStateBadge()</td>
+            break;
+        case ServerType.ConnectServer:
+            <td>
+                <div class="fw-semibold">@this.RenderNameLink(this.Client)</div>
+                <div class="admin-subtle">
+                    @if (!string.IsNullOrEmpty(this.Client))
+                    {
+                        @this.Server.Description<span> · </span>
+                    }
+                    @string.Format(Resources.DashboardConnections, this.Server.CurrentConnections)
+                </div>
+            </td>
+            <td class="admin-mono">@this.GetPortText()</td>
+            <td>@this.RenderStateBadge()</td>
+            break;
+        default:
+            <td>
+                <div class="fw-semibold">@this.RenderNameLink()</div>
+                <div class="admin-subtle">@string.Format(Resources.DashboardConnections, this.Server.CurrentConnections)</div>
+            </td>
+            <td class="admin-mono">@this.GetPortText()</td>
+            <td>@this.RenderStateBadge()</td>
+            break;
+    }
+    <td class="text-end">
+      <div class="btn-group server-actions" role="group" aria-label="@Resources.ServerControl">
+      @if (this.Server.Type == ServerType.GameServer)
+      {
+        // Link to a reverse proxied server page
+        // Take a look at the nginx.conf
+        // For an all-in-one-deployment, this link leads to the MapPage.
+        <a class="btn btn-secondary btn-sm" href="/gameServer/@(this.Server.Id)/" target="_blank" title="@string.Format(Resources.ServersOpenLiveMap, this.Server.Description)" aria-label="@string.Format(Resources.ServersOpenLiveMap, this.Server.Description)">
+          <span class="oi oi-map" aria-hidden="true"></span>
+        </a>
+      }
       @if (this.Server.ServerState == ServerState.Started)
       {
         <button type="button" class="btn btn-secondary btn-sm" title="@Resources.Start" disabled>
@@ -102,7 +129,6 @@
         }
       }
       </div>
-
     </td>
 </tr>
 
@@ -115,6 +141,24 @@
     /// </summary>
     [Parameter]
     public IManageableServer Server { get; set; } = null!;
+
+    /// <summary>
+    /// Gets or sets the configured network ports of the server, if known.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyList<int>? Ports { get; set; }
+
+    /// <summary>
+    /// Gets or sets the description of the game client which is expected to connect, if known.
+    /// </summary>
+    [Parameter]
+    public string? Client { get; set; }
+
+    /// <summary>
+    /// Gets or sets the uptime of the server, if it's started and known.
+    /// </summary>
+    [Parameter]
+    public TimeSpan? Uptime { get; set; }
 
     /// <summary>
     /// Gets or sets the <see cref="IGameServerInstanceManager"/>.
@@ -172,6 +216,13 @@
       this._isDeleted = false;
     }
 
+    private static string? GetStateBadgeClass(ServerState state) => state switch
+    {
+        ServerState.Started => "admin-badge-ok",
+        ServerState.Stopped => null,
+        _ => "admin-badge-warning",
+    };
+
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "VSTHRD100:Avoid async void methods", Justification = "Catching all Exceptions.")]
     private async void OnServerPropertyChanged(object? sender, PropertyChangedEventArgs eventArgs)
     {
@@ -186,12 +237,33 @@
 
     }
 
-    private string GetActionClass()
+    private string GetEndpointText()
     {
-        if (this.Server.ServerState == ServerState.Started)
-            return "btn-success";
-        else
-            return "btn-warning";
+        // The listeners of the servers are bound to all network interfaces.
+        return this.Ports is { Count: > 0 } ports
+            ? string.Join(", ", ports.Select(port => $"0.0.0.0:{port}"))
+            : "—";
+    }
+
+    private string GetPortText()
+    {
+        return this.Ports is { Count: > 0 } ports
+            ? string.Join(", ", ports)
+            : "—";
+    }
+
+    private RenderFragment RenderStateBadge() => @<span class="admin-badge @GetStateBadgeClass(this.Server.ServerState)">@this.Server.ServerState.GetEnumCaption()</span>;
+
+    private RenderFragment RenderNameLink(string? caption = null)
+    {
+        var text = string.IsNullOrEmpty(caption) ? this.Server.Description : caption;
+        return this.Server.Type switch
+        {
+            ServerType.GameServer => @<NavLink href="@("edit-config/" + typeof(GameServerDefinition).FullName + "/" + this.Server.ConfigurationId)">@text</NavLink>,
+            ServerType.ConnectServer => @<NavLink href="@("edit-connectionServer/" + this.Server.ConfigurationId)">@text</NavLink>,
+            ServerType.ChatServer => @<NavLink href="@("edit-config/" + typeof(ChatServerDefinition).FullName + "/" + this.Server.ConfigurationId)">@text</NavLink>,
+            _ => @<text>@text</text>,
+        };
     }
 
     private async Task OnPauseClickAsync()

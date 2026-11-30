@@ -7873,6 +7873,195 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add game server.
+        /// </summary>
+        public static string ServersAddGameServer {
+            get {
+                return ResourceManager.GetString("ServersAddGameServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Client.
+        /// </summary>
+        public static string ServersClient {
+            get {
+                return ResourceManager.GetString("ServersClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} connected clients.
+        /// </summary>
+        public static string ServersConnectedClients {
+            get {
+                return ResourceManager.GetString("ServersConnectedClients", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect servers.
+        /// </summary>
+        public static string ServersConnectServers {
+            get {
+                return ResourceManager.GetString("ServersConnectServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Endpoint.
+        /// </summary>
+        public static string ServersEndpoint {
+            get {
+                return ResourceManager.GetString("ServersEndpoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game servers.
+        /// </summary>
+        public static string ServersGameServers {
+            get {
+                return ResourceManager.GetString("ServersGameServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each server hosts its own maps and player slots.
+        /// </summary>
+        public static string ServersGameServersDescription {
+            get {
+                return ResourceManager.GetString("ServersGameServersDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID.
+        /// </summary>
+        public static string ServersId {
+            get {
+                return ResourceManager.GetString("ServersId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No chat server.
+        /// </summary>
+        public static string ServersNoChatServer {
+            get {
+                return ResourceManager.GetString("ServersNoChatServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the live map of {0}.
+        /// </summary>
+        public static string ServersOpenLiveMap {
+            get {
+                return ResourceManager.GetString("ServersOpenLiveMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port.
+        /// </summary>
+        public static string ServersPort {
+            get {
+                return ResourceManager.GetString("ServersPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload and restart.
+        /// </summary>
+        public static string ServersReloadAndRestart {
+            get {
+                return ResourceManager.GetString("ServersReloadAndRestart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} running.
+        /// </summary>
+        public static string ServersRunningCount {
+            get {
+                return ResourceManager.GetString("ServersRunningCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Service.
+        /// </summary>
+        public static string ServersService {
+            get {
+                return ResourceManager.GetString("ServersService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string ServersStatus {
+            get {
+                return ResourceManager.GetString("ServersStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} stopped.
+        /// </summary>
+        public static string ServersStoppedCount {
+            get {
+                return ResourceManager.GetString("ServersStoppedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game servers, connect servers and chat.
+        /// </summary>
+        public static string ServersSubtitle {
+            get {
+                return ResourceManager.GetString("ServersSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to of {0} total capacity.
+        /// </summary>
+        public static string ServersTotalCapacity {
+            get {
+                return ResourceManager.GetString("ServersTotalCapacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}d {1}h.
+        /// </summary>
+        public static string ServerUptimeDaysHours {
+            get {
+                return ResourceManager.GetString("ServerUptimeDaysHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}h {1}m.
+        /// </summary>
+        public static string ServerUptimeHoursMinutes {
+            get {
+                return ResourceManager.GetString("ServerUptimeHoursMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}m.
+        /// </summary>
+        public static string ServerUptimeMinutes {
+            get {
+                return ResourceManager.GetString("ServerUptimeMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Server with Id {0} already exists. Please use another value..
         /// </summary>
         public static string ServerWithIdAlreadyExists {
