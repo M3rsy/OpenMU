@@ -1,0 +1,42 @@
+.guilds-page ::deep .guilds-search {
+    flex: 1 1 16rem;
+    max-width: 24rem;
+}
+
+.guilds-card > .card-header {
+    background: transparent;
+    border-bottom-color: var(--admin-border);
+}
+
+.guilds-page ::deep .guilds-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.guilds-page ::deep .guilds-name {
+    min-width: 0;
+}
+
+.guilds-page ::deep .guilds-name > a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.guilds-page ::deep .guilds-name > a:hover {
+    color: var(--admin-accent);
+}
+
+.guilds-page ::deep .guilds-castle-owner {
+    color: inherit;
+    text-decoration: none;
+}
+
+.guilds-page ::deep a.guilds-castle-owner:hover {
+    color: var(--admin-accent);
+}
+
+.guilds-page ::deep td {
+    vertical-align: middle;
+}
