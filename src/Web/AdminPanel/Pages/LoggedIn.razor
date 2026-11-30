@@ -1,195 +1,273 @@
 ﻿@page "/logged-in"
 @using MUnique.OpenMU.DataModel
-@using MUnique.OpenMU.DataModel.Entities
 @using MUnique.OpenMU.Network.Analyzer
-@using MUnique.OpenMU.Web.AdminPanel.Operations
+@using MUnique.OpenMU.Web.AdminPanel.Components.Dashboard
 @using MUnique.OpenMU.Web.AdminPanel.Properties
-@using MUnique.OpenMU.Web.Shared.Services
-
-@inject LoggedInAccountService AccountService;
-@inject OfflineAccountService OfflineService;
-@inject BotAccountService BotService;
-@inject AdminPolicyGuard PolicyGuard;
-@inject IServiceProvider ServiceProvider;
-@inject IToastService ToastService;
+@using MUnique.OpenMU.Web.AdminPanel.Services
 
 <PageTitle>OpenMU: @Resources.OnlineAccounts</PageTitle>
 <Breadcrumb IsFirstFromRoot="true" Caption="@Resources.OnlineAccounts"/>
-<h1>@Resources.OnlineAccounts</h1>
 
-<ul class="nav nav-tabs" role="tablist">
-  <li class="nav-item" role="presentation">
-    <button type="button" role="tab" id="tab-players" aria-controls="panel-players" aria-selected="@(this._activeTab == Tab.Players ? "true" : "false")"
-            class="nav-link @(this._activeTab == Tab.Players ? "active" : null)"
-            @onclick="() => this._activeTab = Tab.Players">
-      @Resources.Players
-    </button>
-  </li>
-  @if (this._showOfflevel)
-  {
-    <li class="nav-item" role="presentation">
-      <button type="button" role="tab" id="tab-offlevel" aria-controls="panel-offlevel" aria-selected="@(this._activeTab == Tab.Offlevel ? "true" : "false")"
-              class="nav-link @(this._activeTab == Tab.Offlevel ? "active" : null)"
-              @onclick="() => this._activeTab = Tab.Offlevel">
-        @Resources.OffLevelPlayers
-      </button>
-    </li>
-  }
-  @if (this._showBots)
-  {
-    <li class="nav-item" role="presentation">
-      <button type="button" role="tab" id="tab-bots" aria-controls="panel-bots" aria-selected="@(this._activeTab == Tab.Bots ? "true" : "false")"
-              class="nav-link @(this._activeTab == Tab.Bots ? "active" : null)"
-              @onclick="() => this._activeTab = Tab.Bots">
-        @Resources.BotPlayers
-      </button>
-    </li>
-  }
-</ul>
+<div class="admin-page online-accounts-page">
+  <div class="admin-page-header">
+    <div>
+      <h1>@Resources.OnlineAccounts</h1>
+      <p>@Resources.OnlineAccountsSubtitle</p>
+    </div>
+    @if (this.CanBroadcast)
+    {
+      <div class="admin-page-actions">
+        <button type="button" class="btn btn-secondary online-accounts-broadcast" @onclick="this.ShowBroadcastDialog">
+          <span class="oi oi-bullhorn me-1" aria-hidden="true"></span>@Resources.OnlineAccountsBroadcastMessage
+        </button>
+      </div>
+    }
+  </div>
 
-<div class="tab-content pt-3">
+  <div class="admin-stats">
+    <StatisticCard Title="@Resources.OnlineAccountsOnlineNow" Icon="oi-people">
+      <Value>@((this._playerCount ?? 0).ToString("N0"))</Value>
+      <ChildContent>
+        @if (this._serverProvider is not null)
+        {
+          @string.Format(Resources.OnlineAccountsAcrossGameServers, this.GetStartedGameServerCount())
+        }
+      </ChildContent>
+    </StatisticCard>
+    @{ var peak = this.GetPeakToday(); }
+    <StatisticCard Title="@Resources.OnlineAccountsPeakToday" Icon="oi-graph">
+      <Value>@peak.PlayerCount.ToString("N0")</Value>
+      <ChildContent>@string.Format(Resources.OnlineAccountsPeakAt, this.ToLocalTime(peak.Timestamp))</ChildContent>
+    </StatisticCard>
+    <StatisticCard Title="@Resources.OnlineAccountsAverageSession" Icon="oi-timer">
+      <Value>@(this._sessionTracker?.GetAverageSessionDuration() is { } average ? ServerStatistics.FormatUptime(average) : Resources.EmptyValue)</Value>
+      <ChildContent>@string.Format(Resources.OnlineAccountsAverageSessionDetails, this._playerCount ?? 0)</ChildContent>
+    </StatisticCard>
+    <StatisticCard Title="@Resources.OnlineAccountsOfflevelAndBots" Icon="oi-moon">
+      <Value>
+        @if (this._showOfflevel || this._showBots)
+        {
+          @(((this._offlevelCount ?? 0) + (this._botCount ?? 0)).ToString("N0"))
+        }
+        else
+        {
+          @Resources.EmptyValue
+        }
+      </Value>
+      <ChildContent>
+        @if (this._showOfflevel || this._showBots)
+        {
+          @string.Format(Resources.OnlineAccountsOfflevelAndBotsCount, this._offlevelCount ?? 0, this._botCount ?? 0)
+        }
+        else
+        {
+          @Resources.OnlineAccountsOfflevelAndBotsInactive
+        }
+      </ChildContent>
+    </StatisticCard>
+  </div>
+
+  <div class="admin-toolbar">
+    <ul class="nav nav-pills admin-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button type="button" role="tab" id="tab-players" aria-controls="panel-players" aria-selected="@(this._activeTab == Tab.Players ? "true" : "false")"
+                class="nav-link @(this._activeTab == Tab.Players ? "active" : null)"
+                @onclick="() => this._activeTab = Tab.Players">
+          @GetTabCaption(Resources.Players, this._playerCount)
+        </button>
+      </li>
+      @if (this._showOfflevel)
+      {
+        <li class="nav-item" role="presentation">
+          <button type="button" role="tab" id="tab-offlevel" aria-controls="panel-offlevel" aria-selected="@(this._activeTab == Tab.Offlevel ? "true" : "false")"
+                  class="nav-link @(this._activeTab == Tab.Offlevel ? "active" : null)"
+                  @onclick="() => this._activeTab = Tab.Offlevel">
+            @GetTabCaption(Resources.OffLevelPlayers, this._offlevelCount)
+          </button>
+        </li>
+      }
+      @if (this._showBots)
+      {
+        <li class="nav-item" role="presentation">
+          <button type="button" role="tab" id="tab-bots" aria-controls="panel-bots" aria-selected="@(this._activeTab == Tab.Bots ? "true" : "false")"
+                  class="nav-link @(this._activeTab == Tab.Bots ? "active" : null)"
+                  @onclick="() => this._activeTab = Tab.Bots">
+            @GetTabCaption(Resources.BotPlayers, this._botCount)
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+
   @if (this._activeTab == Tab.Players)
   {
-    <div class="w-100" role="tabpanel" id="panel-players" aria-labelledby="tab-players">
-      <DataTable TItem=@LoggedInAccount>
-        <TableHeader>
-          <th class="col-2">@typeof(Account).GetPropertyCaption(nameof(Account.LoginName))</th>
-          <th class="col-2">@Resources.Character</th>
-          <th class="col-1">@Resources.ServerID</th>
-          <th class="col-2">@Resources.Guild</th>
-          <th class="col-2">@Resources.Party</th>
-          <th class="col-3">@Resources.Action</th>
-        </TableHeader>
-        <ItemTemplate Context="item">
-          <td>@item.LoginName</td>
-          <td>@(item.CharacterName ?? Resources.EmptyValue)</td>
-          <td>@item.Server</td>
-          <td><GuildLink GuildId="@item.GuildId" GuildName="@item.GuildName" EmptyText="@Resources.EmptyValue" /></td>
-          <td><PartyBadge PartyMaster="@item.PartyMaster" PartySize="@item.PartySize" /></td>
-          <td>
-            <button class="btn btn-warning btn-sm me-1" type="button" @onclick="() => this.SetAccountOfflineAsync(item)">
-              <span class="oi oi-bolt" aria-hidden="true" /> @Resources.Disconnect
-            </button>
-            @if (this.IsNetworkAnalyzerAvailable)
-            {
-              <a class="btn btn-secondary btn-sm" title="@Resources.AnalyzeTraffic"
-                 href="@($"{NetworkAnalyzer.PlayerRoute}{item.Server}/{Uri.EscapeDataString(item.LoginName)}")">
-                <span class="oi oi-pulse" aria-hidden="true" /> @Resources.NetworkAnalyzer
-              </a>
-            }
-          </td>
-        </ItemTemplate>
-      </DataTable>
-    </div>
+    <section class="card" role="tabpanel" id="panel-players" aria-labelledby="tab-players">
+      <div class="card-header"><h2 class="h6 mb-0">@Resources.OnlineAccountsConnectedPlayers</h2></div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <DataTable TItem=@LoggedInAccount>
+            <TableHeader>
+              <th>@Resources.Account</th>
+              <th>@Resources.Character</th>
+              <th>@Resources.OnlineAccountsMap</th>
+              <th>@Resources.OnlineAccountsServer</th>
+              @if (this.HasIpAddresses)
+              {
+                <th>@Resources.OnlineAccountsIpAddress</th>
+              }
+              <th>@Resources.OnlineAccountsSession</th>
+              <th class="text-end">@Resources.Actions</th>
+            </TableHeader>
+            <ItemTemplate Context="item">
+              @{
+                var details = this.GetDetails(item.LoginName);
+                var sessionStart = this._sessionTracker?.GetSessionStart(item.LoginName);
+                var gameServer = this.GetGameServer(item.Server);
+              }
+              <td>
+                <div class="online-accounts-identity">
+                  <span class="admin-avatar online-accounts-avatar" aria-hidden="true">@OnlineAccountStatistics.GetInitials(item.LoginName)</span>
+                  <div>
+                    <div class="fw-semibold">@item.LoginName</div>
+                    @if (sessionStart is { } start)
+                    {
+                      <div class="admin-subtle">@string.Format(Resources.OnlineAccountsOnlineSince, this.ToLocalTime(start))</div>
+                    }
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="fw-semibold">@(item.CharacterName ?? Resources.EmptyValue)</div>
+                @if (details is { ClassName: not null } withClass && item.CharacterName is not null)
+                {
+                  <div class="admin-subtle">@string.Format(Resources.OnlineAccountsClassLevel, withClass.ClassName?.ToString(), withClass.Level)</div>
+                }
+                else if (details is not null && item.CharacterName is not null)
+                {
+                  <div class="admin-subtle">@string.Format(Resources.OnlineAccountsLevel, details.Level)</div>
+                }
+                <div class="online-accounts-affiliation">
+                  <GuildLink GuildId="@item.GuildId" GuildName="@item.GuildName" EmptyText="@string.Empty" />
+                  <PartyBadge PartyMaster="@item.PartyMaster" PartySize="@item.PartySize" />
+                </div>
+              </td>
+              <td>
+                @if (details?.MapName is { } mapName)
+                {
+                  <div>@mapName.ToString()</div>
+                  <div class="admin-subtle admin-mono">@string.Format(Resources.OnlineAccountsPosition, details.X, details.Y)</div>
+                }
+                else
+                {
+                  @Resources.EmptyValue
+                }
+              </td>
+              <td>
+                @if (gameServer is not null)
+                {
+                  <div>@gameServer.Description</div>
+                  <div class="admin-subtle">@string.Format(Resources.OnlineAccountsServerId, item.Server)</div>
+                }
+                else
+                {
+                  @item.Server
+                }
+              </td>
+              @if (this.HasIpAddresses)
+              {
+                <td class="admin-mono">@(details?.IpAddress ?? Resources.EmptyValue)</td>
+              }
+              <td class="text-nowrap">@(this._sessionTracker?.GetSessionDuration(item.LoginName) is { } duration ? ServerStatistics.FormatUptime(duration) : Resources.EmptyValue)</td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-warning btn-sm me-1" type="button" @onclick="() => this.SetAccountOfflineAsync(item)">
+                  <span class="oi oi-bolt" aria-hidden="true" /> @Resources.Disconnect
+                </button>
+                @if (this.IsNetworkAnalyzerAvailable)
+                {
+                  <a class="btn btn-secondary btn-sm" title="@Resources.AnalyzeTraffic"
+                     href="@($"{NetworkAnalyzer.PlayerRoute}{item.Server}/{Uri.EscapeDataString(item.LoginName)}")">
+                    <span class="oi oi-pulse" aria-hidden="true" /> @Resources.NetworkAnalyzer
+                  </a>
+                }
+              </td>
+            </ItemTemplate>
+          </DataTable>
+        </div>
+      </div>
+    </section>
   }
   else if (this._activeTab == Tab.Offlevel)
   {
-    <div class="w-100" role="tabpanel" id="panel-offlevel" aria-labelledby="tab-offlevel">
-      <DataTable TItem=@OfflineAccount>
-        <TableHeader>
-          <th class="col-2">@typeof(Account).GetPropertyCaption(nameof(Account.LoginName))</th>
-          <th class="col-1">@Resources.Character</th>
-          <th class="col-1">@Resources.ServerID</th>
-          <th class="col-2">@Resources.Guild</th>
-          <th class="col-2">@Resources.Party</th>
-          <th class="col-2">@Resources.StartedAt</th>
-          <th class="col-2">@Resources.Action</th>
-        </TableHeader>
-        <ItemTemplate Context="item">
-          <td>@item.LoginName</td>
-          <td>@(item.CharacterName ?? Resources.EmptyValue)</td>
-          <td>@item.ServerId</td>
-          <td>@(item.GuildName ?? Resources.EmptyValue)</td>
-          <td><PartyBadge PartyMaster="@item.PartyMaster" PartySize="@item.PartySize" /></td>
-          <td>@item.StartedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</td>
-          <td>
-            <AuthorizeView Policy="@AdminPolicies.Operator">
-              <button class="btn btn-warning btn-sm" type="button" @onclick="() => this.StopOfflinePlayerAsync(item)">
-                <span class="oi oi-media-stop" aria-hidden="true" /> @Resources.Stop
-              </button>
-            </AuthorizeView>
-          </td>
-        </ItemTemplate>
-      </DataTable>
-    </div>
+    <section class="card" role="tabpanel" id="panel-offlevel" aria-labelledby="tab-offlevel">
+      <div class="card-header"><h2 class="h6 mb-0">@Resources.OffLevelPlayers</h2></div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <DataTable TItem=@OfflineAccount>
+            <TableHeader>
+              <th>@Resources.Account</th>
+              <th>@Resources.Character</th>
+              <th>@Resources.ServerID</th>
+              <th>@Resources.Guild</th>
+              <th>@Resources.Party</th>
+              <th>@Resources.StartedAt</th>
+              <th class="text-end">@Resources.Action</th>
+            </TableHeader>
+            <ItemTemplate Context="item">
+              <td>
+                <div class="online-accounts-identity">
+                  <span class="admin-avatar" aria-hidden="true">@OnlineAccountStatistics.GetInitials(item.LoginName)</span>
+                  <span class="fw-semibold">@item.LoginName</span>
+                </div>
+              </td>
+              <td class="fw-semibold">@(item.CharacterName ?? Resources.EmptyValue)</td>
+              <td>@item.ServerId</td>
+              <td>@(item.GuildName ?? Resources.EmptyValue)</td>
+              <td><PartyBadge PartyMaster="@item.PartyMaster" PartySize="@item.PartySize" /></td>
+              <td class="text-nowrap">@item.StartedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</td>
+              <td class="text-end">
+                <AuthorizeView Policy="@AdminPolicies.Operator">
+                  <button class="btn btn-warning btn-sm" type="button" @onclick="() => this.StopOfflinePlayerAsync(item)">
+                    <span class="oi oi-media-stop" aria-hidden="true" /> @Resources.Stop
+                  </button>
+                </AuthorizeView>
+              </td>
+            </ItemTemplate>
+          </DataTable>
+        </div>
+      </div>
+    </section>
   }
   else if (this._activeTab == Tab.Bots)
   {
-    <div class="w-100" role="tabpanel" id="panel-bots" aria-labelledby="tab-bots">
-      <DataTable TItem=@BotAccount>
-        <TableHeader>
-          <th class="col-2">@typeof(Account).GetPropertyCaption(nameof(Account.LoginName))</th>
-          <th class="col-2">@Resources.Character</th>
-          <th class="col-1">@Resources.ServerID</th>
-          <th class="col-2">@Resources.Guild</th>
-          <th class="col-2">@Resources.Party</th>
-          <th class="col-3">@Resources.StartedAt</th>
-        </TableHeader>
-        <ItemTemplate Context="item">
-          <td>@item.LoginName</td>
-          <td>@(item.CharacterName ?? Resources.EmptyValue)</td>
-          <td>@item.ServerId</td>
-          <td>@(item.GuildName ?? Resources.EmptyValue)</td>
-          <td><PartyBadge PartyMaster="@item.PartyMaster" PartySize="@item.PartySize" /></td>
-          <td>@item.StartedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</td>
-        </ItemTemplate>
-      </DataTable>
-    </div>
+    <section class="card" role="tabpanel" id="panel-bots" aria-labelledby="tab-bots">
+      <div class="card-header"><h2 class="h6 mb-0">@Resources.BotPlayers</h2></div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <DataTable TItem=@BotAccount>
+            <TableHeader>
+              <th>@Resources.Account</th>
+              <th>@Resources.Character</th>
+              <th>@Resources.ServerID</th>
+              <th>@Resources.Guild</th>
+              <th>@Resources.Party</th>
+              <th>@Resources.StartedAt</th>
+            </TableHeader>
+            <ItemTemplate Context="item">
+              <td>
+                <div class="online-accounts-identity">
+                  <span class="admin-avatar" aria-hidden="true">@OnlineAccountStatistics.GetInitials(item.LoginName)</span>
+                  <span class="fw-semibold">@item.LoginName</span>
+                </div>
+              </td>
+              <td class="fw-semibold">@(item.CharacterName ?? Resources.EmptyValue)</td>
+              <td>@item.ServerId</td>
+              <td>@(item.GuildName ?? Resources.EmptyValue)</td>
+              <td><PartyBadge PartyMaster="@item.PartyMaster" PartySize="@item.PartySize" /></td>
+              <td class="text-nowrap">@item.StartedAt.ToString("yyyy-MM-dd HH:mm:ss") UTC</td>
+            </ItemTemplate>
+          </DataTable>
+        </div>
+      </div>
+    </section>
   }
 </div>
-
-@code {
-    private async Task StopOfflinePlayerAsync(OfflineAccount account)
-    {
-        // Stopping the session disconnects the player, which is up to an operator.
-        if (!await this.PolicyGuard.IsAuthorizedAsync(AdminPolicies.Operator).ConfigureAwait(true))
-        {
-            this.ToastService.ShowError(Resources.ChangeNotPermitted);
-            return;
-        }
-
-        await this.OfflineService.StopOfflinePlayerAsync(account).ConfigureAwait(true);
-    }
-
-    private async Task SetAccountOfflineAsync(LoggedInAccount account)
-    {
-        try
-        {
-            await this.AccountService.SetAccountOfflineAsync(account).ConfigureAwait(true);
-        }
-        catch (AdminOperationException ex)
-        {
-            this.ToastService.ShowError(ex.Message);
-        }
-    }
-
-    private Tab _activeTab = Tab.Players;
-
-    private bool _showOfflevel;
-
-    private bool _showBots;
-
-    /// <summary>
-    /// Gets a value indicating whether the network analyzer is available. It needs the servers
-    /// in the same process, so it's only registered in the all-in-one deployment.
-    /// </summary>
-    private bool IsNetworkAnalyzerAvailable => this.ServiceProvider.GetService(typeof(IPacketCaptureService)) is not null;
-
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        // Tabs are only shown when the corresponding feature plugin is active on an in-process game server.
-        // In a distributed deployment the contexts aren't available, so the tabs stay hidden.
-        // An active plugin with no sessions renders as an empty list, so "disabled" (no tab)
-        // stays distinguishable from "enabled but idle" (empty tab).
-        this._showOfflevel = this.OfflineService.IsOfflevelFeatureAvailable();
-        this._showBots = this.BotService.IsBotFeatureAvailable();
-    }
-
-    private enum Tab
-    {
-        Players,
-        Offlevel,
-        Bots,
-    }
-}

@@ -1,0 +1,26 @@
+/* The account cell: avatar with the initials next to the login name. */
+.online-accounts-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+/* Online accounts are marked green, like the "online" state elsewhere. */
+.online-accounts-page .admin-avatar.online-accounts-avatar {
+    background: var(--admin-ok-bg);
+    color: var(--admin-ok);
+}
+
+/* Guild link and party badge below the character. */
+.online-accounts-affiliation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+}
+
+.online-accounts-affiliation:empty {
+    display: none;
+}

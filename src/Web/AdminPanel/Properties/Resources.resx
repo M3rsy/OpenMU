@@ -2971,4 +2971,67 @@
   <data name="AccountsSearchPlaceholder" xml:space="preserve">
     <value>Search by login name or email…</value>
   </data>
+  <data name="OnlineAccountsAcrossGameServers" xml:space="preserve">
+    <value>across {0} game servers</value>
+  </data>
+  <data name="OnlineAccountsAverageSession" xml:space="preserve">
+    <value>Avg. session</value>
+  </data>
+  <data name="OnlineAccountsAverageSessionDetails" xml:space="preserve">
+    <value>of {0} current sessions</value>
+  </data>
+  <data name="OnlineAccountsBroadcastMessage" xml:space="preserve">
+    <value>Broadcast message</value>
+  </data>
+  <data name="OnlineAccountsClassLevel" xml:space="preserve">
+    <value>{0} · Lv {1}</value>
+  </data>
+  <data name="OnlineAccountsConnectedPlayers" xml:space="preserve">
+    <value>Connected players</value>
+  </data>
+  <data name="OnlineAccountsIpAddress" xml:space="preserve">
+    <value>IP address</value>
+  </data>
+  <data name="OnlineAccountsLevel" xml:space="preserve">
+    <value>Lv {0}</value>
+  </data>
+  <data name="OnlineAccountsMap" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="OnlineAccountsOfflevelAndBots" xml:space="preserve">
+    <value>Offlevel &amp; bots</value>
+  </data>
+  <data name="OnlineAccountsOfflevelAndBotsCount" xml:space="preserve">
+    <value>{0} offlevel · {1} bots</value>
+  </data>
+  <data name="OnlineAccountsOfflevelAndBotsInactive" xml:space="preserve">
+    <value>Offlevel and bots are not active</value>
+  </data>
+  <data name="OnlineAccountsOnlineNow" xml:space="preserve">
+    <value>Online now</value>
+  </data>
+  <data name="OnlineAccountsOnlineSince" xml:space="preserve">
+    <value>online since {0}</value>
+  </data>
+  <data name="OnlineAccountsPeakAt" xml:space="preserve">
+    <value>at {0}</value>
+  </data>
+  <data name="OnlineAccountsPeakToday" xml:space="preserve">
+    <value>Peak today</value>
+  </data>
+  <data name="OnlineAccountsPosition" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="OnlineAccountsServer" xml:space="preserve">
+    <value>Server</value>
+  </data>
+  <data name="OnlineAccountsServerId" xml:space="preserve">
+    <value>ID {0}</value>
+  </data>
+  <data name="OnlineAccountsSession" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="OnlineAccountsSubtitle" xml:space="preserve">
+    <value>Players currently connected to game servers</value>
+  </data>
 </root>
