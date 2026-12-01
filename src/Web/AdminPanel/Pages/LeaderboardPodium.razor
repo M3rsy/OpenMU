@@ -1,0 +1,59 @@
+@using MUnique.OpenMU.Web.AdminPanel.Properties
+
+@* The best three places of a ranking, with the first place in the middle. *@
+<ol class="leaderboard-podium" aria-label="@Resources.LeaderboardPodium">
+    @foreach (var place in this.Places.Take(3))
+    {
+        <li class="card leaderboard-podium-place leaderboard-podium-place-@place.Rank">
+            <div class="card-body">
+                <div class="leaderboard-podium-rank">
+                    <span class="oi @(place.Rank == 1 ? "oi-star" : "oi-badge")" aria-hidden="true"></span>
+                    <span>@string.Format(Resources.LeaderboardRank, place.Rank)</span>
+                </div>
+                <span class="admin-avatar leaderboard-podium-avatar" aria-hidden="true">@GetInitials(place.Name)</span>
+                <div class="leaderboard-podium-name">@place.Name</div>
+                @if (!string.IsNullOrEmpty(place.Details))
+                {
+                    <div class="admin-subtle leaderboard-podium-details">@place.Details</div>
+                }
+
+                <dl class="leaderboard-podium-values">
+                    @foreach (var (caption, value) in place.Values)
+                    {
+                        <div>
+                            <dt>@caption</dt>
+                            <dd>@value</dd>
+                        </div>
+                    }
+                </dl>
+            </div>
+        </li>
+    }
+</ol>
+
+@code {
+    /// <summary>
+    /// Gets or sets the places of the podium, ordered by rank; only the first three are shown.
+    /// </summary>
+    [Parameter]
+    public IReadOnlyList<PodiumPlace> Places { get; set; } = [];
+
+    /// <summary>
+    /// Gets the initials of a name, which are shown in its avatar.
+    /// </summary>
+    /// <param name="name">The name.</param>
+    /// <returns>The first two characters of the name.</returns>
+    internal static string GetInitials(string name)
+    {
+        return name.Length <= 2 ? name : name[..2];
+    }
+
+    /// <summary>
+    /// A place of the podium.
+    /// </summary>
+    /// <param name="Rank">The rank, starting at 1.</param>
+    /// <param name="Name">The name of the character.</param>
+    /// <param name="Details">The muted details line, e.g. the class and the guild.</param>
+    /// <param name="Values">The key values of the ranking, with their captions.</param>
+    public sealed record PodiumPlace(int Rank, string Name, string Details, IReadOnlyList<(string Caption, string Value)> Values);
+}
