@@ -6469,6 +6469,87 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Admin panel.
+        /// </summary>
+        public static string LoginBrandSubtitle {
+            get {
+                return ResourceManager.GetString("LoginBrandSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use your admin panel account..
+        /// </summary>
+        public static string LoginSubtitle {
+            get {
+                return ResourceManager.GetString("LoginSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run your MU Online world from one place..
+        /// </summary>
+        public static string LoginHeadline {
+            get {
+                return ResourceManager.GetString("LoginHeadline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start, stop and restart game, connect and chat servers..
+        /// </summary>
+        public static string LoginHighlightServers {
+            get {
+                return ResourceManager.GetString("LoginHighlightServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Accounts, online sessions, guilds and leaderboards..
+        /// </summary>
+        public static string LoginHighlightPlayers {
+            get {
+                return ResourceManager.GetString("LoginHighlightPlayers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit game data and keep an audited history of every change..
+        /// </summary>
+        public static string LoginHighlightConfiguration {
+            get {
+                return ResourceManager.GetString("LoginHighlightConfiguration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open source MU Online server.
+        /// </summary>
+        public static string LoginFooter {
+            get {
+                return ResourceManager.GetString("LoginFooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show password.
+        /// </summary>
+        public static string ShowPassword {
+            get {
+                return ResourceManager.GetString("ShowPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hide password.
+        /// </summary>
+        public static string HidePassword {
+            get {
+                return ResourceManager.GetString("HidePassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The login name or password is wrong..
         /// </summary>
         public static string InvalidCredentials {

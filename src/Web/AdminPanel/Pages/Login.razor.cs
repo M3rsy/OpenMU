@@ -28,6 +28,8 @@ public partial class Login : IAsyncDisposable
     private LoginStep _step = LoginStep.Password;
     private string? _errorMessage;
     private bool _isBusy;
+
+    private bool _isPasswordVisible;
     private IJSObjectReference? _authModule;
 
     /// <summary>
@@ -114,6 +116,7 @@ public partial class Login : IAsyncDisposable
                 .CheckPasswordAsync(this._passwordInput.LoginName, this._passwordInput.Password, this._passwordInput.RememberMe)
                 .ConfigureAwait(true);
             this._passwordInput.Password = string.Empty;
+            this._isPasswordVisible = false;
 
             switch (result.Status)
             {
@@ -204,6 +207,11 @@ public partial class Login : IAsyncDisposable
         // so it has to be loaded from the server.
         var returnUrl = ReturnUrlValidator.GetSafeReturnUrl(this.ReturnUrl, this.NavigationManager.BaseUri);
         this.NavigationManager.NavigateTo(returnUrl, forceLoad: returnUrl.Length > 0);
+    }
+
+    private void TogglePasswordVisibility()
+    {
+        this._isPasswordVisible = !this._isPasswordVisible;
     }
 
     private void ToggleRecoveryCode()

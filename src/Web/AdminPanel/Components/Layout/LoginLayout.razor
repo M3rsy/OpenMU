@@ -1,11 +1,53 @@
 @inherits LayoutComponentBase
 @using MUnique.OpenMU.Web.AdminPanel.Properties
+@using MUnique.OpenMU.Web.Shared.Services
 
-<div class="login-layout d-flex flex-column align-items-center justify-content-center min-vh-100 px-3">
-    <div class="login-panel w-100">
-        <h1 class="h3 text-center mb-4">OpenMU</h1>
-        @Body
-    </div>
+@code {
+    [CascadingParameter]
+    public HttpContext? HttpContext { get; set; }
+
+    private string Theme => ThemeController.NormalizeTheme(
+        this.HttpContext?.Request.Cookies[ThemeController.CookieName]);
+}
+
+<div class="login-layout">
+    <aside class="login-brand">
+        <div class="login-logo">
+            <span class="login-logo-mark" aria-hidden="true"><span class="oi oi-shield"></span></span>
+            <div>
+                <div class="login-logo-name">OpenMU</div>
+                <div class="login-logo-subtitle">@Resources.LoginBrandSubtitle</div>
+            </div>
+        </div>
+        <div class="login-pitch">
+            <span class="login-accent" aria-hidden="true"></span>
+            <p class="login-headline">@Resources.LoginHeadline</p>
+            <ul class="login-highlights">
+                <li>
+                    <span class="login-highlight-icon" aria-hidden="true"><span class="oi oi-hard-drive"></span></span>
+                    <div><strong>@Resources.Servers</strong><span>@Resources.LoginHighlightServers</span></div>
+                </li>
+                <li>
+                    <span class="login-highlight-icon" aria-hidden="true"><span class="oi oi-people"></span></span>
+                    <div><strong>@Resources.Players</strong><span>@Resources.LoginHighlightPlayers</span></div>
+                </li>
+                <li>
+                    <span class="login-highlight-icon" aria-hidden="true"><span class="oi oi-cog"></span></span>
+                    <div><strong>@Resources.GameConfiguration</strong><span>@Resources.LoginHighlightConfiguration</span></div>
+                </li>
+            </ul>
+        </div>
+        <p class="login-brand-footer">@Resources.LoginFooter · <a href="https://github.com/MUnique/OpenMU" target="_blank" rel="noopener noreferrer">github.com/MUnique/OpenMU</a></p>
+    </aside>
+    <main class="login-main">
+        <div class="login-panel">
+            @Body
+        </div>
+        <div class="login-preferences">
+            <ThemeSelector Theme="@this.Theme" />
+            <CultureSelector />
+        </div>
+    </main>
 </div>
 
 <ToastContainer />
