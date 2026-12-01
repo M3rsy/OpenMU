@@ -142,9 +142,9 @@ public class LoggedInAccountService : IDataService<LoggedInAccount>, ISupportDat
                 var (partyMaster, partySize) = PartyDisplay.From(player.Party);
                 var character = player.SelectedCharacter;
                 var details = new CharacterDetails(
-                    character?.CharacterClass?.Name,
+                    character?.CharacterClass?.Name.ToString(),
                     character is null ? 0 : player.Level,
-                    character is null ? null : player.CurrentMap?.Definition.Name ?? character.CurrentMap?.Name,
+                    character is null ? null : (player.CurrentMap?.Definition ?? character.CurrentMap)?.Name.ToString(),
                     character?.PositionX ?? 0,
                     character?.PositionY ?? 0,
                     (player as IHasIpAddress)?.IpAddress);
