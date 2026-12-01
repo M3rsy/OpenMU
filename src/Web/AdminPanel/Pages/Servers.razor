@@ -78,7 +78,16 @@
                 <ChildContent>@this.GetConnectServerSummary(connectServers)</ChildContent>
             </StatisticCard>
             <StatisticCard Title="@Resources.ChatServer" Icon="oi-chat">
-                <Value>@(chatServers.FirstOrDefault()?.ServerState.GetEnumCaption() ?? Resources.ServersNoChatServer)</Value>
+                <Value>
+                    @if (chatServers.FirstOrDefault() is { } chatServer)
+                    {
+                        @chatServer.ServerState.GetEnumCaption()
+                    }
+                    else
+                    {
+                        <span class="fs-5 fw-semibold text-body-secondary">@Resources.ServersNoChatServer</span>
+                    }
+                </Value>
                 <ChildContent>
                     @if (chatServers.Count > 0)
                     {
