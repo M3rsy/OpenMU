@@ -18,27 +18,39 @@ shows the log files of the server process itself.
 
 ### The file list
 
-The left column lists the log files with their last change time and size, newest
-first, and offers:
+The **Log files** card on the right lists the log files with their last change
+time and size, newest first. The server starts a new file every day (and when a
+file gets too large). The **reload** button refreshes the list. Clicking a file
+shows it in the console; the selected file is highlighted. When the page opens,
+the newest file is selected.
 
-* a **reload** button to refresh the list,
-* a **download** button per file, to get the whole file for a bug report.
+### The console
 
-### The viewer
-
-Selecting a file opens a terminal-style viewer on the right:
+The console shows the tail of the selected file. Each entry is split into its
+time, its level (`INF`, `WRN`, `ERR`, `DBG`, …, colour-coded), its source (the
+short name of the logger; hover it for the full name) and its message. Error
+entries have a red background. Lines without an own header, like the lines of a
+stack trace, belong to the entry above and take over its level. The header shows
+the file name and the number of entries shown.
 
 | Control | Effect |
 |---|---|
-| **Live** switch | Keeps appending new log entries as they are written |
+| **Pause stream** / **Resume stream** | Stops or continues appending new log entries as they are written. It's on by default; resuming catches up with what was written meanwhile. |
+| **Download** | Downloads the whole selected file, e.g. for a bug report |
+| **Search messages…** | Shows only the lines which contain your text (case-insensitive) |
+| **All / Info / Warning / Error** | Shows only the entries of that level (*Error* includes fatal entries) |
 | **Refresh** | Re-reads the file now |
-| **Filter** | Shows only the lines which contain your text |
 | **Scroll to bottom** | Jumps to the newest entry |
-| **Close** | Closes the viewer and shows the full file list again |
 
-Log levels are colour-coded, and the footer shows how many lines are displayed
-out of how many were read — the viewer reads the tail of the file, not the whole
-file, so a very large log stays fast.
+While the stream is running, the toolbar shows **Live · N lines/min** — the
+number of entries with a time stamp within the last minute. The footer shows how
+many lines are displayed out of how many were read — the viewer reads the tail of
+the file (at most 300 lines), not the whole file, so a very large log stays fast.
+
+The **Last hour** card counts the info, warning and error entries with a time
+stamp within the last hour. It only counts the lines which were read, so on a
+busy server it may cover less than an hour. If the file has no time stamps (a
+custom output template), it counts all read entries instead and says so.
 
 ### Configuring what is logged
 

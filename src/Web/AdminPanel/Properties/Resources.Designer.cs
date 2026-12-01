@@ -110,6 +110,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
                 return ResourceManager.GetString("Accounts", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to All accounts.
+        /// </summary>
+        public static string AccountsAllAccounts {
+            get {
+                return ResourceManager.GetString("AccountsAllAccounts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Characters.
+        /// </summary>
+        public static string AccountsCharacters {
+            get {
+                return ResourceManager.GetString("AccountsCharacters", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Account security.
@@ -117,6 +135,78 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string AccountSecurity {
             get {
                 return ResourceManager.GetString("AccountSecurity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Export CSV.
+        /// </summary>
+        public static string AccountsExportCsv {
+            get {
+                return ResourceManager.GetString("AccountsExportCsv", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Online.
+        /// </summary>
+        public static string AccountsOnline {
+            get {
+                return ResourceManager.GetString("AccountsOnline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} player accounts registered.
+        /// </summary>
+        public static string AccountsRegisteredCount {
+            get {
+                return ResourceManager.GetString("AccountsRegisteredCount", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Search by login name or email….
+        /// </summary>
+        public static string AccountsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("AccountsSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sort by.
+        /// </summary>
+        public static string AccountsSortBy {
+            get {
+                return ResourceManager.GetString("AccountsSortBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Login name.
+        /// </summary>
+        public static string AccountsSortLoginName {
+            get {
+                return ResourceManager.GetString("AccountsSortLoginName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Newest first.
+        /// </summary>
+        public static string AccountsSortNewestFirst {
+            get {
+                return ResourceManager.GetString("AccountsSortNewestFirst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Oldest first.
+        /// </summary>
+        public static string AccountsSortOldestFirst {
+            get {
+                return ResourceManager.GetString("AccountsSortOldestFirst", resourceCulture);
             }
         }
         
@@ -6280,6 +6370,177 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No timestamps found; the counts include all loaded lines..
+        /// </summary>
+        public static string LogViewerCountsOfLoadedLines {
+            get {
+                return ResourceManager.GetString("LogViewerCountsOfLoadedLines", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Download.
+        /// </summary>
+        public static string LogViewerDownload {
+            get {
+                return ResourceManager.GetString("LogViewerDownload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entries.
+        /// </summary>
+        public static string LogViewerEntries {
+            get {
+                return ResourceManager.GetString("LogViewerEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Errors.
+        /// </summary>
+        public static string LogViewerErrors {
+            get {
+                return ResourceManager.GetString("LogViewerErrors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rotated daily on the server.
+        /// </summary>
+        public static string LogViewerFilesSubtitle {
+            get {
+                return ResourceManager.GetString("LogViewerFilesSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last hour.
+        /// </summary>
+        public static string LogViewerLastHour {
+            get {
+                return ResourceManager.GetString("LogViewerLastHour", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string LogViewerLevelError {
+            get {
+                return ResourceManager.GetString("LogViewerLevelError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log level.
+        /// </summary>
+        public static string LogViewerLevelFilter {
+            get {
+                return ResourceManager.GetString("LogViewerLevelFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Info.
+        /// </summary>
+        public static string LogViewerLevelInfo {
+            get {
+                return ResourceManager.GetString("LogViewerLevelInfo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warning.
+        /// </summary>
+        public static string LogViewerLevelWarning {
+            get {
+                return ResourceManager.GetString("LogViewerLevelWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live · {0} lines/min.
+        /// </summary>
+        public static string LogViewerLiveRate {
+            get {
+                return ResourceManager.GetString("LogViewerLiveRate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No log files found..
+        /// </summary>
+        public static string LogViewerNoFiles {
+            get {
+                return ResourceManager.GetString("LogViewerNoFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paused.
+        /// </summary>
+        public static string LogViewerPaused {
+            get {
+                return ResourceManager.GetString("LogViewerPaused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pause stream.
+        /// </summary>
+        public static string LogViewerPauseStream {
+            get {
+                return ResourceManager.GetString("LogViewerPauseStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume stream.
+        /// </summary>
+        public static string LogViewerResumeStream {
+            get {
+                return ResourceManager.GetString("LogViewerResumeStream", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search messages….
+        /// </summary>
+        public static string LogViewerSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("LogViewerSearchPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a log file to view its entries..
+        /// </summary>
+        public static string LogViewerSelectFile {
+            get {
+                return ResourceManager.GetString("LogViewerSelectFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Live output from all server processes.
+        /// </summary>
+        public static string LogViewerSubtitle {
+            get {
+                return ResourceManager.GetString("LogViewerSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warnings.
+        /// </summary>
+        public static string LogViewerWarnings {
+            get {
+                return ResourceManager.GetString("LogViewerWarnings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Major.
         /// </summary>
         public static string MajorVersion {
@@ -7522,6 +7783,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Restart.
+        /// </summary>
+        public static string RestartServer {
+            get {
+                return ResourceManager.GetString("RestartServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restart &quot;{0}&quot;? Its connected players are disconnected while it stops and starts again.
+        /// </summary>
+        public static string RestartServerQuestion {
+            get {
+                return ResourceManager.GetString("RestartServerQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restrict to game version.
         /// </summary>
         public static string RestrictToGameVersion {
@@ -7869,6 +8148,195 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string Servers {
             get {
                 return ResourceManager.GetString("Servers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add game server.
+        /// </summary>
+        public static string ServersAddGameServer {
+            get {
+                return ResourceManager.GetString("ServersAddGameServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Client.
+        /// </summary>
+        public static string ServersClient {
+            get {
+                return ResourceManager.GetString("ServersClient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} connected clients.
+        /// </summary>
+        public static string ServersConnectedClients {
+            get {
+                return ResourceManager.GetString("ServersConnectedClients", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect servers.
+        /// </summary>
+        public static string ServersConnectServers {
+            get {
+                return ResourceManager.GetString("ServersConnectServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Endpoint.
+        /// </summary>
+        public static string ServersEndpoint {
+            get {
+                return ResourceManager.GetString("ServersEndpoint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game servers.
+        /// </summary>
+        public static string ServersGameServers {
+            get {
+                return ResourceManager.GetString("ServersGameServers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each server hosts its own maps and player slots.
+        /// </summary>
+        public static string ServersGameServersDescription {
+            get {
+                return ResourceManager.GetString("ServersGameServersDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID.
+        /// </summary>
+        public static string ServersId {
+            get {
+                return ResourceManager.GetString("ServersId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No chat server.
+        /// </summary>
+        public static string ServersNoChatServer {
+            get {
+                return ResourceManager.GetString("ServersNoChatServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open the live map of {0}.
+        /// </summary>
+        public static string ServersOpenLiveMap {
+            get {
+                return ResourceManager.GetString("ServersOpenLiveMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port.
+        /// </summary>
+        public static string ServersPort {
+            get {
+                return ResourceManager.GetString("ServersPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload and restart.
+        /// </summary>
+        public static string ServersReloadAndRestart {
+            get {
+                return ResourceManager.GetString("ServersReloadAndRestart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} running.
+        /// </summary>
+        public static string ServersRunningCount {
+            get {
+                return ResourceManager.GetString("ServersRunningCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Service.
+        /// </summary>
+        public static string ServersService {
+            get {
+                return ResourceManager.GetString("ServersService", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        public static string ServersStatus {
+            get {
+                return ResourceManager.GetString("ServersStatus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} stopped.
+        /// </summary>
+        public static string ServersStoppedCount {
+            get {
+                return ResourceManager.GetString("ServersStoppedCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game servers, connect servers and chat.
+        /// </summary>
+        public static string ServersSubtitle {
+            get {
+                return ResourceManager.GetString("ServersSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to of {0} total capacity.
+        /// </summary>
+        public static string ServersTotalCapacity {
+            get {
+                return ResourceManager.GetString("ServersTotalCapacity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}d {1}h.
+        /// </summary>
+        public static string ServerUptimeDaysHours {
+            get {
+                return ResourceManager.GetString("ServerUptimeDaysHours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}h {1}m.
+        /// </summary>
+        public static string ServerUptimeHoursMinutes {
+            get {
+                return ResourceManager.GetString("ServerUptimeHoursMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}m.
+        /// </summary>
+        public static string ServerUptimeMinutes {
+            get {
+                return ResourceManager.GetString("ServerUptimeMinutes", resourceCulture);
             }
         }
         

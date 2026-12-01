@@ -1,152 +1,199 @@
 ﻿@page "/servers"
 
-@using System.ComponentModel
-@using Microsoft.Extensions.DependencyInjection
+@using MUnique.OpenMU.DataModel
 @using MUnique.OpenMU.Interfaces
+@using MUnique.OpenMU.Web.AdminPanel.Components.Dashboard
 @using MUnique.OpenMU.Web.AdminPanel.Properties
+@using MUnique.OpenMU.Web.AdminPanel.Services
 
-@implements IDisposable;
+@implements IDisposable
 
 <PageTitle>OpenMU: @Resources.Servers</PageTitle>
 <Breadcrumb IsFirstFromRoot="true" Caption="@Resources.Servers"/>
-<h1>@Resources.Servers</h1>
 
-@if (_servers == null)
-{
-    <p><em>@Resources.Loading</em></p>
-}
-else
-{
-@if (_gameServers is not null)
-{
-<div class="card mb-3">
-    <div class="card-body">
-        <GlobalMessageForm Servers="@_servers" />
+<div class="admin-page">
+    <div class="admin-page-header">
+        <div>
+            <h1>@Resources.Servers</h1>
+            <p>@Resources.ServersSubtitle</p>
+        </div>
+        <div class="admin-page-actions">
+            @if (this.ServerInstanceManager is not null)
+            {
+                @if (this._isRestarting)
+                {
+                    <button type="button" title="@Resources.ReloadConfigurationAndRestartAllGameServers" class="btn btn-secondary" disabled="disabled">
+                        <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                        @Resources.ServersReloadAndRestart
+                    </button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-secondary" title="@Resources.ReloadConfigurationAndRestartAllGameServers" @onclick="this.OnReloadAndRestartClickAsync">
+                        <span class="oi oi-reload me-1" aria-hidden="true"></span>
+                        @Resources.ServersReloadAndRestart
+                    </button>
+                }
+            }
+            <NavLink class="btn btn-secondary" href="create-connect-server">
+                <span class="oi oi-plus me-1" aria-hidden="true"></span>@Resources.ConnectServer
+            </NavLink>
+            <NavLink class="btn btn-primary" href="create-game-server">
+                <span class="oi oi-plus me-1" aria-hidden="true"></span>@Resources.ServersAddGameServer
+            </NavLink>
+        </div>
     </div>
-</div>
-}
 
-<div>
-  <table class="table table-striped table-hover">
-    <thead>
-    <tr>
-      <th></th>
-      <th class="col-sm-7">@Resources.ServerName</th>
-      <th class="col-sm-1">@Resources.PlayerCount</th>
-      <th class="col-sm-2">@Resources.CurrentState</th>
-      <th class="col-sm-2">@Resources.Action</th>
-    </tr>
-    </thead>
-    <tfoot>
-    <TotalOnlineCounter Servers=@_servers />
-    </tfoot>
-    <tbody>
-    @foreach (var server in this._servers.OrderBy(s => s.Type).ThenBy(s => s.Description))
+    @if (this._servers == null)
     {
-      <ServerItem Server=@server/>
+        <p><em>@Resources.Loading</em></p>
     }
-    
-    <tr>
-      <td></td>
-      <td>
-        <NavLink class="btn btn-primary me-1" href="create-game-server">
-          <span class="oi oi-plus"></span> @Resources.GameServer
-        </NavLink>
-        <NavLink class="btn btn-primary" href="create-connect-server">
-            <span class="oi oi-plus"></span> @Resources.ConnectServer
-        </NavLink>
-      </td>
-      <td></td>
-      <td></td>
-      <td>
-        @if (this.ServerInstanceManager is not null)
+    else
+    {
+        var gameServers = this.GetServers(ServerType.GameServer);
+        var connectServers = this.GetServers(ServerType.ConnectServer);
+        var chatServers = this.GetServers(ServerType.ChatServer);
+        var runningGameServers = gameServers.Count(s => s.ServerState == ServerState.Started);
+        var stoppedGameServers = gameServers.Count(s => s.ServerState == ServerState.Stopped);
+
+        <div class="admin-stats">
+            <StatisticCard Title="@Resources.ServersGameServers" Icon="oi-project">
+                <Value>
+                    @runningGameServers
+                    <span class="fs-5 fw-normal text-body-secondary">/ @gameServers.Count</span>
+                </Value>
+                <ChildContent>@string.Format(Resources.ServersStoppedCount, stoppedGameServers)</ChildContent>
+            </StatisticCard>
+            <StatisticCard Title="@Resources.DashboardPlayersOnline" Icon="oi-people">
+                <Value>@ServerStatistics.GetOnlinePlayerCount(this._servers).ToString("N0")</Value>
+                <ChildContent>
+                    @if (ServerStatistics.GetTotalPlayerCapacity(this._servers) is { } capacity)
+                    {
+                        @string.Format(Resources.ServersTotalCapacity, capacity.ToString("N0"))
+                    }
+                </ChildContent>
+            </StatisticCard>
+            <StatisticCard Title="@Resources.ServersConnectServers" Icon="oi-transfer">
+                <Value>@connectServers.Count</Value>
+                <ChildContent>@this.GetConnectServerSummary(connectServers)</ChildContent>
+            </StatisticCard>
+            <StatisticCard Title="@Resources.ChatServer" Icon="oi-chat">
+                <Value>
+                    @if (chatServers.FirstOrDefault() is { } chatServer)
+                    {
+                        @chatServer.ServerState.GetEnumCaption()
+                    }
+                    else
+                    {
+                        <span class="fs-5 fw-semibold text-body-secondary">@Resources.ServersNoChatServer</span>
+                    }
+                </Value>
+                <ChildContent>
+                    @if (chatServers.Count > 0)
+                    {
+                        @string.Format(Resources.ServersConnectedClients, chatServers.Sum(s => s.CurrentConnections))
+                    }
+                </ChildContent>
+            </StatisticCard>
+        </div>
+
+        <section class="card" id="game-servers" aria-labelledby="game-servers-heading">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <h2 id="game-servers-heading" class="h6 mb-0">@Resources.ServersGameServers</h2>
+                    <div class="admin-subtle">@Resources.ServersGameServersDescription</div>
+                </div>
+                <div class="d-flex gap-2">
+                    <span class="admin-badge admin-badge-ok">@string.Format(Resources.ServersRunningCount, runningGameServers)</span>
+                    <span class="admin-badge">@string.Format(Resources.ServersStoppedCount, stoppedGameServers)</span>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                    <tr>
+                        <th scope="col">@Resources.Name</th>
+                        <th scope="col">@Resources.ServersId</th>
+                        <th scope="col">@Resources.ServersEndpoint</th>
+                        <th scope="col">@Resources.Players</th>
+                        <th scope="col">@Resources.DashboardUptime</th>
+                        <th scope="col">@Resources.ServersStatus</th>
+                        <th scope="col" class="text-end">@Resources.Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var server in gameServers)
+                    {
+                        var details = this.GetDetails(server);
+                        <ServerItem @key="server" Server="@server" Ports="@details?.Ports" Client="@details?.Client" Uptime="@this.UptimeTracker.GetUptime(server)" />
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div class="servers-grid">
+            <section class="card" id="connect-servers" aria-labelledby="connect-servers-heading">
+                <div class="card-header">
+                    <h2 id="connect-servers-heading" class="h6 mb-0">@Resources.ServersConnectServers</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">@Resources.ServersClient</th>
+                            <th scope="col">@Resources.ServersPort</th>
+                            <th scope="col">@Resources.ServersStatus</th>
+                            <th scope="col" class="text-end">@Resources.Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var server in connectServers)
+                        {
+                            var details = this.GetDetails(server);
+                            <ServerItem @key="server" Server="@server" Ports="@details?.Ports" Client="@details?.Client" />
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card" id="chat-servers" aria-labelledby="chat-servers-heading">
+                <div class="card-header">
+                    <h2 id="chat-servers-heading" class="h6 mb-0">@Resources.ChatServer</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">@Resources.ServersService</th>
+                            <th scope="col">@Resources.ServersPort</th>
+                            <th scope="col">@Resources.ServersStatus</th>
+                            <th scope="col" class="text-end">@Resources.Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var server in chatServers.Concat(this.GetOtherServers()))
+                        {
+                            var details = this.GetDetails(server);
+                            <ServerItem @key="server" Server="@server" Ports="@details?.Ports" Client="@details?.Client" />
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        @if (this._gameServers is not null)
         {
-          @if (this._isRestarting)
-          {
-            <button type="button" title="@Resources.ReloadConfigurationAndRestartAllGameServers" class="btn btn-warning btn-sm" disabled="disabled">
-              <div class="spinner-border text-secondary" role="status">
-              </div>
-            </button>
-          }
-          else
-          {
-            <button type="button" class="btn btn-warning btn-sm" @onclick="this.OnReloadAndRestartClickAsync">
-              <span class="oi oi-reload"></span>
-              @Resources.ReloadConfigurationAndRestartAllGameServers
-            </button>
-          }
+            <section class="card" aria-labelledby="global-message-heading">
+                <div class="card-header">
+                    <h2 id="global-message-heading" class="h6 mb-0">@Resources.GlobalMessage</h2>
+                </div>
+                <div class="card-body">
+                    <GlobalMessageForm Servers="@this._servers" />
+                </div>
+            </section>
         }
-      </td>
-    </tr>
-    </tbody>
-  </table>
+    }
 </div>
-}
-
-@code {
-    private IList<IManageableServer>? _servers;
-
-    private bool _isRestarting;
-
-    /// <summary>
-    /// Gets or sets the <see cref="IServerProvider"/>.
-    /// </summary>
-    [Inject]
-    public IServerProvider ServerProvider { get; set; } = null!;
-
-    /// <summary>
-    /// Gets or sets the <see cref="IGameServerInstanceManager"/>.
-    /// </summary>
-    [Inject]
-    public IGameServerInstanceManager? ServerInstanceManager { get; set; }
-
-    /// <summary>
-    /// Gets or sets the service provider, used to optionally resolve the game server dictionary.
-    /// </summary>
-    [Inject]
-    public IServiceProvider ServiceProvider { get; set; } = null!;
-
-    /// <summary>
-    /// The game servers, resolved optionally: the dictionary is only registered in the
-    /// single-process host, so it is null on the distributed (Dapr) admin panel host. When
-    /// null, the global message card is not rendered (graceful degradation).
-    /// </summary>
-    private IDictionary<int, IGameServer>? _gameServers;
-
-    /// <inheritdoc />
-    public void Dispose()
-    {
-        this.ServerProvider.PropertyChanged -= this.OnServersChanged;
-    }
-
-    /// <inheritdoc />
-    protected override void OnInitialized()
-    {
-        base.OnInitialized();
-        this._servers = this.ServerProvider.Servers;
-        this._gameServers = this.ServiceProvider.GetService<IDictionary<int, IGameServer>>();
-        this.ServerProvider.PropertyChanged += this.OnServersChanged;
-    }
-
-    private void OnServersChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(IServerProvider.Servers))
-        {
-            this._servers = this.ServerProvider.Servers;
-            this.InvokeAsync(this.StateHasChanged);
-        }
-    }
-
-    private async Task OnReloadAndRestartClickAsync()
-    {
-      this._isRestarting = true;
-      try
-      {
-            await this.ServerInstanceManager!.RestartAllAsync(false);
-      }
-      finally
-      {
-        this._isRestarting = false;
-      }
-    }
-}

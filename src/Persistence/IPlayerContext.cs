@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Persistence;
 
+using System.ComponentModel;
 using System.Threading;
 using System.Threading.Tasks;
 using MUnique.OpenMU.DataModel.Entities;
@@ -100,6 +101,27 @@ public interface IPlayerContext : IContext
     /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>The matching account page and total count.</returns>
     ValueTask<(IReadOnlyList<Account> Accounts, int Total)> SearchAccountPageAsync(string text, AccountState? state, int offset, int limit, CancellationToken cancellationToken = default);
+
+    /// <summary>Searches login names, e-mail addresses and character names with an optional state filter and a sort order.</summary>
+    /// <param name="text">The case-insensitive search term. Empty for all accounts.</param>
+    /// <param name="state">The optional account state.</param>
+    /// <param name="offset">The number of matches to skip.</param>
+    /// <param name="limit">The maximum number of matches.</param>
+    /// <param name="registrationDateOrder">
+    /// The order of the registration date, with ties broken by the id; <see langword="null"/> orders by the login name,
+    /// like <see cref="SearchAccountPageAsync(string, AccountState?, int, int, CancellationToken)"/>.
+    /// </param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The matching account page, without dependent data, and the total count.</returns>
+    ValueTask<(IReadOnlyList<Account> Accounts, int Total)> SearchAccountPageAsync(string text, AccountState? state, int offset, int limit, ListSortDirection? registrationDateOrder, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Counts the characters of the accounts with the specified ids, without loading the accounts.
+    /// </summary>
+    /// <param name="accountIds">The ids of the accounts.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The number of characters by account id; accounts without characters may be missing.</returns>
+    ValueTask<IReadOnlyDictionary<Guid, int>> GetCharacterCountsAsync(IReadOnlyCollection<Guid> accountIds, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Gets statistics about the player accounts.
