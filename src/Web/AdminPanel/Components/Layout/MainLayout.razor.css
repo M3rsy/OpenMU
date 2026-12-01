@@ -1,15 +1,53 @@
+[data-bs-theme="dark"] .page {
+    --admin-accent-text: var(--admin-accent);
+    --admin-nav-bg: #17181e;
+    --admin-canvas: #131419;
+    --admin-surface: #1b1d25;
+    --admin-surface-2: #22242e;
+    --admin-border: #31333f;
+    --admin-muted: #a7a9b8;
+    --admin-ok: #88d5ab;
+    --admin-ok-bg: #23372e;
+    --admin-danger: #e89393;
+    --admin-danger-bg: #3b2528;
+    --admin-warning-bg: #342b25;
+    --admin-info: #9db7e8;
+    --admin-info-bg: #252c3d;
+    --admin-neutral-bg: #2a2c36;
+}
+
 .page {
+    --admin-accent: #e7bc70;
+    --admin-accent-text: #795416;
+    --admin-nav-bg: #20212a;
+    --admin-nav-active-bg: #342b25;
+    --admin-nav-active-text: #f2cb8b;
+    --admin-surface: var(--omu-surface-2);
+    --admin-surface-2: var(--omu-surface-muted);
+    --admin-border: var(--bs-border-color);
+    --admin-muted: var(--bs-secondary-color);
+    --admin-ok: #1e6b45;
+    --admin-ok-bg: #dcefe4;
+    --admin-danger: #a12a35;
+    --admin-danger-bg: #f8dfe1;
+    --admin-warning-bg: #f7ead2;
+    --admin-info: #2b4d8c;
+    --admin-info-bg: #e1e9f8;
+    --admin-neutral-bg: var(--omu-surface-muted);
+
     display: flex;
     flex-direction: row;
 }
 
 main {
+    background: var(--admin-canvas, var(--bs-body-bg));
     flex: 1;
     min-width: 0;
 }
 
 .sidebar {
-    background-image: var(--omu-sidebar-gradient);
+    background: var(--admin-nav-bg);
+    border-inline-end: 1px solid var(--bs-border-color);
 }
 
 .header-search {
@@ -45,6 +83,14 @@ main {
 }
 
 @media (max-width: 767.98px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        border-inline-end: 0;
+    }
+
     .header-content {
         flex-direction: column;
         align-items: stretch !important;
@@ -77,4 +123,247 @@ main {
     position: absolute;
     right: 0.75rem;
     top: 0.5rem;
+}
+
+/*
+ * Shared building blocks of the redesigned admin pages.
+ * They are defined here, because every page is rendered inside the layout's content area,
+ * so pages can use them without repeating the styles in their own scoped CSS.
+ */
+.content ::deep .btn-primary {
+    --bs-btn-color: #131419;
+    --bs-btn-bg: var(--admin-accent);
+    --bs-btn-border-color: var(--admin-accent);
+    --bs-btn-hover-color: #131419;
+    --bs-btn-hover-bg: #f2cf95;
+    --bs-btn-hover-border-color: #f2cf95;
+    --bs-btn-active-color: #131419;
+    --bs-btn-active-bg: #d6a85c;
+    --bs-btn-active-border-color: #d6a85c;
+    --bs-btn-disabled-color: #131419;
+    --bs-btn-disabled-bg: var(--admin-accent);
+    --bs-btn-disabled-border-color: var(--admin-accent);
+    --bs-btn-focus-shadow-rgb: 231, 188, 112;
+    font-weight: 600;
+}
+
+.content ::deep .card {
+    --bs-card-bg: var(--admin-surface);
+    --bs-card-cap-bg: transparent;
+    --bs-card-border-color: var(--admin-border);
+    --bs-card-border-radius: 0.75rem;
+    --bs-card-inner-border-radius: calc(0.75rem - 1px);
+}
+
+.content ::deep .card-header {
+    padding: 1rem 1.25rem;
+}
+
+.content ::deep .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: transparent;
+    --bs-table-hover-bg: var(--admin-surface-2);
+    --bs-table-border-color: var(--admin-border);
+}
+
+.content ::deep .table > :not(caption) > * > * {
+    padding: 0.7rem 0.75rem;
+    vertical-align: middle;
+}
+
+.content ::deep .table > thead th {
+    color: var(--admin-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.content ::deep .pagination {
+    --bs-pagination-active-color: #131419;
+    --bs-pagination-active-bg: var(--admin-accent);
+    --bs-pagination-active-border-color: var(--admin-accent);
+    --bs-pagination-color: var(--bs-body-color);
+    --bs-pagination-hover-color: var(--bs-body-color);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(231, 188, 112, 0.25);
+}
+
+/* A page using the redesign: a centered column with consistent spacing. */
+.content ::deep .admin-page {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 100rem;
+    margin-inline: auto;
+}
+
+.content ::deep .admin-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+}
+
+.content ::deep .admin-page-header h1 {
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.content ::deep .admin-page-header p {
+    margin-bottom: 0;
+    color: var(--admin-muted);
+}
+
+.content ::deep .admin-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* A row of filters, search inputs and tabs above a list. */
+.content ::deep .admin-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* A strip of statistic tiles, like the one on the dashboard. */
+.content ::deep .admin-stats {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--admin-border);
+    border: 1px solid var(--admin-border);
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.content ::deep .admin-stats .card {
+    border: 0;
+    border-radius: 0;
+}
+
+@container (min-width: 28rem) {
+    .content ::deep .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@container (min-width: 56rem) {
+    .content ::deep .admin-stats {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        grid-auto-flow: column;
+    }
+}
+
+/* Segmented tabs: use together with Bootstrap's "nav nav-pills". */
+.content ::deep .admin-tabs {
+    --bs-nav-pills-border-radius: 0.375rem;
+    --bs-nav-pills-link-active-bg: var(--admin-nav-active-bg);
+    --bs-nav-pills-link-active-color: var(--admin-nav-active-text);
+    --bs-nav-link-color: var(--admin-muted);
+    --bs-nav-link-hover-color: var(--bs-body-color);
+    --bs-nav-link-padding-y: 0.375rem;
+    --bs-nav-link-padding-x: 0.75rem;
+    --bs-nav-link-font-weight: 600;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.125rem;
+    padding: 0.2rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 0.5rem;
+    background: var(--admin-surface);
+    font-size: 0.875rem;
+}
+
+/* Status badges with a leading dot: "admin-badge admin-badge-ok|danger|warning|info|neutral". */
+.content ::deep .admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--admin-muted);
+    background: var(--admin-neutral-bg);
+}
+
+.content ::deep .admin-badge::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.content ::deep .admin-badge.admin-badge-plain::before {
+    content: none;
+}
+
+.content ::deep .admin-badge-ok {
+    color: var(--admin-ok);
+    background: var(--admin-ok-bg);
+}
+
+.content ::deep .admin-badge-danger {
+    color: var(--admin-danger);
+    background: var(--admin-danger-bg);
+}
+
+.content ::deep .admin-badge-warning {
+    color: var(--admin-accent-text);
+    background: var(--admin-warning-bg);
+}
+
+.content ::deep .admin-badge-info {
+    color: var(--admin-info);
+    background: var(--admin-info-bg);
+}
+
+/* Round initials in front of a name. */
+.content ::deep .admin-avatar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--admin-warning-bg);
+    color: var(--admin-accent-text);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* A thin load or progress bar. */
+.content ::deep .admin-meter {
+    height: 0.3rem;
+    border-radius: 0.15rem;
+    background: var(--admin-surface-2);
+    overflow: hidden;
+}
+
+.content ::deep .admin-meter > span {
+    display: block;
+    height: 100%;
+    background: var(--admin-accent);
+}
+
+/* Secondary text in table cells and lists. */
+.content ::deep .admin-subtle {
+    color: var(--admin-muted);
+    font-size: 0.8rem;
+}
+
+.content ::deep .admin-mono {
+    font-family: var(--bs-font-monospace);
+    font-size: 0.8rem;
 }

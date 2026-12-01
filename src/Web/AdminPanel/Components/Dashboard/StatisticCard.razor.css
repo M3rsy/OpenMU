@@ -3,3 +3,7 @@
     font-weight: 600;
     line-height: 1.2;
 }
+
+.oi.statistic-icon {
+    color: var(--admin-accent-text, var(--bs-primary));
+}

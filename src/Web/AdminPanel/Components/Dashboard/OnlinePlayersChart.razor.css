@@ -10,13 +10,13 @@
 }
 
 .online-chart-area {
-    fill: var(--bs-primary);
+    fill: var(--admin-accent-text, var(--bs-primary));
     fill-opacity: 0.12;
 }
 
 .online-chart-line {
     fill: none;
-    stroke: var(--bs-primary);
+    stroke: var(--admin-accent-text, var(--bs-primary));
     stroke-width: 2;
     stroke-linejoin: round;
 }

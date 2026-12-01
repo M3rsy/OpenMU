@@ -1,3 +1,7 @@
+.sidebar > .admin-navigation {
+    background: var(--admin-nav-bg);
+}
+
 .navbar-toggler {
     appearance: none;
     cursor: pointer;
@@ -17,11 +21,12 @@
 
 .top-row {
     min-height: 3.5rem;
-    background-color: rgba(0,0,0,0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .navbar-brand {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
 .bi {
@@ -48,7 +53,7 @@
 
 .nav-item {
     font-size: 0.9rem;
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
 }
 
     .nav-item:first-of-type {
@@ -64,21 +69,22 @@
         background: none;
         border: none;
         border-radius: 4px;
-        height: 3rem;
+        min-height: 2.5rem;
+        height: auto;
         display: flex;
         align-items: center;
-        line-height: 3rem;
+        line-height: 1.4;
         width: 100%;
     }
 
-.nav-item ::deep a.active {
-    background-color: rgba(255,255,255,0.37);
+.nav-item ::deep .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
     color: white;
 }
 
-.nav-item ::deep .nav-link:hover {
-    background-color: rgba(255,255,255,0.1);
-    color: white;
+.nav-item ::deep .nav-link.active {
+    background-color: var(--admin-nav-active-bg);
+    color: var(--admin-nav-active-text);
 }
 
 .nav-scrollable {
