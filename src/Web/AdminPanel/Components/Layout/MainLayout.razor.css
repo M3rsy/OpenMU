@@ -180,6 +180,15 @@ main {
     white-space: nowrap;
 }
 
+.content ::deep .pagination {
+    --bs-pagination-active-color: #131419;
+    --bs-pagination-active-bg: var(--admin-accent);
+    --bs-pagination-active-border-color: var(--admin-accent);
+    --bs-pagination-color: var(--bs-body-color);
+    --bs-pagination-hover-color: var(--bs-body-color);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem rgba(231, 188, 112, 0.25);
+}
+
 /* A page using the redesign: a centered column with consistent spacing. */
 .content ::deep .admin-page {
     container-type: inline-size;
