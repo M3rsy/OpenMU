@@ -1,6 +1,7 @@
 [data-bs-theme="dark"] .page {
     --admin-accent-text: var(--admin-accent);
     --admin-nav-bg: #17181e;
+    --admin-canvas: #131419;
 }
 
 .page {
@@ -15,6 +16,7 @@
 }
 
 main {
+    background: var(--admin-canvas, var(--bs-body-bg));
     flex: 1;
     min-width: 0;
 }

@@ -11,6 +11,7 @@
 
 [data-bs-theme="dark"] .dashboard {
     --dashboard-surface: #1b1d25;
+    --dashboard-action-surface: #22242e;
 }
 
 .dashboard-heading {
@@ -91,7 +92,7 @@
 
 .dashboard-action {
     --bs-btn-color: var(--bs-body-color);
-    --bs-btn-bg: var(--omu-surface-muted);
+    --bs-btn-bg: var(--dashboard-action-surface, var(--omu-surface-muted));
     --bs-btn-border-color: var(--bs-border-color);
     --bs-btn-hover-color: var(--bs-body-color);
     --bs-btn-hover-bg: var(--omu-surface-hover);
@@ -100,12 +101,18 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 0.65rem;
+    min-height: 4.75rem;
     padding: 0.9rem 1rem;
     text-align: start;
 }
 
 .dashboard-action .oi {
     color: var(--admin-accent-text, #795416);
+}
+
+.dashboard-server-list:focus-visible {
+    outline: 2px solid var(--admin-accent-text, #795416);
+    outline-offset: -2px;
 }
 
 .server-load {
@@ -129,7 +136,7 @@
 
     .dashboard-main {
         grid-template-columns: minmax(0, 3fr) minmax(19rem, 2fr);
-        grid-template-areas: "activity servers" "actions servers";
+        grid-template-areas: "activity servers" "actions actions";
     }
 
     .dashboard-activity {
@@ -138,6 +145,11 @@
 
     .dashboard-servers {
         grid-area: servers;
+    }
+
+    .dashboard-server-list {
+        max-height: 18rem;
+        overflow-y: auto;
     }
 
     .dashboard-quick-actions {
