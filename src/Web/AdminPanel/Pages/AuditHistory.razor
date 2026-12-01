@@ -1,95 +1,205 @@
 @page "/audit"
-@using System.Text.Json.Nodes
 @using Microsoft.AspNetCore.Authorization
-@using Microsoft.Extensions.Localization
 @using MUnique.OpenMU.Web.AdminPanel.Auth
-@using MUnique.OpenMU.Web.AdminPanel.Operations
 @using MUnique.OpenMU.Web.AdminPanel.Properties
+@using MUnique.OpenMU.Web.AdminPanel.Services
 @attribute [Authorize(Policy = AdminPolicies.Administrator)]
-@inject AuditReadOperations Audit
-@inject IStringLocalizer<Resources> Text
 
-<PageTitle>@Text["AuditHistory"]</PageTitle>
-<h3>@Text["AuditHistory"]</h3>
-<p>@Text["AuditPendingExplanation"]</p>
-@if (this._unavailable)
-{
-    <div class="alert alert-warning" role="alert">@Text["AuditUnavailable"]</div>
-}
-else if (this._page is { } page)
-{
-    <Pager CurrentPage="@this.CurrentPage" TotalPages="@this.TotalPages" Disabled="@this._isLoading" PageChanged="@this.GoToPageAsync" />
-    <table class="table table-striped">
-        <thead><tr>
-            <th>@Text["AuditTime"]</th><th>@Text["AuditPrincipal"]</th><th>@Text["AuditFrontend"]</th>
-            <th>@Text["AuditOperation"]</th><th>@Text["AuditArguments"]</th><th>@Text["AuditOutcome"]</th>
-        </tr></thead>
-        <tbody>
-        @foreach (var item in page["items"]!.AsArray())
-        {
-            <tr>
-                <td>@item?["startedAt"]</td><td>@item?["principalName"]</td><td>@item?["frontend"]</td>
-                <td>@item?["operation"]</td><td><pre>@item?["argumentsJson"]</pre></td>
-                <td>@item?["outcome"]<pre>@item?["resultJson"]</pre></td>
-            </tr>
-        }
-        </tbody>
-    </table>
-    <Pager CurrentPage="@this.CurrentPage" TotalPages="@this.TotalPages" Disabled="@this._isLoading" PageChanged="@this.GoToPageAsync" />
-}
+<PageTitle>OpenMU: @Resources.AuditHistory</PageTitle>
+<div class="admin-page audit-page">
+    <div class="admin-page-header">
+        <div>
+            <h1>@Resources.AuditHistory</h1>
+            <p>@Resources.AuditHistorySubtitle</p>
+        </div>
+        <div class="admin-page-actions">
+            <div class="btn-group" role="group" aria-label="@Resources.AuditExport">
+                <a href="@this.GetExportUrl("csv")" class="btn btn-secondary audit-export" download><span class="oi oi-data-transfer-download me-1" aria-hidden="true"></span>@Resources.AuditExport</a>
+                <a href="@this.GetExportUrl(API.AuditExportController.JsonFormat)" class="btn btn-secondary audit-export-json" download title="@Resources.AuditExportJsonTitle">@Resources.AuditExportJson</a>
+            </div>
+        </div>
+    </div>
 
-@code {
-    private const int PageSize = 50;
+    <div class="admin-toolbar">
+        <div class="audit-search">
+            <span class="oi oi-magnifying-glass" aria-hidden="true"></span>
+            <input type="search" class="form-control" placeholder="@Resources.AuditSearchPlaceholder" aria-label="@Resources.AuditSearch"
+                   @bind="this.Search" @bind:after="this.ApplyFiltersAsync" />
+        </div>
+        <select class="form-select audit-user-filter" aria-label="@Resources.AuditUser" value="@this.SelectedUser" @onchange="this.OnUserChangedAsync">
+            <option value="">@Resources.AuditAllUsers</option>
+            @foreach (var user in this.UserOptions)
+            {
+                <option value="@user">@user</option>
+            }
+        </select>
+        <select class="form-select audit-entity-filter" aria-label="@Resources.AuditEntity" value="@this.SelectedEntity" @onchange="this.OnEntityChangedAsync">
+            <option value="">@Resources.AuditAllEntities</option>
+            @foreach (var entity in this.EntityOptions)
+            {
+                <option value="@entity">@GetEntityCaption(entity)</option>
+            }
+        </select>
+        <select class="form-select audit-period-filter" aria-label="@Resources.AuditPeriod" value="@this.SelectedPeriod" @onchange="this.OnPeriodChangedAsync">
+            <option value="@AuditTimeline.Period.Last24Hours">@Resources.AuditPeriodLast24Hours</option>
+            <option value="@AuditTimeline.Period.Last7Days">@Resources.AuditPeriodLast7Days</option>
+            <option value="@AuditTimeline.Period.Last30Days">@Resources.AuditPeriodLast30Days</option>
+            <option value="@AuditTimeline.Period.All">@Resources.AuditPeriodAll</option>
+        </select>
+    </div>
 
-    private JsonObject? _page;
-    private int _offset;
-    private bool _unavailable;
-    private bool _isLoading;
+    <p class="admin-subtle audit-note">@Resources.AuditPendingExplanation</p>
 
-    private int CurrentPage => (this._offset / PageSize) + 1;
-
-    private int? TotalPages
-        => this._page?["total"] is { } total
-            ? Math.Max(1, ((total.GetValue<int>() + PageSize - 1) / PageSize))
-            : null;
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    @if (this.IsUnavailable)
     {
-        if (firstRender)
-        {
-            // Audit authorization needs the running circuit, which is absent during prerendering.
-            await this.LoadAsync().ConfigureAwait(true);
-        }
+        <div class="alert alert-warning" role="alert">@Resources.AuditUnavailable</div>
     }
-
-    private async Task LoadAsync()
+    else
     {
-        this._isLoading = true;
-        await this.InvokeAsync(this.StateHasChanged).ConfigureAwait(true);
-        try
-        {
-            this._page = await this.Audit.ListAsync(this._offset, PageSize, default).ConfigureAwait(true);
-            this._unavailable = false;
-        }
-        catch
-        {
-            this._unavailable = true;
-        }
-        finally
-        {
-            this._isLoading = false;
-            await this.InvokeAsync(this.StateHasChanged).ConfigureAwait(true);
-        }
-    }
+        <div class="audit-layout">
+            <div class="card audit-timeline-card">
+                <div class="card-body">
+                    @if (this.IsTruncated)
+                    {
+                        <p class="admin-subtle audit-truncated">@string.Format(Resources.AuditScanTruncated, Operations.AuditReadOperations.MaximumScannedEntries)</p>
+                    }
 
-    private async Task GoToPageAsync(int page)
-    {
-        if (this._isLoading)
-        {
-            return;
-        }
+                    @if (this.Days.Count == 0)
+                    {
+                        <p class="admin-subtle audit-empty">@(this.IsLoading ? Resources.AuditLoading : Resources.AuditNoEntries)</p>
+                    }
 
-        this._offset = (page - 1) * PageSize;
-        await this.LoadAsync().ConfigureAwait(true);
+                    @foreach (var day in this.Days)
+                    {
+                        <section class="audit-day">
+                            <h2 class="audit-day-heading">@AuditTimeline.GetDayLabel(day.Date, this.NowUtc)</h2>
+                            <ol class="audit-entries">
+                                @foreach (var item in day.Items)
+                                {
+                                    var entry = item.Entry;
+                                    <li class="audit-entry">
+                                        <div class="audit-rail">
+                                            <span class="audit-icon @GetIconClass(item.Kind)" title="@GetVerb(item.Kind)">
+                                                <span class="oi @GetIcon(item.Kind)" aria-hidden="true"></span>
+                                            </span>
+                                        </div>
+                                        <div class="audit-content">
+                                            <div class="audit-headline">
+                                                <span class="audit-summary">
+                                                    <strong>@entry.PrincipalName</strong>
+                                                    <span>@GetVerb(item.Kind)</span>
+                                                    <span class="admin-badge admin-badge-plain">@GetEntityCaption(item.Entity)</span>
+                                                </span>
+                                                <time class="admin-mono admin-subtle audit-time" datetime="@entry.StartedAt.ToString("O")" title="@($"{entry.StartedAt:yyyy-MM-dd HH:mm:ss} UTC")">@entry.StartedAt.ToString("HH:mm")</time>
+                                            </div>
+                                            <div class="audit-description admin-subtle">
+                                                <span class="admin-mono">@entry.Operation</span>
+                                                @if (!string.IsNullOrEmpty(entry.Frontend))
+                                                {
+                                                    <span>· @string.Format(Resources.AuditVia, entry.Frontend)</span>
+                                                }
+                                                <span class="admin-badge @GetOutcomeClass(entry.Outcome)">@entry.Outcome</span>
+                                            </div>
+                                            @if (item.Changes.Count > 0)
+                                            {
+                                                <div class="audit-diffs">
+                                                    @foreach (var change in item.Changes.Take(MaximumShownChanges))
+                                                    {
+                                                        <div class="audit-diff">
+                                                            <span class="admin-mono audit-diff-property">@change.Property</span>
+                                                            @if (change.OldValue is not null)
+                                                            {
+                                                                <span class="audit-chip audit-chip-old admin-mono">@change.OldValue</span>
+                                                            }
+                                                            @if (change.OldValue is not null && change.NewValue is not null)
+                                                            {
+                                                                <span class="oi oi-arrow-right audit-diff-arrow" aria-hidden="true"></span>
+                                                            }
+                                                            @if (change.NewValue is not null)
+                                                            {
+                                                                <span class="audit-chip audit-chip-new admin-mono">@change.NewValue</span>
+                                                            }
+                                                        </div>
+                                                    }
+                                                    @if (item.Changes.Count > MaximumShownChanges)
+                                                    {
+                                                        <span class="admin-subtle">@string.Format(Resources.AuditMoreChanges, item.Changes.Count - MaximumShownChanges)</span>
+                                                    }
+                                                </div>
+                                            }
+                                            else if (item.Arguments.Count > 0)
+                                            {
+                                                <div class="audit-arguments">
+                                                    @foreach (var argument in item.Arguments.Take(MaximumShownChanges))
+                                                    {
+                                                        <span class="audit-chip audit-argument admin-mono"><span class="audit-argument-key">@argument.Key</span>=@argument.Value</span>
+                                                    }
+                                                </div>
+                                            }
+                                            <details class="audit-details">
+                                                <summary>@Resources.AuditDetails</summary>
+                                                <div class="audit-details-body">
+                                                    <span class="admin-subtle">@Resources.AuditArguments</span>
+                                                    <pre>@entry.ArgumentsJson</pre>
+                                                    <span class="admin-subtle">@Resources.AuditResult</span>
+                                                    <pre>@entry.ResultJson</pre>
+                                                </div>
+                                            </details>
+                                        </div>
+                                    </li>
+                                }
+                            </ol>
+                        </section>
+                    }
+
+                    @if (this.Days.Count > 0)
+                    {
+                        <Pager CurrentPage="@this.CurrentPage" TotalPages="@this.TotalPages" Disabled="@this.IsLoading" PageChanged="@this.GoToPageAsync" />
+                    }
+                </div>
+            </div>
+
+            <aside class="audit-side">
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="audit-side-title">@Resources.AuditPeriodLast7Days</h2>
+                        @if (this.UserCounts.Count == 0)
+                        {
+                            <p class="admin-subtle mb-0">@Resources.AuditNoRecentChanges</p>
+                        }
+                        <ul class="audit-counts">
+                            @foreach (var count in this.UserCounts)
+                            {
+                                <li>
+                                    <div class="audit-count-row">
+                                        <span class="audit-count-name"><span class="admin-avatar" aria-hidden="true">@GetInitials(count.Name)</span>@count.Name</span>
+                                        <span class="admin-mono audit-user-count">@count.Value</span>
+                                    </div>
+                                    <div class="admin-meter"><span style="width: @GetMeterWidth(count.Value, this.UserCounts)"></span></div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <h2 class="audit-side-title">@Resources.AuditByEntity</h2>
+                        @if (this.EntityCounts.Count == 0)
+                        {
+                            <p class="admin-subtle mb-0">@Resources.AuditNoRecentChanges</p>
+                        }
+                        <ul class="audit-counts">
+                            @foreach (var count in this.EntityCounts)
+                            {
+                                <li class="audit-count-row">
+                                    <span class="admin-badge admin-badge-plain">@GetEntityCaption(count.Name)</span>
+                                    <span class="admin-mono audit-entity-count">@count.Value</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </div>
     }
-}
+</div>

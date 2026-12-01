@@ -25,6 +25,10 @@ public partial class CastleSiegeManagement : ComponentBase
 {
     private IReadOnlyList<CastleSiegeManagementGameServer> _servers = [];
     private CastleSiegeAdministrationSnapshot? _snapshot;
+    private CastleSiegeManagementService.CastleSiegeConfigurationInfo? _configuration;
+    private CastleSiegeSchedule? _schedule;
+    private IReadOnlyDictionary<Guid, CastleSiegeManagementService.CastleSiegeGuildDetails> _guildDetails = new Dictionary<Guid, CastleSiegeManagementService.CastleSiegeGuildDetails>();
+    private DateTime _utcNow = DateTime.UtcNow;
     private string? _statusMessage;
     private int? _selectedGameServerId;
     private CastleSiegeState _forcedState;
@@ -65,6 +69,20 @@ public partial class CastleSiegeManagement : ComponentBase
     [Inject]
     private AdminOperationExecutor Executor { get; set; } = null!;
 
+    /// <summary>
+    /// Gets the state which follows the current one in the configured schedule, if known.
+    /// </summary>
+    private CastleSiegeState? NextState => this._snapshot is { } snapshot ? this._schedule?.GetNextState(snapshot.State) : null;
+
+    /// <summary>
+    /// Gets the next configured start of the siege battle, if the schedule contains it.
+    /// </summary>
+    private DateTime? NextBattleUtc => this._schedule?.GetNextStartUtc(CastleSiegeState.Start, this._utcNow);
+
+    private string Subtitle => string.Format(
+        Resources.CastleSiegeSubtitle,
+        string.IsNullOrWhiteSpace(this._configuration?.MapName) ? Resources.CastleSiege : this._configuration.MapName);
+
     /// <inheritdoc />
     protected override async Task OnInitializedAsync()
     {
@@ -95,6 +113,45 @@ public partial class CastleSiegeManagement : ComponentBase
             CastleSiegeAdministrationError.PlugInInactive => Resources.CastleSiegeErrorPlugInInactive,
             _ => Resources.CastleSiegeErrorUnexpected,
         };
+    }
+
+    private static string GetPhaseCssClass(CastleSiegeState phase, CastleSiegeState current)
+    {
+        return CastleSiegeSchedule.GetPhaseProgress(phase, current) switch
+        {
+            CastleSiegeSchedule.PhaseProgress.Done => "castle-siege-step-done",
+            CastleSiegeSchedule.PhaseProgress.Current => "castle-siege-step-current",
+            _ => "castle-siege-step-upcoming",
+        };
+    }
+
+    private static int GetMeterPercent(int marks, int maximumMarks)
+    {
+        return maximumMarks <= 0 ? 0 : (int)Math.Round(100.0 * Math.Max(0, marks) / maximumMarks);
+    }
+
+    private CastleSiegeManagementService.CastleSiegeGuildDetails? GetDetails(Guid? guildId)
+    {
+        return guildId is { } id ? this._guildDetails.GetValueOrDefault(id) : null;
+    }
+
+    /// <summary>
+    /// Determines whether a guild defends the castle, i.e. it's the owner or belongs to the alliance of the owner.
+    /// </summary>
+    private bool IsDefender(Guid guildId)
+    {
+        if (this._snapshot is not { IsOccupied: true, OwnerGuildId: { } ownerId })
+        {
+            return false;
+        }
+
+        if (guildId == ownerId)
+        {
+            return true;
+        }
+
+        var ownerAlliance = this.GetDetails(ownerId)?.AllianceGuildId;
+        return ownerAlliance is not null && this.GetDetails(guildId)?.AllianceGuildId == ownerAlliance;
     }
 
     private async Task OnServerChangedAsync(ChangeEventArgs eventArgs)
@@ -131,6 +188,9 @@ public partial class CastleSiegeManagement : ComponentBase
         {
             this._snapshot = null;
             this._statusMessage = null;
+            this._configuration = null;
+            this._schedule = null;
+            this._guildDetails = new Dictionary<Guid, CastleSiegeManagementService.CastleSiegeGuildDetails>();
             return;
         }
 
@@ -153,6 +213,42 @@ public partial class CastleSiegeManagement : ComponentBase
             this._snapshot = null;
             this._statusMessage = Resources.CastleSiegeErrorUnexpected;
         }
+
+        await this.RefreshDisplayDataAsync(gameServerId).ConfigureAwait(true);
+    }
+
+    /// <summary>
+    /// Loads the configured schedule and the guild details. Failures only hide these additional details.
+    /// </summary>
+    private async Task RefreshDisplayDataAsync(int gameServerId)
+    {
+        this._utcNow = DateTime.UtcNow;
+        try
+        {
+            this._configuration = this.ManagementService.GetConfiguration(gameServerId);
+            this._schedule = this._configuration is { } configuration
+                ? new CastleSiegeSchedule(configuration.Schedule, configuration.ServerTimeZone)
+                : null;
+            var guildIds = new List<Guid>();
+            if (this._snapshot is { } snapshot)
+            {
+                if (snapshot.IsOccupied && snapshot.OwnerGuildId is { } ownerId)
+                {
+                    guildIds.Add(ownerId);
+                }
+
+                guildIds.AddRange(snapshot.Registrations.Select(registration => registration.GuildId));
+            }
+
+            this._guildDetails = await this.ManagementService.GetGuildDetailsAsync(gameServerId, guildIds).ConfigureAwait(true);
+        }
+        catch (Exception exception)
+        {
+            this.Logger.LogError(exception, "The Castle Siege schedule or guild details could not be loaded.");
+            this._configuration = null;
+            this._schedule = null;
+            this._guildDetails = new Dictionary<Guid, CastleSiegeManagementService.CastleSiegeGuildDetails>();
+        }
     }
 
     private Task ForceStateAsync()
@@ -160,6 +256,19 @@ public partial class CastleSiegeManagement : ComponentBase
         return this.RunOperationAsync(
             () => this.ManagementService.ForceStateAsync(this._selectedGameServerId!.Value, this._forcedState),
             Resources.CastleSiegeStateScheduled);
+    }
+
+    private Task SkipToNextPhaseAsync()
+    {
+        if (this.NextState is not { } nextState)
+        {
+            return Task.CompletedTask;
+        }
+
+        return this.RunOperationAsync(
+            () => this.ManagementService.ForceStateAsync(this._selectedGameServerId!.Value, nextState),
+            Resources.CastleSiegeStateScheduled,
+            new { serverId = this._selectedGameServerId, state = nextState.ToString() });
     }
 
     private async Task SetOwnerAsync()
@@ -249,6 +358,7 @@ public partial class CastleSiegeManagement : ComponentBase
             var operationId = operationName switch
             {
                 nameof(this.ForceStateAsync) => "castle_siege_set_state",
+                nameof(this.SkipToNextPhaseAsync) => "castle_siege_set_state",
                 nameof(this.SetOwnerAsync) => "castle_siege_set_owner",
                 nameof(this.ResetCycleAsync) => "castle_siege_reset_cycle",
                 nameof(this.SaveTaxesAsync) => "castle_siege_set_taxes",

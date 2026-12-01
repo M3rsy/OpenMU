@@ -670,11 +670,83 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to All entities.
+        /// </summary>
+        public static string AuditAllEntities {
+            get {
+                return ResourceManager.GetString("AuditAllEntities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All users.
+        /// </summary>
+        public static string AuditAllUsers {
+            get {
+                return ResourceManager.GetString("AuditAllUsers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Arguments.
         /// </summary>
         public static string AuditArguments {
             get {
                 return ResourceManager.GetString("AuditArguments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to By entity.
+        /// </summary>
+        public static string AuditByEntity {
+            get {
+                return ResourceManager.GetString("AuditByEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Details.
+        /// </summary>
+        public static string AuditDetails {
+            get {
+                return ResourceManager.GetString("AuditDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entity.
+        /// </summary>
+        public static string AuditEntity {
+            get {
+                return ResourceManager.GetString("AuditEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export log.
+        /// </summary>
+        public static string AuditExport {
+            get {
+                return ResourceManager.GetString("AuditExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to JSON.
+        /// </summary>
+        public static string AuditExportJson {
+            get {
+                return ResourceManager.GetString("AuditExportJson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export the log as JSON.
+        /// </summary>
+        public static string AuditExportJsonTitle {
+            get {
+                return ResourceManager.GetString("AuditExportJsonTitle", resourceCulture);
             }
         }
         
@@ -693,6 +765,51 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string AuditHistory {
             get {
                 return ResourceManager.GetString("AuditHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every change made through the admin panel.
+        /// </summary>
+        public static string AuditHistorySubtitle {
+            get {
+                return ResourceManager.GetString("AuditHistorySubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading audit history….
+        /// </summary>
+        public static string AuditLoading {
+            get {
+                return ResourceManager.GetString("AuditLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to +{0} more.
+        /// </summary>
+        public static string AuditMoreChanges {
+            get {
+                return ResourceManager.GetString("AuditMoreChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No audit entries match the filters..
+        /// </summary>
+        public static string AuditNoEntries {
+            get {
+                return ResourceManager.GetString("AuditNoEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No changes in the last 7 days..
+        /// </summary>
+        public static string AuditNoRecentChanges {
+            get {
+                return ResourceManager.GetString("AuditNoRecentChanges", resourceCulture);
             }
         }
         
@@ -724,11 +841,92 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Period.
+        /// </summary>
+        public static string AuditPeriod {
+            get {
+                return ResourceManager.GetString("AuditPeriod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All.
+        /// </summary>
+        public static string AuditPeriodAll {
+            get {
+                return ResourceManager.GetString("AuditPeriodAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 24 hours.
+        /// </summary>
+        public static string AuditPeriodLast24Hours {
+            get {
+                return ResourceManager.GetString("AuditPeriodLast24Hours", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 30 days.
+        /// </summary>
+        public static string AuditPeriodLast30Days {
+            get {
+                return ResourceManager.GetString("AuditPeriodLast30Days", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last 7 days.
+        /// </summary>
+        public static string AuditPeriodLast7Days {
+            get {
+                return ResourceManager.GetString("AuditPeriodLast7Days", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Principal.
         /// </summary>
         public static string AuditPrincipal {
             get {
                 return ResourceManager.GetString("AuditPrincipal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Result.
+        /// </summary>
+        public static string AuditResult {
+            get {
+                return ResourceManager.GetString("AuditResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only the newest {0} entries were searched. Narrow the period to see older changes..
+        /// </summary>
+        public static string AuditScanTruncated {
+            get {
+                return ResourceManager.GetString("AuditScanTruncated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search.
+        /// </summary>
+        public static string AuditSearch {
+            get {
+                return ResourceManager.GetString("AuditSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search changes….
+        /// </summary>
+        public static string AuditSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("AuditSearchPlaceholder", resourceCulture);
             }
         }
         
@@ -742,11 +940,83 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Today.
+        /// </summary>
+        public static string AuditToday {
+            get {
+                return ResourceManager.GetString("AuditToday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Audit history could not be loaded. Check the admin database connection..
         /// </summary>
         public static string AuditUnavailable {
             get {
                 return ResourceManager.GetString("AuditUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to User.
+        /// </summary>
+        public static string AuditUser {
+            get {
+                return ResourceManager.GetString("AuditUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to created.
+        /// </summary>
+        public static string AuditVerbCreated {
+            get {
+                return ResourceManager.GetString("AuditVerbCreated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to deleted.
+        /// </summary>
+        public static string AuditVerbDeleted {
+            get {
+                return ResourceManager.GetString("AuditVerbDeleted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to changed access of.
+        /// </summary>
+        public static string AuditVerbSecurity {
+            get {
+                return ResourceManager.GetString("AuditVerbSecurity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to updated.
+        /// </summary>
+        public static string AuditVerbUpdated {
+            get {
+                return ResourceManager.GetString("AuditVerbUpdated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to via {0}.
+        /// </summary>
+        public static string AuditVia {
+            get {
+                return ResourceManager.GetString("AuditVia", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yesterday.
+        /// </summary>
+        public static string AuditYesterday {
+            get {
+                return ResourceManager.GetString("AuditYesterday", resourceCulture);
             }
         }
         
@@ -1705,6 +1975,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Administration.
+        /// </summary>
+        public static string CastleSiegeAdministration {
+            get {
+                return ResourceManager.GetString("CastleSiegeAdministration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Alive.
         /// </summary>
         public static string CastleSiegeAlive {
@@ -1719,6 +1998,33 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CastleSiegeAllInOneHint {
             get {
                 return ResourceManager.GetString("CastleSiegeAllInOneHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Battle in progress.
+        /// </summary>
+        public static string CastleSiegeBattleInProgress {
+            get {
+                return ResourceManager.GetString("CastleSiegeBattleInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle owner.
+        /// </summary>
+        public static string CastleSiegeCastleOwner {
+            get {
+                return ResourceManager.GetString("CastleSiegeCastleOwner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Castle taxes.
+        /// </summary>
+        public static string CastleSiegeCastleTaxes {
+            get {
+                return ResourceManager.GetString("CastleSiegeCastleTaxes", resourceCulture);
             }
         }
         
@@ -1840,6 +2146,24 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to in {0}.
+        /// </summary>
+        public static string CastleSiegeCountdown {
+            get {
+                return ResourceManager.GetString("CastleSiegeCountdown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current phase.
+        /// </summary>
+        public static string CastleSiegeCurrentPhase {
+            get {
+                return ResourceManager.GetString("CastleSiegeCurrentPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Castle Siege registrations were cleared and Idle1 was scheduled..
         /// </summary>
         public static string CastleSiegeCycleReset {
@@ -1863,6 +2187,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CastleSiegeEconomy {
             get {
                 return ResourceManager.GetString("CastleSiegeEconomy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ends in {0}.
+        /// </summary>
+        public static string CastleSiegeEndsIn {
+            get {
+                return ResourceManager.GetString("CastleSiegeEndsIn", resourceCulture);
             }
         }
         
@@ -2110,6 +2443,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lord {0}.
+        /// </summary>
+        public static string CastleSiegeLord {
+            get {
+                return ResourceManager.GetString("CastleSiegeLord", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The page shows a snapshot. Use Refresh to load current Castle Siege state..
         /// </summary>
         public static string CastleSiegeManualRefreshHint {
@@ -2146,11 +2488,38 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Next battle.
+        /// </summary>
+        public static string CastleSiegeNextBattle {
+            get {
+                return ResourceManager.GetString("CastleSiegeNextBattle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No guilds are registered..
         /// </summary>
         public static string CastleSiegeNoRegisteredGuilds {
             get {
                 return ResourceManager.GetString("CastleSiegeNoRegisteredGuilds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No siege schedule is configured..
+        /// </summary>
+        public static string CastleSiegeNoSchedule {
+            get {
+                return ResourceManager.GetString("CastleSiegeNoSchedule", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not scheduled.
+        /// </summary>
+        public static string CastleSiegeNotScheduled {
+            get {
+                return ResourceManager.GetString("CastleSiegeNotScheduled", resourceCulture);
             }
         }
         
@@ -2209,11 +2578,29 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Registered.
+        /// </summary>
+        public static string CastleSiegeRegistered {
+            get {
+                return ResourceManager.GetString("CastleSiegeRegistered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Registered guilds.
         /// </summary>
         public static string CastleSiegeRegisteredGuilds {
             get {
                 return ResourceManager.GetString("CastleSiegeRegisteredGuilds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} guild(s) registered for the current cycle (phase: {1})..
+        /// </summary>
+        public static string CastleSiegeRegisteredGuildsSubtitle {
+            get {
+                return ResourceManager.GetString("CastleSiegeRegisteredGuildsSubtitle", resourceCulture);
             }
         }
         
@@ -2254,11 +2641,56 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Attacker.
+        /// </summary>
+        public static string CastleSiegeRoleAttacker {
+            get {
+                return ResourceManager.GetString("CastleSiegeRoleAttacker", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Defender.
+        /// </summary>
+        public static string CastleSiegeRoleDefender {
+            get {
+                return ResourceManager.GetString("CastleSiegeRoleDefender", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Save taxes.
         /// </summary>
         public static string CastleSiegeSaveTaxes {
             get {
                 return ResourceManager.GetString("CastleSiegeSaveTaxes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server time zone: {0}.
+        /// </summary>
+        public static string CastleSiegeScheduleTimeZone {
+            get {
+                return ResourceManager.GetString("CastleSiegeScheduleTimeZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skip to next phase.
+        /// </summary>
+        public static string CastleSiegeSkipToNextPhase {
+            get {
+                return ResourceManager.GetString("CastleSiegeSkipToNextPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forces the next scheduled phase: {0}.
+        /// </summary>
+        public static string CastleSiegeSkipToNextPhaseHint {
+            get {
+                return ResourceManager.GetString("CastleSiegeSkipToNextPhaseHint", resourceCulture);
             }
         }
         
@@ -2317,6 +2749,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} · weekly siege cycle.
+        /// </summary>
+        public static string CastleSiegeSubtitle {
+            get {
+                return ResourceManager.GetString("CastleSiegeSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Taxes and tribute.
         /// </summary>
         public static string CastleSiegeTaxesAndTribute {
@@ -2358,6 +2799,15 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         public static string CastleSiegeUnoccupied {
             get {
                 return ResourceManager.GetString("CastleSiegeUnoccupied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weekly schedule.
+        /// </summary>
+        public static string CastleSiegeWeeklySchedule {
+            get {
+                return ResourceManager.GetString("CastleSiegeWeeklySchedule", resourceCulture);
             }
         }
         
