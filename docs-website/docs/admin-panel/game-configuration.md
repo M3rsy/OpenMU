@@ -467,7 +467,11 @@ crafting definitions, and so on.
 ## The generic edit pages
 
 Most configuration pages are generated automatically from the data model by
-reflection. There are two of them:
+reflection. There are two of them. Both show a **category panel** on the left,
+which lists the same entries as the *Configuration* drop-down, grouped into
+*Server*, *Game*, *Tools* and *Advanced*. The category of the current page is
+highlighted, and the **Filter settings…** box above the list narrows it down by
+name.
 
 ### The grid (`edit-config-grid/{type}`)
 
@@ -477,9 +481,9 @@ actions per row:
 * **Edit** — open the object in the form
 * **Duplicate** — create a copy, which is the fastest way to add a variant of an
   existing monster or item
-* **Delete** — remove the object
+* **Delete** — remove the object, after a confirmation
 
-…and an **Add new** button at the bottom.
+…and an **Add new** button next to the search box above the list.
 
 ### The form (`edit-config/{type}/{id}`)
 
@@ -489,6 +493,17 @@ deeper into the tree. The breadcrumb at the top is how you find your way back.
 The sub-lists of items, monsters, skills and maps additionally show their number
 (and the group of an item) next to the name, so that entries with similar
 names are easy to tell apart.
+
+The header of the form shows the category and type of the object and its name.
+Each field shows its label and, below it, a short description when one is
+available. When you change a field, its label gets a gold dot and its input a
+gold border, and a badge in the header counts the changed fields (e.g. *2 unsaved
+changes*). The bar at the bottom of the form stays visible while you scroll; it
+holds **Save**, which stores the changes and clears the markers (they stay when
+saving failed), and **Reload**, which discards the unsaved changes after a
+confirmation and reads the stored data again. The bar also reminds you that saved
+changes reach the running game servers; data which is only read when a game server
+starts still needs the reload described at the top of this page.
 
 Some types have a specialized editor instead of (or in addition to) the generic
 form — items, item storages and maps.

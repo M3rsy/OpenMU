@@ -1,0 +1,90 @@
+.config-category-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 0.75rem;
+}
+
+.config-category-filter {
+    padding-inline: 0.25rem;
+}
+
+.config-category-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.config-category-heading {
+    margin: 0;
+    padding-inline: 0.5rem;
+    color: var(--admin-muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.config-category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.config-category-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 0.5rem;
+    color: var(--bs-body-color);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.config-category-link .oi {
+    width: 1rem;
+    color: var(--admin-muted);
+    text-align: center;
+}
+
+.config-category-link:hover {
+    background: var(--admin-surface-2);
+}
+
+.config-category-link:focus-visible {
+    outline: 2px solid var(--admin-accent);
+    outline-offset: 1px;
+}
+
+/* The light theme has a light content area, where the dark navigation highlight would be too strong. */
+.config-category-link.active {
+    background: var(--admin-warning-bg);
+    color: var(--admin-accent-text);
+    font-weight: 600;
+}
+
+[data-bs-theme="dark"] .config-category-link.active {
+    background: var(--admin-nav-active-bg);
+    color: var(--admin-nav-active-text);
+}
+
+.config-category-link.active .oi {
+    color: inherit;
+}
+
+.config-category-caption {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.config-category-empty {
+    margin: 0;
+    padding-inline: 0.5rem;
+}

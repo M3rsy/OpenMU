@@ -2488,11 +2488,101 @@ namespace MUnique.OpenMU.Web.AdminPanel.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Filter settings….
+        /// </summary>
+        public static string ConfigCategoryFilterPlaceholder {
+            get {
+                return ResourceManager.GetString("ConfigCategoryFilterPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Advanced.
+        /// </summary>
+        public static string ConfigCategoryGroupAdvanced {
+            get {
+                return ResourceManager.GetString("ConfigCategoryGroupAdvanced", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game.
+        /// </summary>
+        public static string ConfigCategoryGroupGame {
+            get {
+                return ResourceManager.GetString("ConfigCategoryGroupGame", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Server.
+        /// </summary>
+        public static string ConfigCategoryGroupServer {
+            get {
+                return ResourceManager.GetString("ConfigCategoryGroupServer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tools.
+        /// </summary>
+        public static string ConfigCategoryGroupTools {
+            get {
+                return ResourceManager.GetString("ConfigCategoryGroupTools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No matching settings..
+        /// </summary>
+        public static string ConfigCategoryNoMatch {
+            get {
+                return ResourceManager.GetString("ConfigCategoryNoMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configuration categories.
+        /// </summary>
+        public static string ConfigCategoryPanelLabel {
+            get {
+                return ResourceManager.GetString("ConfigCategoryPanelLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         public static string ConfigurationEntryName {
             get {
                 return ResourceManager.GetString("ConfigurationEntryName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes apply to running game servers after save..
+        /// </summary>
+        public static string ConfigurationSaveHint {
+            get {
+                return ResourceManager.GetString("ConfigurationSaveHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game data and server settings.
+        /// </summary>
+        public static string ConfigurationSubtitle {
+            get {
+                return ResourceManager.GetString("ConfigurationSubtitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Configuration.
+        /// </summary>
+        public static string ConfigurationTitle {
+            get {
+                return ResourceManager.GetString("ConfigurationTitle", resourceCulture);
             }
         }
         

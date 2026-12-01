@@ -1,16 +1,39 @@
 @inherits EditBase
 
+@using MUnique.OpenMU.DataModel
 @using MUnique.OpenMU.DataModel.Entities
+@using MUnique.OpenMU.Persistence
 @using MUnique.OpenMU.Web.AdminPanel.Components.Layout
+@using MUnique.OpenMU.Web.AdminPanel.Properties
 @using MUnique.OpenMU.Web.Shared.Components.ItemEdit
 
-<EditShell Model="@this.Model" ModelType="@this.Type" PersistenceContext="@this.PersistenceContext" IsOwningContext="@this.IsOwningContext" DownloadMarkup="@this.DownloadMarkup" EditorsMarkup="@this.GetEditorsMarkup()">
-    @if (this.Type == typeof(Item))
-    {
-        <ItemEdit Item="@((Item)this.Model!)" OnValidSubmit="this.SaveChangesAsync" />
-    }
-    else if (this.AutoFormType is not null)
-    {
-        <DynamicComponent Type="@this.AutoFormType" Parameters="@this.AutoFormParameters" />
-    }
+<EditShell Model="@this.Model" ModelType="@this.Type" PersistenceContext="@this.PersistenceContext" IsOwningContext="@this.IsOwningContext" DownloadMarkup="@this.DownloadMarkup" EditorsMarkup="@this.GetEditorsMarkup()"
+           Title="@this.Type?.GetTypeCaption()" Subtitle="@Resources.ConfigurationSubtitle">
+    <Sidebar>
+        <ConfigCategoryPanel ActiveType="@this.Type" />
+    </Sidebar>
+    <ChildContent>
+        @if (this.Type == typeof(Item))
+        {
+            <ItemEdit Item="@((Item)this.Model!)" OnValidSubmit="this.SaveChangesAsync" />
+        }
+        else if (this.AutoFormType is not null)
+        {
+            <DynamicComponent Type="@this.AutoFormType" Parameters="@this.AutoFormParameters" />
+        }
+    </ChildContent>
 </EditShell>
+
+@code {
+    private RenderFragment FormHeader => @<div class="config-form-heading">
+        <nav class="config-form-breadcrumb" aria-label="breadcrumb">
+            @if (this.CategoryGroupCaption is { } groupCaption)
+            {
+                <span>@groupCaption</span>
+                <span class="config-form-breadcrumb-separator" aria-hidden="true">›</span>
+            }
+            <span class="config-form-breadcrumb-current">@this.Type?.GetTypeCaption()</span>
+        </nav>
+        <h2>@this.Model?.GetName()</h2>
+    </div>;
+}
