@@ -762,6 +762,33 @@
   <data name="InvalidCredentials" xml:space="preserve">
     <value>The login name or password is wrong.</value>
   </data>
+  <data name="LoginBrandSubtitle" xml:space="preserve">
+    <value>Admin panel</value>
+  </data>
+  <data name="LoginSubtitle" xml:space="preserve">
+    <value>Use your admin panel account.</value>
+  </data>
+  <data name="LoginHeadline" xml:space="preserve">
+    <value>Run your MU Online world from one place.</value>
+  </data>
+  <data name="LoginHighlightServers" xml:space="preserve">
+    <value>Start, stop and restart game, connect and chat servers.</value>
+  </data>
+  <data name="LoginHighlightPlayers" xml:space="preserve">
+    <value>Accounts, online sessions, guilds and leaderboards.</value>
+  </data>
+  <data name="LoginHighlightConfiguration" xml:space="preserve">
+    <value>Edit game data and keep an audited history of every change.</value>
+  </data>
+  <data name="LoginFooter" xml:space="preserve">
+    <value>Open source MU Online server</value>
+  </data>
+  <data name="ShowPassword" xml:space="preserve">
+    <value>Show password</value>
+  </data>
+  <data name="HidePassword" xml:space="preserve">
+    <value>Hide password</value>
+  </data>
   <data name="AccountLockedOut" xml:space="preserve">
     <value>Too many failed attempts. Please try again later.</value>
   </data>

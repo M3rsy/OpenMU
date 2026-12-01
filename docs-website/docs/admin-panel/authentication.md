@@ -34,8 +34,15 @@ Enter your login name and password. If your account has a second factor, the
 form asks for the code right away, on the same page — nothing reloads, and you
 don't lose what you had open.
 
+The eye button next to the password shows what you typed, and hides it again
+with a second click. After a failed attempt the password field is empty and
+hidden again.
+
 Check *Keep me signed in* to stay signed in after closing the browser. Without
 it, the session ends when the browser does.
+
+Below the form you can switch the theme and the language before signing in.
+Both choices stay when you're signed in.
 
 A session is only created once **everything** checked out, so an active session
 always means the second factor was used when your account has one.
