@@ -16,6 +16,30 @@ using MUnique.OpenMU.Web.Tests.Guilds;
 public class CastleSiegeManagementServiceTests
 {
     /// <summary>
+    /// The map name is a localized string; the configuration returns its translation for the current UI culture,
+    /// not the raw value with all translations.
+    /// </summary>
+    /// <returns>The task.</returns>
+    [Test]
+    public async Task GetConfigurationTranslatesTheMapNameAsync()
+    {
+        await using var environment = await CastleSiegeTestEnvironment.CreateAsync(new InMemoryPersistenceContextProvider(), "Valley of Loren||de=Tal von Loren").ConfigureAwait(false);
+        var previousCulture = System.Globalization.CultureInfo.CurrentUICulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("en");
+            Assert.That(environment.Management.GetConfiguration(CastleSiegeTestEnvironment.ServerId)!.MapName, Is.EqualTo("Valley of Loren"));
+
+            System.Globalization.CultureInfo.CurrentUICulture = new System.Globalization.CultureInfo("de");
+            Assert.That(environment.Management.GetConfiguration(CastleSiegeTestEnvironment.ServerId)!.MapName, Is.EqualTo("Tal von Loren"));
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.CurrentUICulture = previousCulture;
+        }
+    }
+
+    /// <summary>
     /// The configuration exposes the siege map name, the server time zone and the configured schedule.
     /// </summary>
     /// <returns>The task.</returns>
