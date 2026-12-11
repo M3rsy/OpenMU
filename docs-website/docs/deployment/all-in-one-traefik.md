@@ -81,6 +81,8 @@ docker compose pull
 
 To keep running an older image, check out the matching git tag instead (e.g.
 `git checkout v0.9.10`), so that the deployment files and the image fit together.
+If a legacy proxy uses an `.htpasswd` file, replace the shipped `admin:openmu`
+credentials before exposing it. Current Compose files do not use that file.
 :::
 
 ### Option A — for local testing
@@ -98,6 +100,13 @@ URL is [http://admin.docker.localhost](http://admin.docker.localhost). You can c
 If you want to share your server with the world, set up HTTPS — Traefik can
 handle it for you. Otherwise, traffic from and to the admin panel is not
 encrypted.
+
+Set `DB_ADMIN_PW`, `OPENMU_ADMIN_USER`, and `OPENMU_ADMIN_PASSWORD` in your
+Compose environment before running the production command. Compose rejects
+missing or empty values. Choose strong, unique passwords. If you already have
+a PostgreSQL data volume, use the current database password or rotate it in
+PostgreSQL first: changing `DB_ADMIN_PW` does not rotate an existing password.
+PostgreSQL is not published on the host in either Compose file.
 
 Copy `.env.example` to `.env` and edit it with the domain/subdomain of your admin
 panel URL:
