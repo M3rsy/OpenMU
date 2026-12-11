@@ -3,9 +3,15 @@ services:
     restart: "unless-stopped"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      # Require explicit database and bootstrap admin credentials in production.
+      DB_ADMIN_PW: ${DB_ADMIN_PW:?Set DB_ADMIN_PW to the password of the database administrator}
+      OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:?Set OPENMU_ADMIN_USER to the name of the first admin panel user}
+      OPENMU_ADMIN_PASSWORD: ${OPENMU_ADMIN_PASSWORD:?Set OPENMU_ADMIN_PASSWORD to the password of the first admin panel user}
 
   database:
     restart: "unless-stopped"
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PW:?Set DB_ADMIN_PW to the password of the database administrator}
 
   nginx-80:
     restart: "unless-stopped"

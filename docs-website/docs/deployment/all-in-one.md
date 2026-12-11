@@ -43,6 +43,8 @@ docker compose pull
 
 To keep running an older image, check out the matching git tag instead (e.g.
 `git checkout v0.9.10`), so that the deployment files and the image fit together.
+If a legacy proxy uses an `.htpasswd` file, replace the shipped `admin:openmu`
+credentials before exposing it. Current Compose files do not use that file.
 :::
 
 ## Option A — for local testing
@@ -73,6 +75,17 @@ e.g. by editing `docker-compose.prod.yml` or by
 
 This variable is replaced in the nginx template config files which get included
 in the other configuration files.
+
+### Set production credentials
+
+Set `DB_ADMIN_PW`, `OPENMU_ADMIN_USER`, and `OPENMU_ADMIN_PASSWORD` in your
+Compose environment before running the production command. Compose rejects
+missing or empty values. Choose strong, unique passwords. If you already have
+a PostgreSQL data volume, use the current database password or rotate it in
+PostgreSQL first: changing `DB_ADMIN_PW` does not rotate an existing password.
+
+PostgreSQL is not published on the host with the production command. The local
+development override still publishes port 5433 for development tools.
 
 ### Run it
 
