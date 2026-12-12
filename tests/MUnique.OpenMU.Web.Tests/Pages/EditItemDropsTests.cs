@@ -8,6 +8,7 @@ using System.Globalization;
 using System.Threading;
 using Bunit;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Moq;
@@ -81,7 +82,7 @@ public class EditItemDropsTests
     /// A new map drop group is assigned to all maps, so that it drops without further configuration.
     /// </summary>
     [Test]
-    public void AddedMapGroupIsAssignedToAllMaps()
+    public async ValueTask AddedMapGroupIsAssignedToAllMapsAsync()
     {
         var cut = this._context.Render<EditItemDrops>();
 
@@ -90,7 +91,8 @@ public class EditItemDropsTests
             TimeSpan.FromSeconds(10));
 
         var addButton = cut.FindAll("button").First(button => button.TextContent.Contains("Add drop item group"));
-        addButton.Click();
+        // Await event dispatch before asserting, even though the click handler itself is synchronous.
+        await addButton.ClickAsync(new MouseEventArgs()).ConfigureAwait(false);
 
         Assert.That(this._map.DropItemGroups, Has.Count.EqualTo(1));
     }
