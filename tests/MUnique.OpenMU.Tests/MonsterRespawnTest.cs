@@ -33,17 +33,35 @@ public class MonsterRespawnTest
         var killer = await PlayerTestHelper.CreatePlayerAsync(gameContext).ConfigureAwait(false);
         var monster = await CreateMonsterAsync(gameContext).ConfigureAwait(false);
 
-        await monster.ApplyDamageAsync(killer, 1_000_000).ConfigureAwait(false);
-        Assert.That(monster.IsAlive, Is.False);
-
-        var deadline = DateTime.UtcNow.AddSeconds(10);
-        while (!monster.IsAlive && DateTime.UtcNow < deadline)
+        var respawned = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var bucket = monster.NewBucket!;
+        ValueTask OnAddedAsync(ILocateable item)
         {
-            await Task.Delay(50).ConfigureAwait(false);
+            if (ReferenceEquals(item, monster))
+            {
+                respawned.TrySetResult();
+            }
+
+            return ValueTask.CompletedTask;
         }
 
-        Assert.That(monster.IsAlive, Is.True);
-        Assert.That(monster.CurrentMap.GetNpcsInRange(SpawnPoint, 1), Does.Contain(monster));
+        // Initialize sets IsAlive before respawn removes and re-adds the monster to its bucket.
+        // Subscribe after the initial add, so only the respawn registration completes this wait.
+        bucket.ItemAdded += OnAddedAsync;
+        try
+        {
+            await monster.ApplyDamageAsync(killer, 1_000_000).ConfigureAwait(false);
+            Assert.That(monster.IsAlive, Is.False);
+
+            await respawned.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+
+            Assert.That(monster.IsAlive, Is.True);
+            Assert.That(monster.CurrentMap.GetNpcsInRange(SpawnPoint, 1), Does.Contain(monster));
+        }
+        finally
+        {
+            bucket.ItemAdded -= OnAddedAsync;
+        }
     }
 
     /// <summary>
