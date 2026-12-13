@@ -7,6 +7,7 @@ namespace MUnique.OpenMU.Web.Tests;
 using MUnique.OpenMU.Web.Tests.AdminAuth;
 using System.Threading;
 using Bunit;
+using Microsoft.AspNetCore.Components.Web;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
@@ -32,16 +33,25 @@ public class NavMenuTests
     /// the browser tab was closed; it threw an <see cref="ObjectDisposedException"/> then.
     /// </summary>
     [Test]
-    public void RendersAfterServicesAreDisposed()
+    public async Task RendersAfterServicesAreDisposedAsync()
     {
         using var context = CreateContext(AdminPolicies.Administrator);
+        var databaseProbe = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+        Mock.Get(context.Services.GetRequiredService<IMigratableDatabaseContextProvider>())
+            .Setup(provider => provider.CanConnectToDatabaseAsync(It.IsAny<CancellationToken>()))
+            .Returns(databaseProbe.Task);
+
         var menu = context.Render<NavMenu>();
+        menu.WaitForState(() => menu.FindAll(".oi-clock").Count == 1);
         Assert.That(menu.FindAll("a[href='network-analyzer']"), Has.Count.EqualTo(1));
 
+        // Let bUnit create the setup-only menu's child components before disposing its services.
+        databaseProbe.SetResult(false);
+        menu.WaitForState(() => menu.FindAll("ul.nav > li > a[href='setup']").Count == 1);
         context.Services.Dispose();
 
-        // Toggling the menu renders it again, without resolving services in the test itself.
-        Assert.DoesNotThrow(() => menu.Find("button.navbar-toggler").Click());
+        await menu.Find("button.navbar-toggler").ClickAsync(new MouseEventArgs()).ConfigureAwait(false);
+        Assert.That(menu.FindAll("a[href='network-analyzer']"), Has.Count.EqualTo(1));
     }
 
     /// <summary>
