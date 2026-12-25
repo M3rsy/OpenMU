@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Tests;
 
+using System.Text;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -141,12 +142,16 @@ public class DatabaseRolePasswordTest
     }
 
     /// <summary>
-    /// Tests that the configured role password is used to create the role, with its quotes escaped.
+    /// Tests that the configured role password is used to create the role, encoded so that
+    /// no character of it (quotes, backslashes or dollar quotes) can end the generated <c>DO</c> block.
     /// </summary>
-    [Test]
-    public void CreateRoleUsesConfiguredPasswordWithEscapedQuotes()
+    /// <param name="password">The configured password.</param>
+    [TestCase("it's")]
+    [TestCase("p$do$w")]
+    [TestCase("a'b\\c$$d")]
+    public void CreateRoleUsesEncodedConfiguredPassword(string password)
     {
-        Environment.SetEnvironmentVariable("DB_CONFIG_PW", "it's");
+        Environment.SetEnvironmentVariable("DB_CONFIG_PW", password);
         using var temporaryProvider = ConnectionConfigurator.UseTemporarily(new ConfigFileDatabaseConnectionStringProvider());
 
         var options = new DbContextOptionsBuilder()
@@ -158,6 +163,8 @@ public class DatabaseRolePasswordTest
 
         var sql = string.Join(Environment.NewLine, generator.Generate([new EnsureSchemaOperation { Name = "config" }]).Select(command => command.CommandText));
 
-        Assert.That(sql, Does.Contain("CREATE ROLE config WITH LOGIN PASSWORD 'it''s';"));
+        var encodedPassword = Convert.ToBase64String(Encoding.UTF8.GetBytes(password));
+        Assert.That(sql, Does.Contain($"EXECUTE 'CREATE ROLE config WITH LOGIN PASSWORD ' || quote_literal(convert_from(decode('{encodedPassword}', 'base64'), 'UTF8'));"));
+        Assert.That(sql, Does.Not.Contain(password));
     }
 }
