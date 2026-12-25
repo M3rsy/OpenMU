@@ -66,6 +66,12 @@ are shown.
      When the variables are not set, the defaults (`postgres` / `admin`)
      apply. Avoid `;` in the password, since it separates values in connection
      strings.
+
+     To choose the passwords of the other roles, also set `DB_CONFIG_PW`,
+     `DB_ACCOUNT_PW`, `DB_FRIEND_PW` and `DB_GUILD_PW` before the database is
+     created. A role that already exists keeps its password; rotate it with
+     `ALTER ROLE <role> WITH PASSWORD '<password>';` before you change the
+     variable.
    * **Alternative:** edit
      `src/Persistence/EntityFramework/ConnectionSettings.xml` so that the
      connection strings are correct. Only the user/password of the

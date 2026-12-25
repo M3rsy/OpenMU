@@ -17,6 +17,10 @@ services:
       DB_HOST: ${DB_HOST:-database}
       DB_ADMIN_USER: ${DB_ADMIN_USER:-}
       DB_ADMIN_PW: ${DB_ADMIN_PW:-}
+      DB_CONFIG_PW: ${DB_CONFIG_PW:-}
+      DB_ACCOUNT_PW: ${DB_ACCOUNT_PW:-}
+      DB_FRIEND_PW: ${DB_FRIEND_PW:-}
+      DB_GUILD_PW: ${DB_GUILD_PW:-}
       # Optional bootstrap admin panel user. Without it, the admin panel is reachable
       # without a login until the first user has been created within the panel itself.
       OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:-}

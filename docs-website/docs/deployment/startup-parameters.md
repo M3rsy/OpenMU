@@ -56,6 +56,10 @@ These may be helpful when running the server in a container or under Linux.
 | `DB_HOST` | Host name/address of the postgres database |
 | `DB_ADMIN_USER` | User name of the admin user of the postgres database. In docker compose this is also used as `POSTGRES_USER` for the database container (`${DB_ADMIN_USER:-postgres}`). |
 | `DB_ADMIN_PW` | Password of the admin user of the postgres database. In docker compose this is also used as `POSTGRES_PASSWORD` for the database container (`${DB_ADMIN_PW:-admin}`). When unset, the default `admin` keeps working. |
+| `DB_CONFIG_PW` | Password of the `config` role. Replaces the default `config` password of `ConnectionSettings.xml`. Applied when the role is created; an existing role keeps its password. |
+| `DB_ACCOUNT_PW` | Password of the `account` role, used by the account and trade connections. Replaces the default `account` password. Applied when the role is created. |
+| `DB_FRIEND_PW` | Password of the `friend` role. Replaces the default `friend` password. Applied when the role is created. |
+| `DB_GUILD_PW` | Password of the `guild` role. Replaces the default `guild` password. Applied when the role is created. |
 | `Database__AssumeExternallyProvisioned` | When `true`, an already-provisioned (empty) database is kept and only its schema is built via migrations, instead of dropping and recreating it. Default: `false`. See below. |
 
 ## Externally provisioned database

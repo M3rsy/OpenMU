@@ -65,6 +65,21 @@ environment variables:
 | `DB_HOST` | The host name of the database. If the local configuration file is still configured to use `localhost`, the value of this variable replaces it. |
 | `DB_ADMIN_USER` | The user name of the postgres admin account. If the local configuration file is still configured to use `postgres` for the user name of the admin (first entry in the `ConnectionSettings.xml`), the value of this variable replaces it. |
 | `DB_ADMIN_PW` | The password of the postgres admin account. If the local configuration file is still configured to use `admin` for the password of the admin (first entry in the `ConnectionSettings.xml`), the value of this variable replaces it. |
+| `DB_CONFIG_PW` | The password of the `config` role. If the local configuration file still uses `config` as the password of the `config` user, the value of this variable replaces it. |
+| `DB_ACCOUNT_PW` | The password of the `account` role, used by the account and trade connections. If the local configuration file still uses `account` as the password of the `account` user, the value of this variable replaces it. |
+| `DB_FRIEND_PW` | The password of the `friend` role. If the local configuration file still uses `friend` as the password of the `friend` user, the value of this variable replaces it. |
+| `DB_GUILD_PW` | The password of the `guild` role. If the local configuration file still uses `guild` as the password of the `guild` user, the value of this variable replaces it. |
+
+The server creates the `config`, `account`, `friend` and `guild` roles with
+these passwords when it creates the database. A role that already exists keeps
+its password, so changing a role variable later breaks the connection of that
+role until you rotate the password inside PostgreSQL as well, for example:
+
+```sql
+ALTER ROLE config WITH PASSWORD 'new-password';
+```
+
+Avoid `;` in the passwords, since it separates values in connection strings.
 
 The `docker-compose.yml` files take these variables (e.g. from a local `.env`
 file, see `deploy/*/.env.example`) and wire them to both sides:
@@ -73,6 +88,9 @@ file, see `deploy/*/.env.example`) and wire them to both sides:
   `POSTGRES_USER: ${DB_ADMIN_USER:-postgres}`,
 * the app container(s) as `DB_ADMIN_USER` / `DB_ADMIN_PW` (and
   `DB_HOST: ${DB_HOST:-database}`).
+
+The all-in-one compose files also pass `DB_CONFIG_PW`, `DB_ACCOUNT_PW`,
+`DB_FRIEND_PW` and `DB_GUILD_PW` to the app container.
 
 When the variables are not set, the defaults (`postgres` / `admin`) apply, so
 existing installations keep working without any change. The same override

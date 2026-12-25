@@ -8,9 +8,10 @@ using System.Text.RegularExpressions;
 
 /// <summary>
 /// Shared helper to apply the <c>DB_HOST</c>, <c>DB_ADMIN_USER</c> and <c>DB_ADMIN_PW</c>
-/// environment variables to a connection string.
+/// environment variables, and the role password variables <c>DB_CONFIG_PW</c>, <c>DB_ACCOUNT_PW</c>,
+/// <c>DB_FRIEND_PW</c> and <c>DB_GUILD_PW</c>, to a connection string.
 /// When the variables are not set (or empty), the connection string is left unchanged,
-/// so the default password <c>admin</c> keeps working and existing databases are unaffected.
+/// so the default passwords keep working and existing databases are unaffected.
 /// </summary>
 public static partial class DatabaseConnectionStringHelper
 {
@@ -28,6 +29,18 @@ public static partial class DatabaseConnectionStringHelper
     /// Gets the environment variable name for the admin password.
     /// </summary>
     public static string DbAdminPasswordVariableName { get; } = "DB_ADMIN_PW";
+
+    /// <summary>
+    /// Gets the environment variable names for the passwords of the database roles, by the default user and password of each role.
+    /// The trade context uses the <c>account</c> role, too.
+    /// </summary>
+    public static IReadOnlyDictionary<string, string> RolePasswordVariableNames { get; } = new Dictionary<string, string>
+    {
+        { "config", "DB_CONFIG_PW" },
+        { "account", "DB_ACCOUNT_PW" },
+        { "friend", "DB_FRIEND_PW" },
+        { "guild", "DB_GUILD_PW" },
+    };
 
     /// <summary>
     /// Applies the environment variables to the connection string of the specified setting, in place.
@@ -68,6 +81,16 @@ public static partial class DatabaseConnectionStringHelper
                 && !string.IsNullOrEmpty(dbAdminPassword))
             {
                 connectionString = connectionString.Replace("Password=admin;", $"Password={dbAdminPassword};", StringComparison.Ordinal);
+            }
+        }
+
+        foreach (var (role, variableName) in RolePasswordVariableNames)
+        {
+            if (connectionString.Contains($"User Id={role};", StringComparison.Ordinal)
+                && Environment.GetEnvironmentVariable(variableName) is { } rolePassword
+                && !string.IsNullOrEmpty(rolePassword))
+            {
+                connectionString = connectionString.Replace($"Password={role};", $"Password={rolePassword};", StringComparison.Ordinal);
             }
         }
 

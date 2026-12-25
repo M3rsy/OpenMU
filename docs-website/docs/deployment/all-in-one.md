@@ -78,11 +78,15 @@ in the other configuration files.
 
 ### Set production credentials
 
-Set `DB_ADMIN_PW`, `OPENMU_ADMIN_USER`, and `OPENMU_ADMIN_PASSWORD` in your
-Compose environment before running the production command. Compose rejects
-missing or empty values. Choose strong, unique passwords. If you already have
-a PostgreSQL data volume, use the current database password or rotate it in
-PostgreSQL first: changing `DB_ADMIN_PW` does not rotate an existing password.
+Set `DB_ADMIN_PW`, `DB_CONFIG_PW`, `DB_ACCOUNT_PW`, `DB_FRIEND_PW`,
+`DB_GUILD_PW`, `OPENMU_ADMIN_USER`, and `OPENMU_ADMIN_PASSWORD` in your Compose
+environment before running the production command. Compose rejects missing or
+empty values. Choose strong, unique passwords. If you already have a PostgreSQL
+data volume, use the current passwords or rotate them in PostgreSQL first:
+changing these variables does not rotate an existing password. The roles of an
+installation created with the defaults use `config`, `account`, `friend` and
+`guild` as passwords; rotate one with
+`ALTER ROLE config WITH PASSWORD '<password>';`.
 
 PostgreSQL is not published on the host with the production command. The local
 development override still publishes port 5433 for development tools.
