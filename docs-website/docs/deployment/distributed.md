@@ -54,6 +54,14 @@ administration requests without a matching sidecar token are rejected, including
 when the server has no configured token. Game server HTTP ports bind to loopback;
 keep the existing nginx rule blocking public administration routes.
 
+The OpenMU services read their database connection strings from the Dapr secret
+store (`dapr-components/secrets.json`) and apply the `DB_HOST`, `DB_ADMIN_USER`
+and `DB_ADMIN_PW` variables to them, as well as the passwords of the database
+roles: `DB_CONFIG_PW`, `DB_ACCOUNT_PW` (also used for trades), `DB_FRIEND_PW`
+and `DB_GUILD_PW`. Option B (`docker-compose.prod.yml`) requires the role
+passwords. The roles get them when the database is installed; an existing role
+keeps its password. See [Startup parameters and environment variables](startup-parameters.md).
+
 ## Deployment with docker compose
 
 The docker compose file has the limitation that everything runs on the same

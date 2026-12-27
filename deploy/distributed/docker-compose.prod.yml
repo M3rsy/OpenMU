@@ -2,6 +2,13 @@ volumes:
   certificates:
   certbot-www:
 
+# Require explicit passwords of the database roles in production.
+x-database-role-passwords: &database-role-passwords
+  DB_CONFIG_PW: ${DB_CONFIG_PW:?Set DB_CONFIG_PW to the password of the config database role}
+  DB_ACCOUNT_PW: ${DB_ACCOUNT_PW:?Set DB_ACCOUNT_PW to the password of the account database role}
+  DB_FRIEND_PW: ${DB_FRIEND_PW:?Set DB_FRIEND_PW to the password of the friend database role}
+  DB_GUILD_PW: ${DB_GUILD_PW:?Set DB_GUILD_PW to the password of the guild database role}
+
 services:
   nginx-80:
     restart: "unless-stopped"
@@ -48,15 +55,19 @@ services:
   centralServer:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-role-passwords
 
   adminPanel:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-role-passwords
 
   gameServer0:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-role-passwords
 
   gameServer1:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-role-passwords
