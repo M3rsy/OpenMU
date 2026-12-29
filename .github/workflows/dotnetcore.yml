@@ -1,6 +1,15 @@
 name: .NET Core
 
-on: [push]
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -8,12 +17,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v4
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v1
+      uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 10.0.x
+    - name: Cache NuGet packages
+      uses: actions/cache@v4
+      with:
+        path: ~/.nuget/packages
+        key: nuget-${{ runner.os }}-${{ hashFiles('**/Directory.Packages.props', '**/*.csproj') }}
+        restore-keys: nuget-${{ runner.os }}-
     - name: Build with dotnet
-      run: dotnet publish src/Startup/MUnique.OpenMU.Startup.csproj --configuration Release -p:ci=true
+      run: dotnet build src/MUnique.OpenMU.sln --configuration Release -p:ci=true
+    - name: Publish the startup project
+      run: dotnet publish src/Startup/MUnique.OpenMU.Startup.csproj --configuration Release --no-build -p:ci=true
     - name: Test with dotnet
-      run: dotnet test src/MUnique.OpenMU.sln --configuration Release -p:ci=true
+      run: dotnet test src/MUnique.OpenMU.sln --configuration Release --no-build -p:ci=true --logger trx --results-directory TestResults
+    - name: Upload test results
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-results
+        path: TestResults/*.trx
+        if-no-files-found: warn
