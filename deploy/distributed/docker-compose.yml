@@ -117,8 +117,8 @@ services:
       POSTGRES_PASSWORD: ${DB_ADMIN_PW:-admin}
       POSTGRES_DB: ${DB_NAME:-openmu}
       POSTGRES_USER: ${DB_ADMIN_USER:-postgres}
-    ports:
-      - "5432"
+    # The database isn't published on the host. For local development,
+    # docker-compose.override.yml publishes it on port 5433.
     volumes:
       - dbdata:/var/lib/postgresql
     healthcheck:

@@ -68,6 +68,12 @@ During install, only the user for the MUnique.OpenMU.Persistence.EntityFramework
 should exist, the other user and their rights will be created by this user.
 So this user should have the required rights to grant this rights.
 
+The environment variables `DB_CONFIG_PW`, `DB_ACCOUNT_PW`, `DB_FRIEND_PW` and
+`DB_GUILD_PW` replace the default passwords of the `config`, `account`, `friend`
+and `guild` users. The `account` password also applies to the trade context.
+The passwords are used when the roles are created; an existing role keeps its
+password until it's changed with `ALTER ROLE <role> WITH PASSWORD '<password>';`.
+
 ## Repository Pattern
 
 All application logic uses the contexts provided by the [PersistenceContextProvider](PersistenceContextProvider.cs).

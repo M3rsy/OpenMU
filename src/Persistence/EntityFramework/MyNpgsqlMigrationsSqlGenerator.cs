@@ -4,6 +4,7 @@
 
 namespace MUnique.OpenMU.Persistence.EntityFramework;
 
+using System.Text;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Migrations.Operations;
@@ -90,6 +91,10 @@ internal class MyNpgsqlMigrationsSqlGenerator : NpgsqlMigrationsSqlGenerator
         {
             var roleName = ConnectionConfigurator.GetRoleName(databaseRole);
 
+            // The password is embedded in base64, so no character of it can end the dollar-quoted block or a literal.
+            // The server decodes it and quotes it with quote_literal.
+            var encodedRolePassword = Convert.ToBase64String(Encoding.UTF8.GetBytes(ConnectionConfigurator.GetRolePassword(databaseRole)));
+
             builder
                 .AppendLine($"""
                     DO
@@ -98,7 +103,7 @@ internal class MyNpgsqlMigrationsSqlGenerator : NpgsqlMigrationsSqlGenerator
                        IF EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = '{roleName}') THEN 
                           RAISE NOTICE 'Role "{roleName}" already exists. Skipping.';
                        ELSE
-                          CREATE ROLE {roleName} WITH LOGIN PASSWORD '{ConnectionConfigurator.GetRolePassword(databaseRole)}';
+                          EXECUTE 'CREATE ROLE {roleName} WITH LOGIN PASSWORD ' || quote_literal(convert_from(decode('{encodedRolePassword}', 'base64'), 'UTF8'));
                        END IF;
                     END
                     $do$;
