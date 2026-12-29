@@ -32,6 +32,14 @@ x-openmu-healthcheck: &openmu-healthcheck
   retries: 3
   start_period: 60s
 
+# The passwords of the database roles config, account (also used for trades), friend and guild.
+# Empty keeps the default password of each role, see the documentation of the variables.
+x-database-role-passwords: &database-role-passwords
+  DB_CONFIG_PW: ${DB_CONFIG_PW:-}
+  DB_ACCOUNT_PW: ${DB_ACCOUNT_PW:-}
+  DB_FRIEND_PW: ${DB_FRIEND_PW:-}
+  DB_GUILD_PW: ${DB_GUILD_PW:-}
+
 services:
   nginx-80:
     image: nginx:alpine
@@ -148,6 +156,7 @@ services:
       DB_HOST: ${DB_HOST:-database}
       DB_ADMIN_USER: ${DB_ADMIN_USER:-}
       DB_ADMIN_PW: ${DB_ADMIN_PW:-}
+      <<: *database-role-passwords
     depends_on:
       centralServer-dapr:
         condition: service_started
@@ -192,6 +201,7 @@ services:
       DB_HOST: ${DB_HOST:-database}
       DB_ADMIN_USER: ${DB_ADMIN_USER:-}
       DB_ADMIN_PW: ${DB_ADMIN_PW:-}
+      <<: *database-role-passwords
       # Optional bootstrap admin panel user. Without it, the admin panel is reachable
       # without a login until the first user has been created within the panel itself.
       OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:-}
@@ -243,6 +253,7 @@ services:
       DB_HOST: ${DB_HOST:-database}
       DB_ADMIN_USER: ${DB_ADMIN_USER:-}
       DB_ADMIN_PW: ${DB_ADMIN_PW:-}
+      <<: *database-role-passwords
       Discord__Bot__Token: ${DISCORD_BOT_TOKEN:-}
       Discord__Language: ${DISCORD_LANGUAGE:-en}
 
@@ -284,6 +295,7 @@ services:
       DB_HOST: ${DB_HOST:-database}
       DB_ADMIN_USER: ${DB_ADMIN_USER:-}
       DB_ADMIN_PW: ${DB_ADMIN_PW:-}
+      <<: *database-role-passwords
     depends_on:
       gameServer0-dapr:
         condition: service_started
@@ -332,6 +344,7 @@ services:
       DB_HOST: ${DB_HOST:-database}
       DB_ADMIN_USER: ${DB_ADMIN_USER:-}
       DB_ADMIN_PW: ${DB_ADMIN_PW:-}
+      <<: *database-role-passwords
     depends_on:
       gameServer1-dapr:
         condition: service_started

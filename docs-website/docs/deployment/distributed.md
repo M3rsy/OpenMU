@@ -54,6 +54,18 @@ administration requests without a matching sidecar token are rejected, including
 when the server has no configured token. Game server HTTP ports bind to loopback;
 keep the existing nginx rule blocking public administration routes.
 
+The OpenMU services read their database connection strings from the Dapr secret
+store (`dapr-components/secrets.json`) and apply the `DB_HOST`, `DB_ADMIN_USER`
+and `DB_ADMIN_PW` variables to them, as well as the passwords of the database
+roles: `DB_CONFIG_PW`, `DB_ACCOUNT_PW` (also used for trades), `DB_FRIEND_PW`
+and `DB_GUILD_PW`. Option B (`docker-compose.prod.yml`) requires `DB_ADMIN_PW`,
+the role passwords and the credentials of the bootstrap admin panel user. Compose
+rejects missing or empty values. The roles get their passwords when the database
+is installed; an existing role keeps its password.
+If you already have a PostgreSQL data volume, use the current passwords or
+rotate them in PostgreSQL first: changing a variable doesn't rotate an existing
+password. See [Startup parameters and environment variables](startup-parameters.md).
+
 ## Deployment with docker compose
 
 The docker compose file has the limitation that everything runs on the same
@@ -87,6 +99,13 @@ in
 e.g. by editing `docker-compose.prod.yml` or setting it in your shell. The
 variable is replaced in the nginx template config files.
 
+Set `DB_ADMIN_PW`, `DB_CONFIG_PW`, `DB_ACCOUNT_PW`, `DB_FRIEND_PW` and
+`DB_GUILD_PW` in your Compose environment as well, e.g. in your private `.env`
+file. Set `OPENMU_ADMIN_USER` and `OPENMU_ADMIN_PASSWORD` for the first admin
+panel user. Compose rejects missing or empty values. Choose strong, unique passwords.
+If you already have a PostgreSQL data volume, use the current passwords or
+rotate them in PostgreSQL first, e.g. `ALTER ROLE config WITH PASSWORD '...';`.
+
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
 ```
@@ -108,10 +127,11 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm certbot
 ## What's next
 
 Discover the [admin panel](../admin-panel/overview.md). If your containers run on
-docker at your local machine, go to [http://localhost/admin](http://localhost/admin). Until the first
-admin panel user exists, the panel is reachable without a login — create one on
-the [Users page](../admin-panel/users.md), or configure a bootstrap user before
-the first start (see [Signing in](../admin-panel/authentication.md)).
+docker at your local machine, go to [http://localhost/admin](http://localhost/admin).
+Option B requires you to configure a bootstrap user before the first start (see
+[Signing in](../admin-panel/authentication.md)). With Option A, you can skip
+this step, but the panel is then reachable without a login until you create the
+first user on the [Users page](../admin-panel/users.md).
 
 On the [Setup page](../admin-panel/setup.md) you select the game version, the
 number of game servers (just the data of it), and whether test accounts should be

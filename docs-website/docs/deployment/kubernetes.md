@@ -91,6 +91,13 @@ server.
   deploys simple instances of them (`infrastructure.enabled`). For production,
   use your own and configure `database`, `rabbitmq` and `redis`.
 
+* **Database passwords.** Set `database.adminPassword` and the passwords of the
+  roles in `database.rolePasswords` (`config`, `account`, `friend` and `guild`;
+  the account role is used for trades, too). Their defaults are the role names.
+  The setup in the admin panel creates the roles with these passwords; an
+  existing role keeps its password, so rotate it in PostgreSQL as well when you
+  change it later. Avoid `;` in the passwords.
+
 ## Installation
 
 ```bash

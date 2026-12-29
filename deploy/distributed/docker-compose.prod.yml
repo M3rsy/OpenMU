@@ -2,6 +2,14 @@ volumes:
   certificates:
   certbot-www:
 
+# Require explicit passwords of the database administrator and roles in production.
+x-database-credentials: &database-credentials
+  DB_ADMIN_PW: ${DB_ADMIN_PW:?Set DB_ADMIN_PW to the password of the database administrator}
+  DB_CONFIG_PW: ${DB_CONFIG_PW:?Set DB_CONFIG_PW to the password of the config database role}
+  DB_ACCOUNT_PW: ${DB_ACCOUNT_PW:?Set DB_ACCOUNT_PW to the password of the account database role}
+  DB_FRIEND_PW: ${DB_FRIEND_PW:?Set DB_FRIEND_PW to the password of the friend database role}
+  DB_GUILD_PW: ${DB_GUILD_PW:?Set DB_GUILD_PW to the password of the guild database role}
+
 services:
   nginx-80:
     restart: "unless-stopped"
@@ -40,6 +48,10 @@ services:
       - certbot-www:/var/www/certbot/:rw
       - certificates:/etc/letsencrypt/:rw
 
+  database:
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PW:?Set DB_ADMIN_PW to the password of the database administrator}
+
   otel-lgtm:
     restart: "unless-stopped"
     environment:
@@ -48,15 +60,21 @@ services:
   centralServer:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-credentials
 
   adminPanel:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-credentials
+      OPENMU_ADMIN_USER: ${OPENMU_ADMIN_USER:?Set OPENMU_ADMIN_USER to the name of the first admin panel user}
+      OPENMU_ADMIN_PASSWORD: ${OPENMU_ADMIN_PASSWORD:?Set OPENMU_ADMIN_PASSWORD to the password of the first admin panel user}
 
   gameServer0:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-credentials
 
   gameServer1:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
+      <<: *database-credentials

@@ -89,11 +89,13 @@ file, see `deploy/*/.env.example`) and wire them to both sides:
 * the app container(s) as `DB_ADMIN_USER` / `DB_ADMIN_PW` (and
   `DB_HOST: ${DB_HOST:-database}`).
 
-The all-in-one compose files also pass `DB_CONFIG_PW`, `DB_ACCOUNT_PW`,
-`DB_FRIEND_PW` and `DB_GUILD_PW` to the app container.
+The all-in-one and distributed compose files also pass `DB_CONFIG_PW`,
+`DB_ACCOUNT_PW`, `DB_FRIEND_PW` and `DB_GUILD_PW` to the app containers. Their
+`docker-compose.prod.yml` files require these variables.
 
 When the variables are not set, the defaults (`postgres` / `admin`) apply, so
-existing installations keep working without any change. The same override
+existing installations keep working without any change. This doesn't apply to
+the production compose files, which reject missing passwords. The same override
 applies to the distributed deployment, where the Dapr secret store connection
 strings are adjusted at runtime with the same variables.
 

@@ -20,6 +20,14 @@ database:
   name: openmu
   adminUser: postgres
   adminPassword: admin
+  # The passwords of the roles which the setup in the admin panel creates. The account role is used
+  # for trades, too. They're applied when a role is created; an existing role keeps its password.
+  # Avoid ";" in the passwords, since it separates the values of the connection strings.
+  rolePasswords:
+    config: config
+    account: account
+    friend: friend
+    guild: guild
 
 rabbitmq:
   # Empty uses the RabbitMQ of the bundled infrastructure, e.g. "amqp://user:password@rabbitmq:5672".
