@@ -31,6 +31,9 @@ The database connection itself is not configured here — it comes from
 `ConnectionSettings.xml` and, in the docker deployments, from the
 `DB_HOST`/`DB_ADMIN_USER`/`DB_ADMIN_PW`
 [environment variables](../deployment/startup-parameters.md#environment-variables).
+Installing the database creates the `config`, `account`, `friend` and `guild`
+roles with the passwords of the `DB_CONFIG_PW`, `DB_ACCOUNT_PW`, `DB_FRIEND_PW`
+and `DB_GUILD_PW` variables, or with their default passwords.
 :::
 
 ## Installing

@@ -58,9 +58,12 @@ The OpenMU services read their database connection strings from the Dapr secret
 store (`dapr-components/secrets.json`) and apply the `DB_HOST`, `DB_ADMIN_USER`
 and `DB_ADMIN_PW` variables to them, as well as the passwords of the database
 roles: `DB_CONFIG_PW`, `DB_ACCOUNT_PW` (also used for trades), `DB_FRIEND_PW`
-and `DB_GUILD_PW`. Option B (`docker-compose.prod.yml`) requires the role
-passwords. The roles get them when the database is installed; an existing role
-keeps its password. See [Startup parameters and environment variables](startup-parameters.md).
+and `DB_GUILD_PW`. Option B (`docker-compose.prod.yml`) requires `DB_ADMIN_PW`
+and the role passwords, and rejects missing or empty values. The roles get their
+passwords when the database is installed; an existing role keeps its password.
+If you already have a PostgreSQL data volume, use the current passwords or
+rotate them in PostgreSQL first: changing a variable doesn't rotate an existing
+password. See [Startup parameters and environment variables](startup-parameters.md).
 
 ## Deployment with docker compose
 
@@ -94,6 +97,12 @@ in
 [various ways](https://docs.docker.com/compose/environment-variables/set-environment-variables/),
 e.g. by editing `docker-compose.prod.yml` or setting it in your shell. The
 variable is replaced in the nginx template config files.
+
+Set `DB_ADMIN_PW`, `DB_CONFIG_PW`, `DB_ACCOUNT_PW`, `DB_FRIEND_PW` and
+`DB_GUILD_PW` in your Compose environment as well, e.g. in your private `.env`
+file. Compose rejects missing or empty values. Choose strong, unique passwords.
+If you already have a PostgreSQL data volume, use the current passwords or
+rotate them in PostgreSQL first, e.g. `ALTER ROLE config WITH PASSWORD '...';`.
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build

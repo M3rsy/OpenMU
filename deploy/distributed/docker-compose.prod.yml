@@ -2,8 +2,9 @@ volumes:
   certificates:
   certbot-www:
 
-# Require explicit passwords of the database roles in production.
-x-database-role-passwords: &database-role-passwords
+# Require explicit passwords of the database administrator and roles in production.
+x-database-credentials: &database-credentials
+  DB_ADMIN_PW: ${DB_ADMIN_PW:?Set DB_ADMIN_PW to the password of the database administrator}
   DB_CONFIG_PW: ${DB_CONFIG_PW:?Set DB_CONFIG_PW to the password of the config database role}
   DB_ACCOUNT_PW: ${DB_ACCOUNT_PW:?Set DB_ACCOUNT_PW to the password of the account database role}
   DB_FRIEND_PW: ${DB_FRIEND_PW:?Set DB_FRIEND_PW to the password of the friend database role}
@@ -47,6 +48,10 @@ services:
       - certbot-www:/var/www/certbot/:rw
       - certificates:/etc/letsencrypt/:rw
 
+  database:
+    environment:
+      POSTGRES_PASSWORD: ${DB_ADMIN_PW:?Set DB_ADMIN_PW to the password of the database administrator}
+
   otel-lgtm:
     restart: "unless-stopped"
     environment:
@@ -55,19 +60,19 @@ services:
   centralServer:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      <<: *database-role-passwords
+      <<: *database-credentials
 
   adminPanel:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      <<: *database-role-passwords
+      <<: *database-credentials
 
   gameServer0:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      <<: *database-role-passwords
+      <<: *database-credentials
 
   gameServer1:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      <<: *database-role-passwords
+      <<: *database-credentials

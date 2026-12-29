@@ -94,7 +94,8 @@ The all-in-one and distributed compose files also pass `DB_CONFIG_PW`,
 `docker-compose.prod.yml` files require these variables.
 
 When the variables are not set, the defaults (`postgres` / `admin`) apply, so
-existing installations keep working without any change. The same override
+existing installations keep working without any change. This doesn't apply to
+the production compose files, which reject missing passwords. The same override
 applies to the distributed deployment, where the Dapr secret store connection
 strings are adjusted at runtime with the same variables.
 
